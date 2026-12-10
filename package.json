@@ -1,0 +1,24 @@
+{
+  "name": "cybersafe-seniors",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Accessible educational web prototype: practise recognising scam SMS messages and fraudulent phone calls (fictional scenarios). GLB 300, Group 3.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit && vitest run",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

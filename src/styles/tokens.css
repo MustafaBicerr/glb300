@@ -1,0 +1,53 @@
+/*
+ * Design tokens — derived from the team's Week 2 accessibility rules
+ * (CLAUDE.md, "Accessibility rules"), aligned with WCAG 2.2.
+ *
+ * Contrast ratios (checked by scripts/contrast.mjs, run in `npm test`):
+ *   --text on --bg ............ ≥ 7:1  (body text rule)
+ *   --text-muted on --bg ...... ≥ 7:1
+ *   --on-primary on --primary . ≥ 7:1
+ *   --safe / --danger on their tinted backgrounds ≥ 7:1
+ *   --border on --bg .......... ≥ 3:1  (non-text UI, WCAG 1.4.11)
+ *
+ * No web fonts are loaded (privacy: no third-party requests).
+ */
+:root {
+  /* Typography */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --fs-body: 1.375rem;   /* 22px — rule: at least 20px */
+  --fs-small: 1.25rem;   /* 20px — smallest size used anywhere */
+  --fs-h1: 2.125rem;     /* 34px — rule: headings at least 28px */
+  --fs-h2: 1.75rem;      /* 28px */
+  --lh-body: 1.5;
+  --lh-heading: 1.25;
+  --measure: 36em;       /* short lines */
+
+  /* Colour — dark text on a soft off-white background */
+  --bg: #faf7f0;
+  --surface: #fffdf8;
+  --text: #1a1a1a;
+  --text-muted: #3b3b3b;
+  --border: #6b6b6b;
+  --primary: #174a7c;
+  --primary-hover: #0f3a63;
+  --on-primary: #ffffff;
+  --safe: #17501d;
+  --safe-bg: #e6f2e7;
+  --danger: #8a1c1c;
+  --danger-bg: #fbeceb;
+  --info: #174a7c;
+  --info-bg: #e8eff7;
+  --focus-ring: #1a1a1a;
+  --focus-halo: #ffd34e;
+
+  /* Sizing and spacing */
+  --target-min: 3.5rem;  /* 56px — rule: buttons at least 48px */
+  --gap-targets: 1rem;   /* space between buttons */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --radius: 0.75rem;
+  --page-max: 48rem;
+}
