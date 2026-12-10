@@ -20,7 +20,7 @@ export interface PageOptions {
   hideStop?: boolean;
 }
 
-let rerender: (opts?: { focusLang?: boolean }) => void = () => {};
+let rerender: (opts?: { focusLang?: boolean; focusId?: string }) => void = () => {};
 
 export function setRerender(fn: typeof rerender): void {
   rerender = fn;
@@ -115,7 +115,7 @@ export function progressBlock(p: Progress): HTMLElement[] {
 }
 
 /** Render a full page into #app and move focus to its heading. */
-export function renderPage(opts: PageOptions, focus: { focusLang?: boolean } = {}): void {
+export function renderPage(opts: PageOptions, focus: { focusLang?: boolean; focusId?: string } = {}): void {
   const app = document.getElementById('app')!;
   clear(app);
   const h1 = h('h1', { tabindex: '-1', id: 'page-title' }, opts.title);
@@ -129,13 +129,16 @@ export function renderPage(opts: PageOptions, focus: { focusLang?: boolean } = {
   );
   app.append(header(opts.hideStop ?? false), main, footer());
 
-  document.title = `${opts.title} – ${t('app.name')}`;
+  document.title = [opts.progress?.label, opts.title, t('app.name')].filter(Boolean).join(' – ');
   document.documentElement.lang = getLang();
   const skip = document.querySelector('.skip-link');
   if (skip) skip.textContent = t('skip');
 
+  const focusTarget = focus.focusId ? document.getElementById(focus.focusId) : null;
   if (focus.focusLang) {
     (app.querySelector('[data-lang-toggle]') as HTMLElement | null)?.focus();
+  } else if (focusTarget) {
+    focusLater(focusTarget);
   } else {
     window.scrollTo(0, 0);
     h1.focus({ preventScroll: true });
@@ -148,4 +151,14 @@ export function focusLater(el: HTMLElement): void {
     el.focus({ preventScroll: true });
     el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+}
+
+/** Re-render the current screen (after a state change), optionally focusing an element. */
+export function refresh(focus: { focusId?: string } = {}): void {
+  rerender(focus);
+}
+
+/** A verdict badge: icon + text label + colour, so colour is never the only cue. */
+export function verdictBadge(kind: 'safe' | 'danger', label: string): HTMLElement {
+  return h('span', { class: `badge badge--${kind}` }, icon(kind === 'safe' ? 'check' : 'warning', 26), h('span', null, label));
 }

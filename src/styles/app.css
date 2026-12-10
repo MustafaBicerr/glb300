@@ -378,3 +378,162 @@ strong {
 .inline-icon svg {
   vertical-align: -0.2em;
 }
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-targets);
+}
+
+/* ---------- Phone-style message card ---------- */
+.phone {
+  max-width: 34rem;
+  margin: 0 0 var(--space-3);
+  border: 3px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.phone__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 2px solid var(--border);
+  background: var(--info-bg);
+}
+
+.phone__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  flex: none;
+}
+
+.phone__label {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.phone__sender {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.phone__body {
+  padding: var(--space-3);
+}
+
+.bubble {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bubble);
+  border-radius: 0.25rem 1.25rem 1.25rem 1.25rem;
+  max-width: 100%;
+}
+
+.bubble p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fake-link {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.phone__note {
+  padding: 0 var(--space-3) var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ---------- Verdict badges (icon + label + colour) ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  font-weight: 700;
+}
+
+.badge--safe {
+  color: var(--safe);
+  background: var(--safe-bg);
+}
+
+.badge--danger {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.example-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+/* ---------- Feedback panel ---------- */
+.feedback {
+  border: 3px solid var(--border);
+  border-left-width: 10px;
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  background: var(--surface);
+  margin: 0 0 var(--space-3);
+  max-width: 40rem;
+}
+
+.feedback--correct {
+  border-color: var(--safe);
+}
+
+.feedback--incorrect {
+  border-color: var(--info);
+}
+
+.feedback h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.feedback--correct h2 {
+  color: var(--safe);
+}
+
+.feedback--incorrect h2 {
+  color: var(--info);
+}
+
+.feedback h3 {
+  font-size: var(--fs-h2);
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.feedback__answer {
+  font-weight: 700;
+}
+
+.feedback__verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.signs {
+  padding-left: 1.5em;
+}

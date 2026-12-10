@@ -20,6 +20,8 @@ export function contrast(a: string, b: string): number {
 const pairs: [fg: string, bg: string, min: number][] = [
   ['text', 'bg', 7],
   ['text', 'surface', 7],
+  ['text', 'bubble', 7],
+  ['primary', 'bubble', 7],
   ['text-muted', 'bg', 7],
   ['text-muted', 'surface', 7],
   ['on-primary', 'primary', 7],

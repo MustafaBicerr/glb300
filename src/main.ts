@@ -6,9 +6,10 @@ import { currentRoute } from './router';
 import { welcomeScreen } from './screens/welcome';
 import { modulesScreen } from './screens/modules';
 import { stopScreen } from './screens/stop';
+import { smsScreen } from './screens/sms';
 import { contentErrorScreen, notFoundScreen } from './screens/errors';
 
-export type RenderFocus = { focusLang?: boolean };
+export type RenderFocus = { focusLang?: boolean; focusId?: string };
 
 function render(focus: RenderFocus = {}): void {
   if (contentErrors.length) {
@@ -22,6 +23,8 @@ function render(focus: RenderFocus = {}): void {
       return welcomeScreen(focus);
     case 'modules':
       return modulesScreen(focus);
+    case 'sms':
+      return smsScreen(route, focus);
     case 'stop':
       return stopScreen(route, focus);
     default:

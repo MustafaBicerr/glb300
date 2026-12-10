@@ -4,7 +4,19 @@ All scenario and feedback text lives in `content/` so PSY can edit it without to
 
 Every text field exists per language (`tr`, `en`). Every item has `"status": "draft"` or `"reviewed"`; only PSY sets `reviewed`.
 
-## SMS item
+## SMS module — `content/sms.json`
+
+The file holds the module status, the recap points shown on the end screen, and the list of messages in the order they are shown.
+
+```json
+{
+  "status": "draft",
+  "recap": [ { "tr": "…", "en": "…" } ],
+  "items": [ /* SMS items, see below */ ]
+}
+```
+
+### SMS item
 
 ```json
 {
@@ -23,7 +35,9 @@ Every text field exists per language (`tr`, `en`). Every item has `"status": "dr
 }
 ```
 
-Rules: invented sender names and numbers only; links use the reserved `.example` domain and are displayed as text, never as working links. Feedback is two to three short sentences: warning sign first, then the safe action. Legitimate items have an empty `warningSigns` list and feedback that explains why they are fine.
+How it is shown: the `feedbackCorrect` or `feedbackIncorrect` sentence (depending on the user's answer), then the `warningSigns` as a list, then `safeAction` under "What to do". Links ending in `.example` are shown styled like a link but do nothing.
+
+Rules: invented sender names and numbers only; phone numbers masked with X (e.g. `0 5XX XXX XX 47`); links use the reserved `.example` domain and are displayed as text, never as working links. Feedback is two to three short sentences: warning sign first, then the safe action. Legitimate items have an empty `warningSigns` list and feedback that explains why they are fine.
 
 ## Phone-call scenario
 

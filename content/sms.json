@@ -1,0 +1,276 @@
+{
+  "status": "draft",
+  "recap": [
+    { "tr": "Bağlantıya tıklamanızı isteyen mesajlara dikkat edin.", "en": "Be careful with messages that ask you to click a link." },
+    { "tr": "Size gelen kodları kimseyle paylaşmayın.", "en": "Never share the codes you receive with anyone." },
+    { "tr": "Acele ettiren ya da korkutan mesajlar çoğu zaman tuzaktır.", "en": "Messages that rush or frighten you are often a trap." },
+    { "tr": "Para isteyen bir yakınınızı, bildiğiniz eski numarasından arayın.", "en": "If a relative asks for money, call them on the number you already know." },
+    { "tr": "Emin değilseniz, kurumu kendi bildiğiniz numaradan arayın.", "en": "If you are not sure, call the organisation on a number you already know." }
+  ],
+  "items": [
+    {
+      "id": "sms-01",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "bank-alert",
+      "sender": { "tr": "ORNEKBANK", "en": "ORNEKBANK" },
+      "text": {
+        "tr": "Sayın müşterimiz, hesabınız güvenlik nedeniyle bloke edilmiştir. 24 saat içinde açmazsanız kapatılacaktır. Hemen tıklayın: ornekbank-guvenlik.example/ac",
+        "en": "Dear customer, your account has been blocked for security reasons. It will be closed if you do not unlock it within 24 hours. Click now: ornekbank-guvenlik.example/open"
+      },
+      "warningSigns": [
+        { "tr": "Hesabınızın kapatılacağını söyleyerek sizi korkutuyor.", "en": "It frightens you by saying your account will be closed." },
+        { "tr": "Acele ettiriyor: \"24 saat içinde\".", "en": "It rushes you: \"within 24 hours\"." },
+        { "tr": "Bir bağlantıya tıklamanızı istiyor.", "en": "It asks you to click a link." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Bankalar hesap sorununu bağlantılı bir SMS ile çözmenizi istemez.",
+        "en": "Correct, this message is suspicious. Banks do not ask you to fix an account problem through a link in a text message."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Bankalar hesap sorununu bağlantılı bir SMS ile çözmenizi istemez.",
+        "en": "This message is actually suspicious. Banks do not ask you to fix an account problem through a link in a text message."
+      },
+      "safeAction": {
+        "tr": "Bağlantıya tıklamayın. Bankanızı, kartınızın arkasındaki numaradan kendiniz arayın.",
+        "en": "Do not click the link. Call your bank yourself, on the number on the back of your card."
+      }
+    },
+    {
+      "id": "sms-02",
+      "status": "draft",
+      "isSuspicious": false,
+      "type": "appointment-reminder",
+      "sender": { "tr": "ORNEK HASTANESI", "en": "ORNEK HOSPITAL" },
+      "text": {
+        "tr": "Randevu hatırlatma: 14 Mart Salı saat 10:30'da Göz Polikliniği'nde randevunuz vardır. Gelemeyecekseniz lütfen hastaneyi arayarak bildiriniz.",
+        "en": "Appointment reminder: you have an appointment at the Eye Clinic on Tuesday 14 March at 10:30. If you cannot come, please call the hospital to let us know."
+      },
+      "warningSigns": [],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj güvenilir görünüyor. Sizden para, şifre veya kod istemiyor ve bağlantı içermiyor.",
+        "en": "Correct, this message looks trustworthy. It does not ask for money, passwords or codes, and it has no link."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında güvenilir görünüyor. Sizden para, şifre veya kod istemiyor ve bağlantı içermiyor.",
+        "en": "This message actually looks trustworthy. It does not ask for money, passwords or codes, and it has no link."
+      },
+      "safeAction": {
+        "tr": "Yine de emin değilseniz, hastanenin bildiğiniz numarasını arayıp sorabilirsiniz.",
+        "en": "If you are still not sure, you can call the hospital on a number you already know and ask."
+      }
+    },
+    {
+      "id": "sms-03",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "parcel-fee",
+      "sender": { "tr": "0 5XX XXX XX 18", "en": "0 5XX XXX XX 18" },
+      "text": {
+        "tr": "Kargonuz adres eksikliği nedeniyle teslim edilemedi. 2 gün içinde 29,90 TL ücret ödemezseniz iade edilecektir. Ödeme: ornekkargo-teslimat.example/ode",
+        "en": "Your parcel could not be delivered because the address is incomplete. If you do not pay a fee of 29.90 TL within 2 days, it will be returned. Pay here: ornekkargo-teslimat.example/pay"
+      },
+      "warningSigns": [
+        { "tr": "Beklemediğiniz bir kargo için ücret istiyor.", "en": "It asks for a fee for a parcel you were not expecting." },
+        { "tr": "Ödeme için bir bağlantı veriyor.", "en": "It gives a link for the payment." },
+        { "tr": "Bir kargo firmasından değil, bir cep telefonu numarasından geliyor.", "en": "It comes from a mobile number, not from a courier company." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Bağlantıyla küçük bir ücret istemek sık görülen bir tuzaktır.",
+        "en": "Correct, this message is suspicious. Asking for a small fee through a link is a common trap."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Bağlantıyla küçük bir ücret istemek sık görülen bir tuzaktır.",
+        "en": "This message is actually suspicious. Asking for a small fee through a link is a common trap."
+      },
+      "safeAction": {
+        "tr": "Bağlantıya tıklamayın ve ödeme yapmayın. Kargo bekliyorsanız firmanın resmî numarasını kendiniz arayın.",
+        "en": "Do not click the link and do not pay. If you are expecting a parcel, call the company's official number yourself."
+      }
+    },
+    {
+      "id": "sms-04",
+      "status": "draft",
+      "isSuspicious": false,
+      "type": "bank-transaction-info",
+      "sender": { "tr": "ORNEKBANK", "en": "ORNEKBANK" },
+      "text": {
+        "tr": "Kartınızla 12 Mart günü ÖRNEK MARKET'te 245,50 TL harcama yapılmıştır. Bu işlemi siz yapmadıysanız kartınızın arkasındaki numarayı arayınız.",
+        "en": "Your card was used for 245.50 TL at ORNEK MARKET on 12 March. If you did not make this purchase, please call the number on the back of your card."
+      },
+      "warningSigns": [],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj güvenilir görünüyor. Sadece bilgi veriyor; bağlantı yok, sizden kod veya şifre istemiyor.",
+        "en": "Correct, this message looks trustworthy. It only gives information; there is no link and it does not ask for a code or password."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında güvenilir görünüyor. Sadece bilgi veriyor; bağlantı yok, sizden kod veya şifre istemiyor.",
+        "en": "This message actually looks trustworthy. It only gives information; there is no link and it does not ask for a code or password."
+      },
+      "safeAction": {
+        "tr": "Harcamayı siz yapmadıysanız, bir mesajdaki numarayı değil, kartınızın arkasındaki numarayı arayın.",
+        "en": "If you did not make the purchase, call the number on the back of your card, not a number from a message."
+      }
+    },
+    {
+      "id": "sms-05",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "code-request",
+      "sender": { "tr": "0 5XX XXX XX 63", "en": "0 5XX XXX XX 63" },
+      "text": {
+        "tr": "Merhaba, yanlışlıkla size bir kod gönderdim. Telefonunuza gelen 6 haneli kodu bana geri yazar mısınız? Çok acil, teşekkürler.",
+        "en": "Hello, I sent you a code by mistake. Could you write back the 6-digit code that arrived on your phone? It is very urgent, thank you."
+      },
+      "warningSigns": [
+        { "tr": "Size gelen bir doğrulama kodunu istiyor.", "en": "It asks for a verification code that you received." },
+        { "tr": "Tanımadığınız bir numaradan geliyor.", "en": "It comes from a number you do not know." },
+        { "tr": "Acele ettiriyor: \"Çok acil\".", "en": "It rushes you: \"very urgent\"." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Kodu alan kişi hesabınıza girebilir.",
+        "en": "Correct, this message is suspicious. Whoever gets the code may be able to get into your account."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Kodu alan kişi hesabınıza girebilir.",
+        "en": "This message is actually suspicious. Whoever gets the code may be able to get into your account."
+      },
+      "safeAction": {
+        "tr": "Size gelen kodları kimseyle paylaşmayın. Bu mesaja cevap vermeyin.",
+        "en": "Never share the codes you receive with anyone. Do not reply to this message."
+      }
+    },
+    {
+      "id": "sms-06",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "relative-new-number",
+      "sender": { "tr": "0 5XX XXX XX 47", "en": "0 5XX XXX XX 47" },
+      "text": {
+        "tr": "Anne, telefonum bozuldu, bu yeni numaram. Acil bir ödeme yapmam lazım. 8.500 TL gönderebilir misin? Hesap numarasını yazıyorum. Şimdilik kimseye söyleme.",
+        "en": "Mum, my phone broke, this is my new number. I need to make an urgent payment. Can you send 8,500 TL? I will write the account number. Don't tell anyone for now."
+      },
+      "warningSigns": [
+        { "tr": "Yeni bir numaradan yakınınız olduğunu söylüyor.", "en": "Someone says they are your relative, from a new number." },
+        { "tr": "Acil para istiyor.", "en": "They urgently ask for money." },
+        { "tr": "Kimseye söylememenizi istiyor.", "en": "They ask you not to tell anyone." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Dolandırıcılar yakınınız gibi davranıp acil para isteyebilir.",
+        "en": "Correct, this message is suspicious. Scammers may pretend to be a relative and ask for money urgently."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Dolandırıcılar yakınınız gibi davranıp acil para isteyebilir.",
+        "en": "This message is actually suspicious. Scammers may pretend to be a relative and ask for money urgently."
+      },
+      "safeAction": {
+        "tr": "Para göndermeyin. Yakınınızı her zaman kullandığı eski numarasından arayıp sorun.",
+        "en": "Do not send money. Call your relative on the old number they always use and ask."
+      }
+    },
+    {
+      "id": "sms-07",
+      "status": "draft",
+      "isSuspicious": false,
+      "type": "family-saved-contact",
+      "sender": { "tr": "Kızım Elif", "en": "My daughter Elif" },
+      "text": {
+        "tr": "Anne, pazar günü öğlen size geliyorum. Bir şey lazım mı? Akşam ararım.",
+        "en": "Mum, I am coming to see you on Sunday at noon. Do you need anything? I will call you this evening."
+      },
+      "warningSigns": [],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj güvenilir görünüyor. Kayıtlı numaradan geliyor ve para ya da bilgi istemiyor.",
+        "en": "Correct, this message looks trustworthy. It comes from a saved number and does not ask for money or information."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında güvenilir görünüyor. Kayıtlı numaradan geliyor ve para ya da bilgi istemiyor.",
+        "en": "This message actually looks trustworthy. It comes from a saved number and does not ask for money or information."
+      },
+      "safeAction": {
+        "tr": "Yakınınızdan gelen bir mesaj para isterse, onu bildiğiniz numaradan arayıp doğrulayın.",
+        "en": "If a message from a relative asks for money, call them on the number you know to check."
+      }
+    },
+    {
+      "id": "sms-08",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "prize-notice",
+      "sender": { "tr": "ORNEK-CEKILIS", "en": "ORNEK-PRIZE" },
+      "text": {
+        "tr": "TEBRİKLER! Çekilişimizde 50.000 TL kazandınız! Ödülünüzü almak için 250 TL dosya ücretini yatırın ve kimlik numaranızı yazın: ornek-cekilis.example",
+        "en": "CONGRATULATIONS! You have won 50,000 TL in our prize draw! To claim your prize, pay a 250 TL handling fee and enter your ID number: ornek-cekilis.example"
+      },
+      "warningSigns": [
+        { "tr": "Katılmadığınız bir çekilişte ödül kazandığınızı söylüyor.", "en": "It says you won a prize draw you never entered." },
+        { "tr": "Ödül için önce para istiyor.", "en": "It asks for money before you get the prize." },
+        { "tr": "Kimlik numaranızı istiyor.", "en": "It asks for your ID number." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Gerçek bir ödül için sizden ücret istenmez.",
+        "en": "Correct, this message is suspicious. You never have to pay to receive a real prize."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Gerçek bir ödül için sizden ücret istenmez.",
+        "en": "This message is actually suspicious. You never have to pay to receive a real prize."
+      },
+      "safeAction": {
+        "tr": "Cevap vermeyin, ödeme yapmayın, bilgi vermeyin. Mesajı silebilirsiniz.",
+        "en": "Do not reply, do not pay and do not give any information. You can delete the message."
+      }
+    },
+    {
+      "id": "sms-09",
+      "status": "draft",
+      "isSuspicious": false,
+      "type": "parcel-delivery-info",
+      "sender": { "tr": "ORNEKKARGO", "en": "ORNEKKARGO" },
+      "text": {
+        "tr": "Siparişiniz yarın 09:00 ile 18:00 arasında adresinize teslim edilecektir. Teslimatta sizden ödeme alınmayacaktır.",
+        "en": "Your order will be delivered to your address tomorrow between 09:00 and 18:00. No payment will be taken at delivery."
+      },
+      "warningSigns": [],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj güvenilir görünüyor. Sadece teslim zamanını bildiriyor; ödeme, bağlantı ya da bilgi istemiyor.",
+        "en": "Correct, this message looks trustworthy. It only tells you the delivery time; it does not ask for a payment, a click or information."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında güvenilir görünüyor. Sadece teslim zamanını bildiriyor; ödeme, bağlantı ya da bilgi istemiyor.",
+        "en": "This message actually looks trustworthy. It only tells you the delivery time; it does not ask for a payment, a click or information."
+      },
+      "safeAction": {
+        "tr": "Bir kargo mesajı ödeme isterse veya bağlantı içerirse dikkatli olun.",
+        "en": "Be careful if a delivery message asks for a payment or contains a link."
+      }
+    },
+    {
+      "id": "sms-10",
+      "status": "draft",
+      "isSuspicious": true,
+      "type": "fine-notice",
+      "sender": { "tr": "CEZA-BILGI", "en": "FINE-INFO" },
+      "text": {
+        "tr": "Adınıza ödenmemiş bir trafik cezası vardır. Bugün ödemezseniz icra işlemi başlatılacaktır. Hemen ödeyin: ceza-odeme.example",
+        "en": "There is an unpaid traffic fine in your name. If you do not pay today, debt collection will begin. Pay now: ceza-odeme.example"
+      },
+      "warningSigns": [
+        { "tr": "Ceza ve icra ile sizi korkutuyor.", "en": "It frightens you with a fine and debt collection." },
+        { "tr": "Bugün ödemenizi istiyor.", "en": "It wants you to pay today." },
+        { "tr": "Bilmediğiniz bir bağlantıdan ödeme istiyor.", "en": "It asks you to pay through a link you do not know." }
+      ],
+      "feedbackCorrect": {
+        "tr": "Doğru, bu mesaj şüpheli. Resmî kurumlar ceza ödemesini SMS'teki bir bağlantıyla istemez.",
+        "en": "Correct, this message is suspicious. Official bodies do not ask you to pay a fine through a link in a text message."
+      },
+      "feedbackIncorrect": {
+        "tr": "Bu mesaj aslında şüpheli. Resmî kurumlar ceza ödemesini SMS'teki bir bağlantıyla istemez.",
+        "en": "This message is actually suspicious. Official bodies do not ask you to pay a fine through a link in a text message."
+      },
+      "safeAction": {
+        "tr": "Bağlantıya tıklamayın. Cezanız olup olmadığını kurumun resmî numarasından ya da bizzat giderek öğrenin.",
+        "en": "Do not click the link. Check whether you have a fine by calling the official number of the authority or by going there in person."
+      }
+    }
+  ]
+}

@@ -29,3 +29,18 @@ describe('privacy checks', () => {
     expect(run('Tutar: 1.250 TL, kod 482913')).toEqual([]);
   });
 });
+
+import { sms } from '../src/content';
+
+describe('SMS module (spec 2.1)', () => {
+  it('has 10 messages: 6 suspicious and 4 legitimate', () => {
+    expect(sms?.items).toHaveLength(10);
+    expect(sms?.items.filter((i) => i.isSuspicious)).toHaveLength(6);
+  });
+  it('covers the six suspicious types from the Week 2 report', () => {
+    const types = new Set(sms?.items.filter((i) => i.isSuspicious).map((i) => i.type));
+    for (const t of ['bank-alert', 'prize-notice', 'code-request', 'parcel-fee', 'fine-notice', 'relative-new-number']) {
+      expect(types.has(t), t).toBe(true);
+    }
+  });
+});
