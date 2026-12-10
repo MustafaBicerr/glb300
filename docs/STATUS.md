@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-10 — M3 done (phone-call module and embedded test). Accessibility/QA pass (M4) and deploy (M5) not done yet.
+Last updated: 2026-12-10 — M4 done (accessibility and QA pass). Deploy (M5) waits for the domain decision.
 
 ## Done
 - M1 — Project skeleton (Vite + TypeScript, no framework), design tokens from the accessibility rules (`src/styles/tokens.css`), content loader with validation (`src/content.ts`, `src/validate.ts`), Turkish/English interface strings (`content/ui.tr.json`, `content/ui.en.json`) with a language button on every screen, hash router, in-memory state.
@@ -17,8 +17,29 @@ Last updated: 2026-12-10 — M3 done (phone-call module and embedded test). Acce
 - Tests added: every call path has exactly five decision points; the safe answer is not always in the same position; two forms with 10 questions each; no answer key in test files.
 - Screenshots: `docs/status/m3/`. I looked at the call decision, risky feedback and test screens at tablet sizes.
 
+- M4 — Accessibility and QA pass. `npm run e2e` (script `scripts/e2e.mjs`) checks 18 screen states in Turkish and English at 1024×768, 768×1024, 1440×900 and 200% zoom: axe-core (WCAG 2.2 A/AA + best practice + AAA contrast), no horizontal scrolling, all text ≥ 20 px, all headings ≥ 28 px, all buttons ≥ 48×48 px and at least 8 px apart. It also completes both modules and a test form with the keyboard only (focus ring checked on every control reached), checks the "Take a break" round trip and the language button, and confirms no cookies, no browser storage and no requests to other sites. Result: **all checks passed**. Report: `docs/status/m4/qa-report.md`. 200% zoom screenshots: `docs/status/m4/` (I looked at them).
+- M4 — `public/_headers` for Cloudflare Pages: strict Content-Security-Policy (own files only), no referrer, no framing, device features off, noindex. README rewritten: run, edit content, deploy.
+
+## Acceptance criteria (spec section 7)
+
+| Criterion | State |
+|---|---|
+| Module A end to end, 10 messages, per-message feedback | Done, checked by e2e |
+| Module B end to end, 5 decision points, feedback | Done, checked by e2e |
+| Welcome, chooser, progress, end summary, back/stop on every screen | Done |
+| All scenario and feedback text from `content/` | Done |
+| No requests with user data, no identifying storage, no trackers or external fonts | Done, checked by e2e |
+| No real URLs, phone numbers or institution names | Done, checked by `npm test` (names are "Örnek …"; PSY to confirm) |
+| Text sizes, contrast, button sizes and spacing | Done, checked by `npm test` and e2e |
+| Keyboard-operable with visible focus | Done, checked by e2e |
+| Usable at 200% zoom | Done, checked by e2e and screenshots |
+| Colour never the only cue | Done (icons + text labels on all verdicts and selections) |
+| Screenshots at 1024×768, 768×1024 and desktop for every screen | Done: `docs/status/m1`–`m3` |
+| Works in current Chrome, Safari and Edge | **Partly**: tested in Chromium only (the Chrome/Edge engine). Safari not tested (no WebKit in this environment); EEE should check on an iPad or Mac. |
+| Deployed at a stable URL | Not yet (M5) |
+| README: run, edit content, deploy | Done |
+
 ## Next
-- M4 — Accessibility and QA pass (axe-core, keyboard, 200% zoom, three screen sizes).
 - M5 — Deploy to Cloudflare Pages.
 
 ## For PSY review
