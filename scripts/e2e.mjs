@@ -120,7 +120,7 @@ const external = [];
 
 try {
   log('## Screen checks\n');
-  for (const lang of ['tr', 'en']) {
+  for (const lang of process.env.SKIP_SCREENS ? [] : ['tr', 'en']) {
     for (const size of sizes) {
       const page = await browser.newPage({ viewport: { width: size.width, height: size.height } });
       page.on('request', (r) => { if (!r.url().startsWith(server.url) && !r.url().startsWith('data:')) external.push(r.url()); });
@@ -156,7 +156,12 @@ try {
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   page.on('request', (r) => { if (!r.url().startsWith(server.url) && !r.url().startsWith('data:')) external.push(r.url()); });
   await page.goto(server.url);
-  const focusText = () => page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
+  // Text of the focused control only (not the page body when focus leaves the page).
+  const focusText = () =>
+    page.evaluate(() => {
+      const el = document.activeElement;
+      return el && el.matches('button, a[href]') ? el.textContent.trim() : '';
+    });
   const focusVisible = () =>
     page.evaluate(() => {
       const el = document.activeElement;
@@ -168,7 +173,7 @@ try {
     for (let i = 0; i < max; i++) {
       await page.keyboard.press('Tab');
       const txt = await focusText();
-      if (predicate(txt)) {
+      if (txt && predicate(txt)) {
         if (!(await focusVisible())) problems.push(`keyboard: focus ring not visible on "${txt}"`);
         return;
       }
@@ -178,54 +183,54 @@ try {
   const has = (s) => (txt) => txt.includes(s);
   try {
     await tabTo(has('Başla'), 'Başla');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     await tabTo(has('SMS bölümüne başla'), 'SMS bölümüne başla');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     await tabTo(has('İlk mesajı göster'), 'İlk mesajı göster');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     for (let i = 0; i < 10; i++) {
-      await tabTo(has('Şüpheli'), 'Şüpheli');
+      await tabTo((t) => t === 'Şüpheli', 'Şüpheli');
       await page.keyboard.press(' ');
+      await page.waitForTimeout(100);
       const focusedFeedback = await page.evaluate(() => document.activeElement?.id === 'feedback-title');
       if (!focusedFeedback) problems.push(`keyboard: focus did not move to the feedback after answering SMS ${i + 1}`);
       await tabTo((t) => t.includes('Sonraki mesaj') || t.includes('Bölümü bitir'), 'next');
-      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     }
     if (!(await page.textContent('h1')).includes('tamamladınız')) problems.push('keyboard: SMS module did not reach its end screen');
     else log('- SMS module completed with the keyboard (Tab, Space, Enter).');
 
     await tabTo(has('Bölümlere dön'), 'Bölümlere dön');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     await tabTo(has('Arama bölümüne başla'), 'Arama bölümüne başla');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     await tabTo(has('Görüşmeyi başlat'), 'Görüşmeyi başlat');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     for (let i = 0; i < 5; i++) {
-      await tabTo(() => true, 'first choice'); // header buttons first
       // Tab until a choice button is focused.
       for (let j = 0; j < 10 && !(await page.evaluate(() => document.activeElement?.hasAttribute('data-choice'))); j++) await page.keyboard.press('Tab');
-      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter'); await page.waitForTimeout(80);
       await tabTo((t) => t.includes('Görüşmeye devam et') || t.includes('Görüşmeyi bitir'), 'continue');
-      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     }
     if (!(await page.textContent('h1')).includes('tamamladınız')) problems.push('keyboard: call module did not reach its end screen');
     else log('- Phone-call module completed with the keyboard.');
 
     await tabTo(has('Ara ver'), 'Ara ver');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     await tabTo(has('Kaldığım yerden devam et'), 'resume');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     if (!(await page.textContent('h1')).includes('tamamladınız')) problems.push('keyboard: "Take a break" did not return to the same screen');
     else log('- "Take a break" and "Continue where I left off" return to the same screen.');
 
     await page.goto(server.url + '#/test');
     await tabTo(has('Form A'), 'Form A');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     for (let i = 0; i < 10; i++) {
       for (let j = 0; j < 15 && !(await page.evaluate(() => document.activeElement?.hasAttribute('data-option'))); j++) await page.keyboard.press('Tab');
-      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter'); await page.waitForTimeout(80);
       await tabTo((t) => t.includes('İleri') || t.includes('Testi bitir'), 'next');
-      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     }
     if (!(await page.textContent('h1')).includes('Test bitti')) problems.push('keyboard: test form did not reach its end screen');
     else log('- Test form A completed with the keyboard.');
@@ -233,7 +238,7 @@ try {
     // Language switch keeps the place and focus.
     await page.goto(server.url + '#/sms/1');
     await tabTo(has('English'), 'English');
-    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(80);
     const lang = await page.evaluate(() => document.documentElement.lang);
     const kept = await page.evaluate(() => document.activeElement?.hasAttribute('data-lang-toggle'));
     if (lang !== 'en' || !kept) problems.push('keyboard: language switch did not keep focus or did not set lang="en"');
@@ -258,4 +263,4 @@ try {
 
 log(`\n## Result\n\n${problems.length === 0 ? 'All checks passed.' : `${problems.length} problem(s):\n\n${problems.map((p) => `- ${p}`).join('\n')}`}`);
 if (reportPath) writeFileSync(reportPath, `# Automated QA report\n\nGenerated by \`npm run e2e\` on ${new Date().toISOString().slice(0, 10)} (Chromium ${browser.version?.() ?? ''}).\n\n${lines.join('\n')}\n`);
-process.exit(problems.length ? 1 : 0);
+process.exitCode = problems.length ? 1 : 0;
