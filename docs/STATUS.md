@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-10 — M4 done (accessibility and QA pass). Deploy (M5) waits for the domain decision.
+Last updated: 2026-12-10 — M5 done: MVP deployed at https://cybersafe-seniors.pages.dev/ (all texts still drafts awaiting PSY review).
 
 ## Done
 - M1 — Project skeleton (Vite + TypeScript, no framework), design tokens from the accessibility rules (`src/styles/tokens.css`), content loader with validation (`src/content.ts`, `src/validate.ts`), Turkish/English interface strings (`content/ui.tr.json`, `content/ui.en.json`) with a language button on every screen, hash router, in-memory state.
@@ -36,11 +36,16 @@ Last updated: 2026-12-10 — M4 done (accessibility and QA pass). Deploy (M5) wa
 | Colour never the only cue | Done (icons + text labels on all verdicts and selections) |
 | Screenshots at 1024×768, 768×1024 and desktop for every screen | Done: `docs/status/m1`–`m3` |
 | Works in current Chrome, Safari and Edge | **Partly**: tested in Chromium only (the Chrome/Edge engine). Safari not tested (no WebKit in this environment); EEE should check on an iPad or Mac. |
-| Deployed at a stable URL | Not yet (M5) |
+| Deployed at a stable URL | Done: https://cybersafe-seniors.pages.dev/ |
 | README: run, edit content, deploy | Done |
 
+- M5 — Deployed to Cloudflare Pages, project `cybersafe-seniors`, uploaded with Wrangler from the build of this branch. I checked the live site: it loads, the SMS and call feedback work in a real browser, the security headers are served, there are no console or CSP errors and no requests to other sites. Screenshot: `docs/status/m5/`.
+
 ## Next
-- M5 — Deploy to Cloudflare Pages.
+- PSY reviews all texts in `content/` and sets `"status": "reviewed"`; PSY's real test forms replace the placeholders.
+- EEE checks the site in Safari on an iPad or Mac (not testable in this environment).
+- After any content change: rebuild and redeploy (README, "Deploy"), or connect the repo to the Pages project for automatic deploys.
+- The work is on branch `claude/ecstatic-hopper-pz1l4n`; `main` does not have it yet.
 
 ## For PSY review
 - All SMS texts are drafts. Points to check: the relative messages address the user as "Anne" (Mum); the feedback is one or two sentences plus a list of two or three warning signs plus one safe-action sentence, which is a little longer than the "two to three sentences" rule; the trustworthy examples say "looks trustworthy" rather than "is safe".
@@ -49,8 +54,7 @@ Last updated: 2026-12-10 — M4 done (accessibility and QA pass). Deploy (M5) wa
 - The test forms are placeholders. PSY's forms A and B need to replace them (same JSON shape, no answer key).
 
 ## Open questions
-- Domain or subdomain for the live site (asked at M5).
 - Real test questions from PSY, and whether they may sit in this public repo. See `docs/decisions.md`.
 
 ## Live URL
-- Not deployed yet.
+- https://cybersafe-seniors.pages.dev/ (production, deployed 2026-12-10 from commit of this branch).

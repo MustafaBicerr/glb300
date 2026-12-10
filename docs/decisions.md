@@ -9,12 +9,13 @@
 - **Language** (user, 2026-12-10): Turkish by default, English fully available through a language button on every screen. Draft scenario text is written in both languages and marked `"status": "draft"` for PSY review.
 - **Pre/post-test** (user, 2026-12-10): embedded in the product and anonymous. How this is done without collecting data is in the log entry of the same date below.
 - **Hosting** (user, 2026-12-10): Cloudflare Pages.
+- **Domain** (user, 2026-12-10): the free address https://cybersafe-seniors.pages.dev/. A custom subdomain can be added later.
+- **Deploy method** (user, 2026-12-10): direct upload with Wrangler using the Cloudflare API token in the build environment (not a Git connection). Consequence: content changes go live only after a redeploy.
 
 ## Open (ask the user; do not guess)
 
-1. **Domain or subdomain** for the live site. To be asked at M5.
-2. **Whether the repo stays public.** It currently is. See the privacy rules in `CLAUDE.md`. Note: with the test embedded, the test questions themselves are in this public repo (see log, 2026-12-10). The team should confirm that is acceptable, or keep the real questions out of the repo.
-3. **Real test questions.** The forms in `content/tests/` are placeholders written by the build session. PSY's forms A and B replace them.
+1. **Whether the repo stays public.** It currently is. See the privacy rules in `CLAUDE.md`. Note: with the test embedded, the test questions themselves are in this public repo (see log, 2026-12-10). The team should confirm that is acceptable, or keep the real questions out of the repo.
+2. **Real test questions.** The forms in `content/tests/` are placeholders written by the build session. PSY's forms A and B replace them.
 
 ## Differences from the source documents
 
@@ -30,3 +31,5 @@
 - 2026-12-10 — **Embedded test without data collection.** The form has no answer key and the product never scores it. At the end, the answers are shown on screen as a short list (for example "1 – B") for the facilitator to copy onto PSY's paper sheet next to the participant's code. The answers are cleared when the facilitator presses "Clear answers" or the tab is closed. Nothing is sent or stored. This keeps the "no personal data" rule and keeps test answers and results out of this public repository.
 - 2026-12-10 — **Hash routes** (`#/sms/3`). Needs no server rewrite rules and keeps the browser's Back button working.
 - 2026-12-10 — **No stored progress, a "Take a break" screen instead.** Every screen has a "Take a break" button. It pauses without losing progress and offers "Continue where I left off" or "Go to the home page".
+- 2026-12-10 — **Classic Pages, not Workers.** Current Wrangler sends `pages project create` to Workers by default. We used `--force` once to create a classic Pages project, because the team chose Pages and a `pages.dev` address. Later deploys need no flag.
+- 2026-12-10 — **Security headers** in `public/_headers`: a Content-Security-Policy that allows only the site's own files (inline styles allowed for the progress bar width), no referrer, no framing, device features off, `noindex` because this is a course prototype.

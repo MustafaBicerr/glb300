@@ -57,15 +57,20 @@ The full format is in `docs/content-schema.md`. You can edit a file directly on 
 
 ## Deploy (Cloudflare Pages)
 
-The site is static: the build output is the `dist/` folder.
+Live site: **https://cybersafe-seniors.pages.dev/** (Cloudflare Pages project `cybersafe-seniors`, production branch `main`).
 
-Connect the repository in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git) with:
+The site is static: the build output is the `dist/` folder. It is currently uploaded directly with Wrangler (no Git connection), so **a change only goes live after someone redeploys**:
 
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Environment variable: `NODE_VERSION` = `22`
+```bash
+export CLOUDFLARE_API_TOKEN=...      # from the Cloudflare dashboard, never commit it
+export CLOUDFLARE_ACCOUNT_ID=...
+npm run build
+npx wrangler pages deploy dist --project-name cybersafe-seniors --branch main
+```
 
-Every push to the production branch then rebuilds and publishes the site. The live URL is recorded in `docs/STATUS.md`.
+To have the site update by itself on every push instead, connect the repository to the same project in the Cloudflare dashboard (Workers & Pages → cybersafe-seniors → Settings → Builds) with build command `npm run build`, output directory `dist`, and environment variable `NODE_VERSION` = `22`.
+
+`public/_headers` sets the security and privacy headers (Content-Security-Policy, no referrer, no framing, noindex).
 
 ## Project documents
 
