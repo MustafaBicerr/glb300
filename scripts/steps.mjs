@@ -1,6 +1,7 @@
 // Screens to capture, in order. Each `run` drives the page from the URL.
 const answer = (kind) => async (p) => { await p.click(`[data-answer="${kind}"]`); };
 const next = async (p) => { await p.click('nav .btn:last-child'); };
+const choose = (safe) => async (p) => { await p.click(`[data-safe="${safe}"] >> nth=0`); };
 
 export const steps = [
   { name: '01-welcome', run: (p, url) => p.goto(url) },
@@ -19,4 +20,27 @@ export const steps = [
       await next(p);
     },
   },
+  { name: '20-call-intro', run: (p, url) => p.goto(url + '#/call') },
+  { name: '21-call-decision', run: next },
+  { name: '22-call-feedback-risky', run: choose(false) },
+  { name: '23-call-decision-2', run: next },
+  { name: '24-call-feedback-safe', run: choose(true) },
+  {
+    name: '25-call-done',
+    run: async (p) => {
+      for (let i = 2; i < 5; i++) { await next(p); await choose(true)(p); }
+      await next(p);
+    },
+  },
+  { name: '30-test-choose', run: (p, url) => p.goto(url + '#/test') },
+  { name: '31-test-question', run: async (p) => { await p.click('[data-form="form-a"]'); } },
+  { name: '32-test-selected', run: async (p) => { await p.click('[data-option="b"]'); } },
+  {
+    name: '33-test-done',
+    run: async (p) => {
+      await next(p);
+      for (let i = 1; i < 10; i++) { await p.click('[data-option="a"]'); await next(p); }
+    },
+  },
+  { name: '40-not-found', run: (p, url) => p.goto(url + '#/nowhere') },
 ];

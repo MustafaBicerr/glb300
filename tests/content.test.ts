@@ -44,3 +44,27 @@ describe('SMS module (spec 2.1)', () => {
     }
   });
 });
+
+import { call, testForms } from '../src/content';
+import { decisionsMinimum, decisionsRemaining } from '../src/validate';
+
+describe('phone-call module (spec 2.2)', () => {
+  it('has five decision points on every path', () => {
+    expect(call).toBeDefined();
+    expect(decisionsRemaining(call!, call!.start)).toBe(5);
+    expect(decisionsMinimum(call!, call!.start)).toBe(5);
+  });
+  it('does not put the safe answer in the same position every time', () => {
+    const positions = Object.values(call!.nodes)
+      .filter((n) => 'choices' in n)
+      .map((n) => ('choices' in n ? n.choices.findIndex((c) => c.safe) : -1));
+    expect(new Set(positions).size).toBeGreaterThan(1);
+  });
+});
+
+describe('test forms (spec 3)', () => {
+  it('has comparable forms A and B with 10 questions each', () => {
+    expect(testForms.map((f) => f.id)).toEqual(['form-a', 'form-b']);
+    for (const f of testForms) expect(f.questions).toHaveLength(10);
+  });
+});

@@ -537,3 +537,85 @@ strong {
 .signs {
   padding-left: 1.5em;
 }
+
+/* ---------- Phone call ---------- */
+.speaker {
+  font-weight: 700;
+  margin: 0 0 var(--space-1);
+}
+
+.bubble--you {
+  margin: 0 0 var(--space-2);
+  background: var(--info-bg);
+  border-radius: 1.25rem 0.25rem 1.25rem 1.25rem;
+}
+
+/* ---------- Test options ---------- */
+.option {
+  gap: var(--space-2);
+}
+
+.option__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-weight: 700;
+}
+
+.option__label {
+  flex: 1;
+}
+
+.option__check {
+  display: inline-flex;
+  flex: none;
+}
+
+.option--selected,
+.option--selected:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.option--selected .option__letter {
+  background: var(--on-primary);
+  color: var(--primary);
+  border-color: var(--on-primary);
+}
+
+/* aria-pressed already shows state through colour, letter fill and a check icon */
+.btn.option[aria-pressed='true'] {
+  outline: none;
+}
+
+.btn.option[aria-pressed='true']:focus-visible {
+  outline: 4px solid var(--focus-ring);
+}
+
+/* ---------- Facilitator answer table ---------- */
+.answers {
+  border-collapse: collapse;
+  margin: 0 0 var(--space-2);
+  min-width: 14rem;
+}
+
+.answers th,
+.answers td {
+  border: 2px solid var(--border);
+  padding: 0.25rem 1rem;
+  text-align: left;
+}
+
+.answers thead th {
+  background: var(--info-bg);
+}
+
+.answers td {
+  font-weight: 700;
+  font-size: var(--fs-h2);
+}

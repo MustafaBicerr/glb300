@@ -7,6 +7,8 @@ import { welcomeScreen } from './screens/welcome';
 import { modulesScreen } from './screens/modules';
 import { stopScreen } from './screens/stop';
 import { smsScreen } from './screens/sms';
+import { callScreen } from './screens/call';
+import { testScreen } from './screens/test';
 import { contentErrorScreen, notFoundScreen } from './screens/errors';
 
 export type RenderFocus = { focusLang?: boolean; focusId?: string };
@@ -25,6 +27,10 @@ function render(focus: RenderFocus = {}): void {
       return modulesScreen(focus);
     case 'sms':
       return smsScreen(route, focus);
+    case 'call':
+      return callScreen(route, focus);
+    case 'test':
+      return testScreen(route, focus);
     case 'stop':
       return stopScreen(route, focus);
     default:

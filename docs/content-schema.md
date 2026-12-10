@@ -39,12 +39,15 @@ How it is shown: the `feedbackCorrect` or `feedbackIncorrect` sentence (dependin
 
 Rules: invented sender names and numbers only; phone numbers masked with X (e.g. `0 5XX XXX XX 47`); links use the reserved `.example` domain and are displayed as text, never as working links. Feedback is two to three short sentences: warning sign first, then the safe action. Legitimate items have an empty `warningSigns` list and feedback that explains why they are fine.
 
-## Phone-call scenario
+## Phone-call scenario — `content/call.json`
 
 ```json
 {
   "id": "call-01",
   "status": "draft",
+  "callerName": { "tr": "Bilinmeyen numara", "en": "Unknown number" },
+  "callerNumber": "0 8XX XXX XX 00",
+  "recap": [ { "tr": "…", "en": "…" } ],
   "start": "n1",
   "nodes": {
     "n1": {
@@ -64,7 +67,33 @@ Rules: invented sender names and numbers only; phone numbers masked with X (e.g.
 }
 ```
 
-Five decision points. Each choice has short feedback on why it is safer or riskier. A choice that ends the call safely may point to `end`.
+Five decision points. Each choice has short feedback on why it is safer or riskier. A node with `choices` is a decision point; a node with `summary` is an ending (there can be more than one). Every `next` must name a node, and every path must reach an ending; `npm test` checks this and that every path has five decision points.
+
+In the draft, every choice moves on to the next decision point, so the user sees all five. The safe "hang up" choices say so in their feedback ("in real life this is the safest thing to do; in this exercise we carry on…"). When a choice is risky, the screen also shows the safe choice(s) of that decision point under "The safer answer".
+
+## Pre/post-test forms — `content/tests/*.json`
+
+Every file in `content/tests/` becomes a form on the test screen (sorted by file name). The forms have **no answer key** and the product never scores them; `npm test` rejects a `correct` or `answer` field. At the end the chosen option letters are shown for the facilitator to copy onto the paper form.
+
+```json
+{
+  "id": "form-a",
+  "status": "draft",
+  "title": { "tr": "Form A", "en": "Form A" },
+  "questions": [
+    {
+      "id": "a1",
+      "text": { "tr": "…", "en": "…" },
+      "options": [
+        { "id": "a", "label": { "tr": "…", "en": "…" } },
+        { "id": "b", "label": { "tr": "…", "en": "…" } }
+      ]
+    }
+  ]
+}
+```
+
+Option ids are shown as letters (`a` → A).
 
 ## UI strings
 

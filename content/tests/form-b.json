@@ -1,0 +1,311 @@
+{
+  "id": "form-b",
+  "status": "draft",
+  "title": {
+    "tr": "Form B",
+    "en": "Form B"
+  },
+  "note": "PLACEHOLDER questions written by the build session. Replace with PSY's form. Do not add an answer key: the product must not score the test.",
+  "questions": [
+    {
+      "id": "b1",
+      "text": {
+        "tr": "Bir SMS hesabınızın bloke edildiğini söylüyor ve bir bağlantıdan açmanızı istiyor. Ne yaparsınız?",
+        "en": "A text message says your account is blocked and asks you to unlock it through a link. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bağlantıya tıklamam. Bankamı kendim ararım.",
+            "en": "I don't click the link. I call my bank myself."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hesabım kapanmasın diye hemen tıklarım.",
+            "en": "I click at once so my account is not closed."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "text": {
+        "tr": "Biri size yanlışlıkla kod gönderdiğini söyleyip kodu geri istiyor. Ne yaparsınız?",
+        "en": "Someone says they sent you a code by mistake and asks you to send it back. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kodu geri gönderirim.",
+            "en": "I send the code back."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kodu kimseye göndermem.",
+            "en": "I don't send the code to anyone."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "text": {
+        "tr": "Bir mesaj \"Büyük ödül kazandınız!\" diyor ve kimlik numaranızı istiyor. Bu mesaj nasıldır?",
+        "en": "A message says \"You have won a big prize!\" and asks for your ID number. What is this message like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "It is suspicious."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "It looks trustworthy."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "text": {
+        "tr": "Telefonda bir \"güvenlik görevlisi\", paranızı korumak için başka bir hesaba göndermenizi söylüyor. Ne yaparsınız?",
+        "en": "A \"security officer\" on the phone tells you to send your money to another account to protect it. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hiçbir yere para göndermem, aramayı kapatırım.",
+            "en": "I don't send money anywhere; I hang up."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Parayı söylenen hesaba gönderirim.",
+            "en": "I send the money to the account they give."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "text": {
+        "tr": "Bir mesajda \"Anne, telefonum bozuldu, acil para lazım\" yazıyor. Numara tanıdık değil. Ne yaparsınız?",
+        "en": "A message says \"Mum, my phone broke, I need money urgently\". You don't know the number. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Para gönderirim.",
+            "en": "I send the money."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yakınımı bildiğim numarasından arayıp sorarım.",
+            "en": "I call my relative on the number I know and ask."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "text": {
+        "tr": "Bir mesaj ödenmemiş bir cezanız olduğunu ve bugün bir bağlantıdan ödemenizi söylüyor. Bu mesaj nasıldır?",
+        "en": "A message says you have an unpaid fine and must pay it today through a link. What is this message like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "It looks trustworthy."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "It is suspicious."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "text": {
+        "tr": "Arayan kişi sizi çok acele ettiriyor ve telefonu kapatmamanızı istiyor. Bu ne anlama gelebilir?",
+        "en": "A caller rushes you a lot and tells you not to hang up. What could this mean?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bir dolandırıcılık işareti olabilir.",
+            "en": "It may be a sign of a scam."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önemli bir durum olduğunu gösterir, söyleneni yaparım.",
+            "en": "It shows something important is happening; I do what they say."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "text": {
+        "tr": "Bankanız, kartınızla yapılan bir harcamayı bildiriyor. Mesajda bağlantı yok ve sizden bilgi istenmiyor. Bu mesaj nasıldır?",
+        "en": "Your bank tells you about a purchase made with your card. There is no link and it asks for no information. What is this message like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "It is suspicious."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "It looks trustworthy."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b9",
+      "text": {
+        "tr": "Telefonda biri, bir işlemi durdurmak için kart numaranızı istiyor. Verir misiniz?",
+        "en": "Someone on the phone asks for your card number to stop a transaction. Do you give it?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hayır, vermem.",
+            "en": "No, I don't."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Evet, veririm.",
+            "en": "Yes, I do."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "text": {
+        "tr": "Şüpheli bir arama aldığınızda en güvenli davranış hangisidir?",
+        "en": "What is the safest thing to do when you get a suspicious call?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Konuşmaya devam edip ne istediklerini anlarım.",
+            "en": "I keep talking to find out what they want."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Aramayı kapatır, kurumu kendim ararım.",
+            "en": "I hang up and call the organisation myself."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    }
+  ]
+}
