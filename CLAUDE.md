@@ -31,9 +31,9 @@ It is an MVP, not a commercial platform. A mobile app is **not** required and mu
 
 ## Technical direction
 
-- Static single-page web app, no backend required (nothing is collected). Choose the simplest stack that gives a clean, maintainable result (for example Vite + TypeScript). Write the choice and reason in `docs/decisions.md`.
+- Vite + TypeScript single-page site served by one small Node server (Node 22.13+, built-in `node:sqlite`) that also stores the test-form results and serves the staff panel at `/admin`. Keep it simple and dependency-free; record stack changes in `docs/decisions.md`.
 - Interface language: see the open decision in `docs/decisions.md` (default Turkish, with an i18n structure so English can be added). Ask the user if it is still undecided when you reach the content step.
-- Hosting: the user has Cloudflare and Firebase connections and domains. Prefer Cloudflare Pages or Firebase Hosting. Ask the user which domain or subdomain to use before publishing.
+- Hosting (decided 2026-12-21): Docker container on the user's Contabo server behind the server's existing nginx, at `https://cybersafe.mbicer.com.tr` (Cloudflare DNS only, grey cloud). Cloudflare Pages / `pages.dev` is no longer used (blocked on some Turkish networks). Steps and server layout: `docs/deploy.md`.
 - Target screens: tablet (1024×768 and 768×1024) and desktop. Do not optimise for phones beyond not breaking.
 
 ## How to work

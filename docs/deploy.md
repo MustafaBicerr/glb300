@@ -1,45 +1,70 @@
 # Deploying on the Contabo server (cybersafe.mbicer.com.tr)
 
-Why not `pages.dev`: Turkish ISPs block `*.pages.dev` addresses (court decision of 25 Nov 2025, reported by Webtekno and others). Some networks block it, some do not, and mobile data does not help. A subdomain of our own domain avoids that. We could not test from a Turkish network in the build environment, so **step 5 is the real test**.
+Live address: **https://cybersafe.mbicer.com.tr** (staff panel: `/admin`).
 
-The app is one small Node server (Node 22.13+, built-in SQLite) that serves the site, receives test results, and serves the staff panel at `/admin`. Caddy in front gets the HTTPS certificate automatically.
+Why not `pages.dev`: Turkish ISPs block `*.pages.dev` addresses (court decision of 25 Nov 2025). Some networks block it, some do not. A subdomain of our own domain on our own server avoids that. We cannot test from Turkish networks in the build environment, so trying the address on several real networks is still needed (see `docs/STATUS.md`).
 
-## One-time setup
+## How it runs on this server (2026-12-21)
 
-1. **DNS.** In the DNS panel of `mbicer.com.tr` add an **A record**: name `cybersafe`, value = the Contabo server IP. If the DNS is on Cloudflare, set the record to **DNS only** (grey cloud), not proxied.
-2. **Server.** Docker and the Compose plugin must be installed. Ports 80 and 443 must be open.
-3. **Code.**
-   ```bash
-   git clone https://github.com/MustafaBicerr/glb300.git && cd glb300
-   git checkout main            # after the branch feature/data-voice has been merged
-   mkdir -p data
-   cp deploy/env.example deploy/.env
-   nano deploy/.env             # set ADMIN_PASSWORD and SESSION_SECRET (openssl rand -hex 32)
-   ```
-4. **Start.** `docker compose --env-file deploy/.env up -d --build`
-5. **Test from outside.** Open `https://cybersafe.mbicer.com.tr` on mobile data and on 2-3 different Wi-Fi networks, and on a friend's phone that could not open the old address. Then open `/admin`.
+The Contabo server already hosts other sites. Its **nginx on the host** owns ports 80 and 443 and gets certificates with certbot. So we do **not** start a second Caddy; we only add our own files.
+
+| What | Where |
+|---|---|
+| Code (git clone of `main`) | `/opt/cybersafe-seniors` |
+| App container | `docker compose` project `cybersafe-seniors`, listens on `127.0.0.1:3002` only (`APP_PORT` in `deploy/.env`) |
+| Secrets | `/opt/cybersafe-seniors/deploy/.env` (mode 600, git-ignored): `SITE_DOMAIN`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `APP_PORT=3002` |
+| Database + private answer key | `/opt/cybersafe-seniors/data/` (owned by uid 1000 = the `node` user in the container, mode 700, git-ignored) |
+| nginx site | `/etc/nginx/sites-available/cybersafe.mbicer.com.tr` (symlink in `sites-enabled`): port 80 redirects to HTTPS and serves `/.well-known/acme-challenge/` from `/var/www/certbot`; port 443 proxies to `127.0.0.1:3002` with `Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`. The app trusts these (`TRUST_PROXY=1`). |
+| Certificate | Let's Encrypt via `certbot certonly --webroot -w /var/www/certbot`; renewed by the server's existing `certbot.timer`, with a deploy hook that reloads nginx after renewal |
+| DNS | Cloudflare zone `mbicer.com.tr`: `cybersafe` **A 5.183.34.239, DNS only (grey cloud)**, no AAAA. Not proxied, so no Cloudflare layer in between and certbot can validate directly. |
+| Firewall | unchanged: ufw already allows 22/80/443; Docker ports are not reachable from outside (DOCKER-USER drop), everything goes through nginx |
+| Logs | Docker `json-file`, 10 MB × 3 per container (`docker-compose.yml`) |
+| Daily backup | `/etc/cron.d/cybersafe-backup`, 03:30 (before the server's 03:40 full backup, which copies it off the server encrypted): `deploy/backup.sh` → `/root/backups/cybersafe/cybersafe-<UTC time>.sqlite` (mode 600, folder 700), kept 14 days. Log: `/var/log/cybersafe-backup.log` |
+| Restart | `restart: unless-stopped`; the container comes back after a server reboot |
+
+On an **empty** server with nothing on 80/443 you can instead run `docker compose --env-file deploy/.env --profile caddy up -d --build`, which adds Caddy (`deploy/Caddyfile`) and gets the certificate by itself.
+
+## One-time setup (what was done)
+
+```bash
+cd /opt && git clone https://github.com/MustafaBicerr/glb300.git cybersafe-seniors && cd cybersafe-seniors
+umask 077 && mkdir -p data && chown 1000:1000 data && chmod 700 data
+cp deploy/env.example deploy/.env && chmod 600 deploy/.env
+#  edit deploy/.env: ADMIN_PASSWORD (long, random, generated on the server, never written in chat), SESSION_SECRET (openssl rand -hex 32), APP_PORT=3002
+docker compose --env-file deploy/.env up -d --build
+#  nginx: add the site file (port 80 block first), nginx -t && systemctl reload nginx
+certbot certonly --webroot -w /var/www/certbot -d cybersafe.mbicer.com.tr
+#  nginx: add the 443 block, nginx -t && systemctl reload nginx
+```
+
+`data/` must belong to uid 1000, otherwise the app cannot create the database.
+
+## Updating
+
+```bash
+cd /opt/cybersafe-seniors && deploy/update.sh
+```
+
+It takes a backup, runs `git pull --ff-only` and rebuilds the container. The database (`data/`) is kept.
 
 ## PSY's real answer key (needed for real scores)
 
 The test files in `content/tests/` are placeholders and contain no answers (the repo is public). Scores come from a private file on the server:
 
-1. Copy `server/answer-keys.example.json` to `data/answer-keys.json` on the server.
+1. Copy `server/answer-keys.example.json` to `data/answer-keys.json` on the server (owner uid 1000).
 2. Replace the letters with PSY's correct answers for forms A and B (keep `form-a` = `pre`, `form-b` = `post`).
-3. Restart: `docker compose restart app`. The red "answer key is an example" banner in the panel disappears.
+3. Restart: `docker compose --env-file deploy/.env restart app`. The red "answer key is an example" banner in the panel disappears.
 
 Never commit `data/`. It is git-ignored.
 
-## Updating
+## Changing the panel password
 
-```bash
-git pull && docker compose --env-file deploy/.env up -d --build
-```
+Edit `ADMIN_PASSWORD` in `deploy/.env`, then `docker compose --env-file deploy/.env up -d` (recreates the app with the new value).
 
-The database (`data/`) is kept.
+## Backup, restore and deleting data
 
-## Backup and deleting data
-
-- Backup: copy `data/cybersafe.sqlite` (or use "CSV indir" in the panel). Keep it private.
+- Backups: `/root/backups/cybersafe/`. A manual one: `deploy/backup.sh`. The CSV export in the panel is another copy; keep both private.
+- Restore: stop the app, copy a backup to `data/cybersafe.sqlite` (owner uid 1000), start the app.
 - A participant's records can be deleted one by one in the panel ("Tüm kayıtlar" tab).
 - Keep the CSV and the panel away from public places and shared screens. They contain names.
 

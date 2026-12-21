@@ -67,7 +67,7 @@ ADMIN_PASSWORD='long-password' npm start        # http://localhost:3000  (panel:
 
 For development: `npm run dev` (site, proxies `/api` to a server on port 3000).
 
-**Production** runs on the Contabo server at a subdomain of `mbicer.com.tr` with Docker and Caddy. The steps are in `docs/deploy.md`. The old Cloudflare Pages address (`cybersafe-seniors.pages.dev`) is blocked on some Turkish networks and is no longer used; it also has no server, so the test form cannot save there.
+**Production:** https://cybersafe.mbicer.com.tr (staff panel: `/admin`). It runs in Docker on the Contabo server behind the server's nginx. The steps are in `docs/deploy.md`; to update the live site run `deploy/update.sh` on the server. The old Cloudflare Pages address (`cybersafe-seniors.pages.dev`) is blocked on some Turkish networks and is no longer used; it also has no server, so the test form cannot save there.
 
 Secrets (`ADMIN_PASSWORD`, `SESSION_SECRET`) and the private answer key live only on the server (`deploy/.env`, `data/`), never in this repository.
 

@@ -10,14 +10,16 @@
 - **Pre/post-test** (user, 2026-12-10): embedded in the product and anonymous. How this is done without collecting data is in the log entry of the same date below.
 - ~~Hosting: Cloudflare Pages~~ (user, 2026-12-10). **Replaced 2026-12-21** by a Node server on the Contabo server, see log.
 - **Domain** (user, 2026-12-21): a subdomain of `mbicer.com.tr` (planned `cybersafe.mbicer.com.tr`) because `pages.dev` does not open on some Turkish networks.
-- **Deploy method** (2026-12-21): Docker Compose (app + Caddy) on Contabo, `docs/deploy.md`. Content changes go live after `git pull` and a rebuild.
+- **Domain** (decided 2026-12-21): `https://cybersafe.mbicer.com.tr`, Cloudflare DNS only (grey cloud) A record to the Contabo server.
+- **Deploy method** (2026-12-21): Docker Compose app container on Contabo behind the server's existing nginx + certbot (not the bundled Caddy, see log). `docs/deploy.md`. Content changes go live with `deploy/update.sh`.
+- **Caller voice** (user, 2026-12-21): VoxCPM2 (Apache-2.0, code + model), designed voice "kadın-a", not a real person. See `docs/audio.md` and log.
 
 ## Open (ask the user; do not guess)
 
 1. **Whether the repo stays public.** It currently is. See the privacy rules in `CLAUDE.md`. Note: with the test embedded, the test questions themselves are in this public repo (see log, 2026-12-10). The team should confirm that is acceptable, or keep the real questions out of the repo.
 2. **Real test questions and answer key.** The forms in `content/tests/` are placeholders. PSY's forms A and B replace them, and the correct answers go into `data/answer-keys.json` on the server (not in the repo).
 3. **Ethics / data protection (KVKK).** Names, age and gender are now collected. The proposal and the Week 1 consent text said "no personal data". PSY and the instructor must approve the consent wording (`test.privacy`, `test.info.*` in `content/ui.*.json`, version `draft-1`), the retention period, and who may see the panel. Until then treat the collected data as pilot data.
-4. **"Ceyda" voice source and licence.** Not identified yet. Recordings are not in the repo; see `docs/audio.md`.
+4. ~~"Ceyda" voice source and licence.~~ Closed 2026-12-21: VoxCPM2, designed voice, see Decided and `docs/audio.md`. A person still has to listen to and approve the five files.
 5. **Whether the repo stays public** (see 1 above; the real answer key is already kept out).
 
 ## Differences from the source documents
@@ -28,6 +30,12 @@
 - The proposal says no personal data is collected. On 2026-12-21 the user asked to collect first name, surname, gender and age at the start of test forms A and B and to store results in a database for the psychology team. This is a deliberate difference from the proposal; consent text and approval are open item 3.
 
 ## Log
+
+- 2026-12-21 — **Deployed behind the existing nginx, not Caddy.** The deploy task (`docs/prompts/deploy-contabo.md`) says to use the bundled app + Caddy if 80/443 are free. They are not: the Contabo server runs other sites behind nginx on the host, with certbot. A second proxy would have to take 80/443 from them. So `docker-compose.yml` now publishes the app on `127.0.0.1:${APP_PORT}` (3002 here) and Caddy only starts with `--profile caddy`. We added one nginx site file and one certbot certificate (webroot), nothing else on the server changed.
+- 2026-12-21 — **DNS only, no Cloudflare proxy.** `cybersafe.mbicer.com.tr` is an A record to 5.183.34.239 with the grey cloud. Reason: avoid another layer that could be blocked or interfere, and let certbot validate directly. No AAAA record: the zone has a proxied wildcard AAAA, which no longer applies to this name once it has its own record; the server's IPv6 is not used for this site.
+- 2026-12-21 — **Range requests.** The server answers `Range: bytes=…` with 206 (and 416 for impossible ranges). Safari/iOS need this to play `<audio>`. Tests in `tests/server.test.mjs`.
+- 2026-12-21 — **Backups.** `deploy/backup.sh` makes a consistent copy with SQLite `VACUUM INTO` through the running container (the host has no Node or sqlite3), keeps 14 days in `/root/backups/cybersafe/`, runs daily from `/etc/cron.d/cybersafe-backup`. Backups never go into git.
+- 2026-12-21 — **Voice made in the build environment, not on the server.** The task said to generate the recordings on the server at low priority. The server is shared with live sites and has no ffmpeg/Node; generating there would mean installing ~7 GB of tools on it. We generated them in the cloud build environment (4 CPU, 16 GB) with the same tool, voice and settings, and committed only the MP3s. The current PyTorch (2.16) no longer works with the pinned VoxCPM2 revision (`torch.jit.script` missing); we used torch 2.9.1 / torchaudio 2.9.1 / torchcodec 0.8.1 (CPU). English lines have no recordings (browser voice or text).
 
 - 2026-12-21 — **Results database and staff panel.** One Node server (no framework, built-in `node:sqlite`) serves the built site, `POST /api/submissions` and the panel at `/admin`. Chosen over Firebase/Cloudflare D1 because the domain and server (Contabo) already exist, there is no third-party processor for personal data, and it is a single small process. Table `submissions`: id, time, form, first name, surname, normalised person key, gender (female/male/na), age (18-110), answers, SMS/call counts, language, consent version. Pre/post are matched by the normalised name (lower case tr-TR, accents removed). Form A = pre-test, form B = post-test.
 - 2026-12-21 — **Answer key stays off the client and out of git.** Scores are computed on the server from `data/answer-keys.json` when the panel is read. Until PSY supplies it, an example key is used and a red banner says so. `content/tests/*` still must not hold answers (a test enforces it).
