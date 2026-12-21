@@ -60,7 +60,8 @@ try {
   // Media requests are not always reported as page responses; resource timing always lists them.
   const timing = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('n1.tr.mp3')).map((e) => e.responseStatus));
   const head = await ctx.request.get(base + 'audio/call-01/n1.tr.mp3', { headers: { Range: 'bytes=0-99' } });
-  timing.some((s) => s === 200 || s === 206) ? ok(`call: browser loaded n1.tr.mp3 (HTTP ${timing.join(',')})`) : bad(`call: n1.tr.mp3 not loaded by the browser ${JSON.stringify(timing)} ${JSON.stringify(mp3)}`);
+  const seen = mp3.find((x) => x.url.endsWith('/audio/call-01/n1.tr.mp3') && (x.status === 200 || x.status === 206) && x.type === 'audio/mpeg');
+  timing.some((s) => s === 200 || s === 206) || seen ? ok(`call: browser loaded n1.tr.mp3 (HTTP ${seen ? `${seen.status}, ${seen.type}` : timing.join(',')})`) : bad(`call: n1.tr.mp3 not loaded by the browser ${JSON.stringify(timing)} ${JSON.stringify(mp3)}`);
   head.status() === 206 && head.headers()['content-type'] === 'audio/mpeg' && head.headers()['content-range']?.startsWith('bytes 0-99/')
     ? ok(`call: Range request answered 206, ${head.headers()['content-range']}, audio/mpeg`) : bad(`call: Range request got ${head.status()} ${head.headers()['content-type']}`);
   if (!(await page.textContent('.bubble')).includes('Selin')) bad('call: text not on screen');

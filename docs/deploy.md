@@ -14,7 +14,7 @@ The Contabo server already hosts other sites. Its **nginx on the host** owns por
 | App container | `docker compose` project `cybersafe-seniors`, listens on `127.0.0.1:3002` only (`APP_PORT` in `deploy/.env`) |
 | Secrets | `/opt/cybersafe-seniors/deploy/.env` (mode 600, git-ignored): `SITE_DOMAIN`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `APP_PORT=3002` |
 | Database + private answer key | `/opt/cybersafe-seniors/data/` (owned by uid 1000 = the `node` user in the container, mode 700, git-ignored) |
-| nginx site | `/etc/nginx/sites-available/cybersafe.mbicer.com.tr` (symlink in `sites-enabled`): port 80 redirects to HTTPS and serves `/.well-known/acme-challenge/` from `/var/www/certbot`; port 443 proxies to `127.0.0.1:3002` with `Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`. The app trusts these (`TRUST_PROXY=1`). |
+| nginx site | `/etc/nginx/sites-available/cybersafe.mbicer.com.tr` (symlink in `sites-enabled`), IPv4 and IPv6 `listen` lines: port 80 redirects to HTTPS and serves `/.well-known/acme-challenge/` from `/var/www/certbot`; port 443 proxies to `127.0.0.1:3002` with `Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`. The app trusts these (`TRUST_PROXY=1`). |
 | Certificate | Let's Encrypt via `certbot certonly --webroot -w /var/www/certbot`; renewed by the server's existing `certbot.timer`, with a deploy hook that reloads nginx after renewal |
 | DNS | Cloudflare zone `mbicer.com.tr`: `cybersafe` **A 5.183.34.239, DNS only (grey cloud)**, no AAAA. Not proxied, so no Cloudflare layer in between and certbot can validate directly. |
 | Firewall | unchanged: ufw already allows 22/80/443; Docker ports are not reachable from outside (DOCKER-USER drop), everything goes through nginx |
@@ -57,7 +57,10 @@ The test files in `content/tests/` are placeholders and contain no answers (the 
 
 Never commit `data/`. It is git-ignored.
 
-## Changing the panel password
+## Panel password
+
+It was generated on the server and never written in chat or git. To read it on the server: `grep ADMIN_PASSWORD /opt/cybersafe-seniors/deploy/.env`.
+
 
 Edit `ADMIN_PASSWORD` in `deploy/.env`, then `docker compose --env-file deploy/.env up -d` (recreates the app with the new value).
 
