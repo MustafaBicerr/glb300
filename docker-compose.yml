@@ -1,5 +1,19 @@
-# Run on the Contabo server:  docker compose --env-file deploy/.env up -d --build
-# Caddy gets the HTTPS certificate by itself. DNS: A record for the subdomain -> server IP.
+# CyberSafe Seniors on the Contabo server (see docs/deploy.md).
+#
+#   Server that already has a reverse proxy on 80/443 (our case):
+#     docker compose --env-file deploy/.env up -d --build
+#     -> the app listens on 127.0.0.1:${APP_PORT} only; the existing proxy forwards
+#        https://cybersafe.mbicer.com.tr to it (X-Forwarded-For / -Proto, TRUST_PROXY=1).
+#
+#   Empty server with nothing on 80/443:
+#     docker compose --env-file deploy/.env --profile caddy up -d --build
+#     -> adds Caddy, which gets the HTTPS certificate by itself.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   app:
     build: .
@@ -9,9 +23,11 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in deploy/.env}
     volumes:
       - ./data:/data        # database + private answer key (answer-keys.json)
-    expose:
-      - "3000"
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    logging: *logging
   caddy:
+    profiles: [caddy]
     image: caddy:2-alpine
     restart: unless-stopped
     depends_on: [app]
@@ -24,6 +40,7 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    logging: *logging
 volumes:
   caddy_data:
   caddy_config:

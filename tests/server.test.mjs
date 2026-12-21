@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createApp } from '../server/app.mjs';
+import { createApp, parseRange } from '../server/app.mjs';
 import { normalizeName } from '../server/validate.mjs';
 
 const quiet = { warn() {}, error() {}, log() {} };
@@ -25,6 +25,8 @@ beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'cs-'));
   mkdirSync(join(dir, 'dist'));
   writeFileSync(join(dir, 'dist', 'index.html'), '<h1>site</h1>');
+  mkdirSync(join(dir, 'dist', 'audio'));
+  writeFileSync(join(dir, 'dist', 'audio', 'n1.tr.mp3'), Buffer.from([...Array(200).keys()].map((i) => i % 256)));
   writeFileSync(join(dir, 'secret.txt'), 'nope');
   app = createApp(
     { port: 0, host: '127.0.0.1', dataDir: join(dir, 'data'), distDir: join(dir, 'dist'), adminPassword: 'pw-test', sessionSecret: 's', keysFile: '', trustProxy: false },
@@ -115,6 +117,30 @@ describe('static files', () => {
     expect(r.status).toBe(200);
     expect(r.headers.get('content-security-policy')).toContain("default-src 'self'");
     expect(r.headers.get('x-frame-options')).toBe('DENY');
+  });
+  it('answers byte ranges for audio (Safari / iOS need 206)', async () => {
+    const full = await fetch(base + '/audio/n1.tr.mp3');
+    expect(full.status).toBe(200);
+    expect(full.headers.get('content-type')).toBe('audio/mpeg');
+    expect(full.headers.get('accept-ranges')).toBe('bytes');
+    const r = await fetch(base + '/audio/n1.tr.mp3', { headers: { Range: 'bytes=0-99' } });
+    expect(r.status).toBe(206);
+    expect(r.headers.get('content-range')).toBe('bytes 0-99/200');
+    expect(r.headers.get('content-length')).toBe('100');
+    const body = new Uint8Array(await r.arrayBuffer());
+    expect(body.length).toBe(100);
+    expect(body[99]).toBe(99);
+    const tail = await fetch(base + '/audio/n1.tr.mp3', { headers: { Range: 'bytes=150-' } });
+    expect(tail.headers.get('content-range')).toBe('bytes 150-199/200');
+    expect((await fetch(base + '/audio/n1.tr.mp3', { headers: { Range: 'bytes=500-' } })).status).toBe(416);
+  });
+  it('parses range headers', () => {
+    expect(parseRange(undefined, 10)).toBe(null);
+    expect(parseRange('bytes=0-', 10)).toEqual([0, 9]);
+    expect(parseRange('bytes=-3', 10)).toEqual([7, 9]);
+    expect(parseRange('bytes=2-50', 10)).toEqual([2, 9]);
+    expect(parseRange('bytes=5-2', 10)).toBe('invalid');
+    expect(parseRange('bytes=0-1,4-5', 10)).toBe(null);
   });
   it('does not leave the dist folder', async () => {
     for (const p of ['/..%2Fsecret.txt', '/%2e%2e/secret.txt', '/../secret.txt']) {

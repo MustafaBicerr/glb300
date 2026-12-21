@@ -39,6 +39,27 @@ const SECURITY = {
 
 const MAX_BODY = 32 * 1024;
 
+// One "bytes=a-b" range (the only form browsers send for media). Returns null to
+// serve the whole file, [start, end] for 206, or 'invalid' for 416.
+export function parseRange(header, size) {
+  if (!header) return null;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(header).trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null; // multi-range or odd syntax: send everything
+  let start;
+  let end;
+  if (m[1] === '') {
+    const suffix = Number(m[2]);
+    if (suffix === 0) return 'invalid';
+    start = Math.max(0, size - suffix);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return 'invalid';
+  return [start, end];
+}
+
 export function createApp(config, log = console) {
   const db = openDb(config.dataDir);
   const keys = loadKeys(config);
@@ -187,12 +208,26 @@ export function createApp(config, log = console) {
       return send(res, 404, 'Bulunamadı / Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
     }
     const hashed = pathname.startsWith('/assets/');
-    res.writeHead(200, {
+    const size = statSync(file).size;
+    const headers = {
       ...SECURITY,
       'Content-Type': MIME[extname(file)] ?? 'application/octet-stream',
-      'Content-Length': statSync(file).size,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': hashed ? 'public, max-age=31536000, immutable' : 'no-cache',
-    });
+    };
+    // Byte ranges: Safari / iOS only play <audio> when the server answers them with 206.
+    const range = parseRange(req.headers.range, size);
+    if (range === 'invalid') {
+      res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    if (range) {
+      const [start, end] = range;
+      res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+      if (req.method === 'HEAD') return res.end();
+      return createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { ...headers, 'Content-Length': size });
     if (req.method === 'HEAD') return res.end();
     createReadStream(file).pipe(res);
   }
