@@ -6,3 +6,9 @@ dist/
 *.log
 .wrangler/
 .firebase/
+
+# Runtime data: database, answer key, secrets. NEVER commit.
+data/
+*.sqlite
+*.sqlite-*
+deploy/.env

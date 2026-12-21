@@ -15,8 +15,8 @@
     "n1": {
       "speaker": "caller",
       "text": {
-        "tr": "İyi günler, ben Örnek Bank güvenlik biriminden Murat. Hesabınızdan şüpheli bir para çekme işlemi görüyoruz. Hemen önlem almamız gerekiyor.",
-        "en": "Good afternoon, this is Murat from the Ornek Bank security team. We can see a suspicious withdrawal from your account. We need to act right away."
+        "tr": "İyi günler, ben Örnek Bank güvenlik biriminden Selin. Hesabınızdan şüpheli bir para çekme işlemi görüyoruz. Hemen önlem almamız gerekiyor.",
+        "en": "Good afternoon, this is Selin from the Ornek Bank security team. We can see a suspicious withdrawal from your account. We need to act right away."
       },
       "choices": [
         {

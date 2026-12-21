@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-10 — M5 done: MVP deployed at https://cybersafe-seniors.pages.dev/ (all texts still drafts awaiting PSY review).
+Last updated: 2026-12-21 — M6–M8 done locally on branch `feature/data-voice` (voice, participant details, database, staff panel, Contabo deployment kit). Not deployed yet; `pages.dev` is blocked on some Turkish networks.
 
 ## Done
 - M1 — Project skeleton (Vite + TypeScript, no framework), design tokens from the accessibility rules (`src/styles/tokens.css`), content loader with validation (`src/content.ts`, `src/validate.ts`), Turkish/English interface strings (`content/ui.tr.json`, `content/ui.en.json`) with a language button on every screen, hash router, in-memory state.
@@ -20,6 +20,12 @@ Last updated: 2026-12-10 — M5 done: MVP deployed at https://cybersafe-seniors.
 - M4 — Accessibility and QA pass. `npm run e2e` (script `scripts/e2e.mjs`) checks 18 screen states in Turkish and English at 1024×768, 768×1024, 1440×900 and 200% zoom: axe-core (WCAG 2.2 A/AA + best practice + AAA contrast), no horizontal scrolling, all text ≥ 20 px, all headings ≥ 28 px, all buttons ≥ 48×48 px and at least 8 px apart. It also completes both modules and a test form with the keyboard only (focus ring checked on every control reached), checks the "Take a break" round trip and the language button, and confirms no cookies, no browser storage and no requests to other sites. Result: **all checks passed**. Report: `docs/status/m4/qa-report.md`. 200% zoom screenshots: `docs/status/m4/` (I looked at them).
 - M4 — `public/_headers` for Cloudflare Pages: strict Content-Security-Policy (own files only), no referrer, no framing, device features off, noindex. README rewritten: run, edit content, deploy.
 
+- M6 — Participant details and database. Test forms A and B first show a details screen (first name, surname, gender, age, consent box with error summary). When the form is finished the result is sent once to `POST /api/submissions` and stored in SQLite; the done screen shows saving / saved / failed with a retry button. Screenshots: `docs/status/m6/`.
+- M7 — Staff panel at `/admin` (password from `ADMIN_PASSWORD`): list by name/gender/age, sortable and filterable (gender, age range, 65–69 / 70+ quick filters, pre/post, name search), KPIs, an "Otomatik analiz özeti" card (rule-based statistics, minimum 5 people per group, always with caveats), records tab, delete, CSV export. Scores need PSY's key in `data/answer-keys.json`; until then an example key and a red banner are used. Checked: 12 server tests, 38 other tests, e2e incl. login, filters, sorting, delete, CSV, axe WCAG 2.2 AA on the panel.
+- M8 — Caller voice: autoplay when a question opens, Listen/Stop button, text always visible, recording files `public/audio/call-01/<node>.<lang>.mp3` else the browser Turkish voice else text only. **No Ceyda recordings are in the repo yet** (voice source/licence not confirmed). Caller renamed "Selin".
+- M9 (to do by the user) — Deploy to Contabo with `docs/deploy.md`, test from several Turkish networks, add PSY's answer key, add the voice recordings.
+- Full QA run after M8: `docs/status/m4/qa-report.md` says "All checks passed" (screens, keyboard, privacy of the learning modules, voice, staff panel).
+
 ## Acceptance criteria (spec section 7)
 
 | Criterion | State |
@@ -28,7 +34,7 @@ Last updated: 2026-12-10 — M5 done: MVP deployed at https://cybersafe-seniors.
 | Module B end to end, 5 decision points, feedback | Done, checked by e2e |
 | Welcome, chooser, progress, end summary, back/stop on every screen | Done |
 | All scenario and feedback text from `content/` | Done |
-| No requests with user data, no identifying storage, no trackers or external fonts | Done, checked by e2e |
+| No requests with user data, no identifying storage, no trackers or external fonts | Done for the learning modules (e2e). The test forms now send details to our own server by decision of 2026-12-21; no third parties |
 | No real URLs, phone numbers or institution names | Done, checked by `npm test` (names are "Örnek …"; PSY to confirm) |
 | Text sizes, contrast, button sizes and spacing | Done, checked by `npm test` and e2e |
 | Keyboard-operable with visible focus | Done, checked by e2e |
@@ -36,25 +42,27 @@ Last updated: 2026-12-10 — M5 done: MVP deployed at https://cybersafe-seniors.
 | Colour never the only cue | Done (icons + text labels on all verdicts and selections) |
 | Screenshots at 1024×768, 768×1024 and desktop for every screen | Done: `docs/status/m1`–`m3` |
 | Works in current Chrome, Safari and Edge | **Partly**: tested in Chromium only (the Chrome/Edge engine). Safari not tested (no WebKit in this environment); EEE should check on an iPad or Mac. |
-| Deployed at a stable URL | Done: https://cybersafe-seniors.pages.dev/ |
+| Deployed at a stable URL | **Open**: the old `pages.dev` address is blocked on some networks; the new address on `mbicer.com.tr` is not set up yet (`docs/deploy.md`) |
 | README: run, edit content, deploy | Done |
 
 - M5 — Deployed to Cloudflare Pages, project `cybersafe-seniors`, uploaded with Wrangler from the build of this branch. I checked the live site: it loads, the SMS and call feedback work in a real browser, the security headers are served, there are no console or CSP errors and no requests to other sites. Screenshot: `docs/status/m5/`.
 
 ## Next
-- PSY reviews all texts in `content/` and sets `"status": "reviewed"`; PSY's real test forms replace the placeholders.
-- EEE checks the site in Safari on an iPad or Mac (not testable in this environment).
-- After any content change: rebuild and redeploy (README, "Deploy"), or connect the repo to the Pages project for automatic deploys.
-- The work is on branch `claude/ecstatic-hopper-pz1l4n`; `main` does not have it yet.
+- Merge `feature/data-voice` into `main`, then deploy (`docs/deploy.md`) and test from several Turkish networks.
+- PSY: review all texts and the consent/privacy wording, supply the real forms A and B and the answer key.
+- Ethics/KVKK approval for collecting names (open item 3 in `docs/decisions.md`).
+- Voice: confirm the "Ceyda" source and licence, add the MP3s (`npm run audio:list`).
+- EEE: check in Safari on an iPad or Mac. Consider making the repo private.
 
 ## For PSY review
 - All SMS texts are drafts. Points to check: the relative messages address the user as "Anne" (Mum); the feedback is one or two sentences plus a list of two or three warning signs plus one safe-action sentence, which is a little longer than the "two to three sentences" rule; the trustworthy examples say "looks trustworthy" rather than "is safe".
 
-- The phone-call draft: caller name "Murat", tone of the risky-choice feedback, and the decision to keep going after a safe "hang up" choice so all five points are seen.
+- The phone-call draft: caller name "Selin" (changed from "Murat" because the caller is voiced by a female voice), tone of the risky-choice feedback, and the decision to keep going after a safe "hang up" choice so all five points are seen.
 - The test forms are placeholders. PSY's forms A and B need to replace them (same JSON shape, no answer key).
 
 ## Open questions
 - Real test questions from PSY, and whether they may sit in this public repo. See `docs/decisions.md`.
 
 ## Live URL
-- https://cybersafe-seniors.pages.dev/ (production, deployed 2026-12-10 from commit of this branch).
+- Old: https://cybersafe-seniors.pages.dev/ (blocked on some networks, static only, cannot save test results; do not use for the test).
+- New: to be set up at a subdomain of `mbicer.com.tr` (planned `cybersafe.mbicer.com.tr`).

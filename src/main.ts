@@ -1,5 +1,6 @@
 import './styles/app.css';
 import { contentErrors } from './content';
+import { stopAudio } from './audio';
 import { setLang, DEFAULT_LANG } from './i18n';
 import { setRerender } from './layout';
 import { currentRoute } from './router';
@@ -14,6 +15,7 @@ import { contentErrorScreen, notFoundScreen } from './screens/errors';
 export type RenderFocus = { focusLang?: boolean; focusId?: string };
 
 function render(focus: RenderFocus = {}): void {
+  stopAudio();
   if (contentErrors.length) {
     contentErrorScreen(contentErrors, focus);
     return;

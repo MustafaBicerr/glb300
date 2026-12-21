@@ -14,7 +14,7 @@ It is an MVP, not a commercial platform. A mobile app is **not** required and mu
 ## Hard rules
 
 - No real SMS, no real calls, no real institutions' branding. Names, numbers and links in scenarios are invented and non-functional (use reserved domains such as `.example`, never clickable real URLs).
-- The product collects **no personal data**: no names, no banking details, no passwords, no verification codes, no analytics that identify a person, no third-party trackers. If you add anything stored, keep it local to the browser and non-identifying, and record it in `docs/decisions.md`.
+- The learning modules collect **no personal data**. By the user's decision of 2026-12-21 only the two test forms collect first name, surname, gender and age (with a consent box) and store results on our own server (see `docs/decisions.md`). Never collect banking details, passwords or verification codes, and no analytics or third-party trackers. Record anything else you store in `docs/decisions.md`.
 - No timers or time pressure in the interface. The user can stop at any time.
 - This repository is **public**. Never commit secrets, API keys, tokens, volunteer names or contact details, consent forms, test answers or results. Credentials come from environment variables or the hosting dashboard only.
 - Scenario texts belong to PSY (Zeynep Tuluk). Keep all scenario/feedback text in content files (`content/`), not hard-coded in components, so PSY can edit them without touching code. Draft text you write is a placeholder for PSY review and must be marked `"status": "draft"`.

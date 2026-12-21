@@ -619,3 +619,159 @@ strong {
   font-weight: 700;
   font-size: var(--fs-h2);
 }
+
+/* ---------- Details form (test start) ---------- */
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field__label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  padding: 0;
+}
+
+.field__hint {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field__input:focus-visible,
+.tick input:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--focus-halo);
+}
+
+.field--error .field__input {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.field__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.radio-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-targets);
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tick input {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.tick:has(input:checked) {
+  border-color: var(--primary);
+  background: var(--info-bg);
+  font-weight: 700;
+}
+
+.error-summary {
+  border: 3px solid var(--danger);
+  background: var(--danger-bg);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.error-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--danger);
+}
+
+.error-summary ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap-targets);
+}
+
+.error-summary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.save h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.save--saved h2 {
+  color: var(--safe);
+}
+
+.save--failed h2 {
+  color: var(--danger);
+}
+
+/* ---------- Caller voice ---------- */
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-targets);
+  margin-top: var(--space-2);
+}
+
+.voice__status {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.note svg {
+  vertical-align: -0.2em;
+  margin-right: 0.5rem;
+}

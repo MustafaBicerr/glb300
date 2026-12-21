@@ -8,11 +8,14 @@
     "dev": "vite",
     "build": "npm run check && vite build",
     "preview": "vite preview",
+    "start": "node server/index.mjs",
     "check": "tsc --noEmit && vitest run",
     "test": "vitest run",
     "e2e": "node scripts/e2e.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "audio:list": "node scripts/audio-list.mjs"
   },
+  "engines": { "node": ">=22.13" },
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -33,13 +33,26 @@ export const steps = [
     },
   },
   { name: '30-test-choose', run: (p, url) => p.goto(url + '#/test') },
-  { name: '31-test-question', run: async (p) => { await p.click('[data-form="form-a"]'); } },
-  { name: '32-test-selected', run: async (p) => { await p.click('[data-option="b"]'); } },
+  { name: '31-test-details', run: async (p) => { await p.click('[data-form="form-a"]'); } },
+  { name: '32-test-details-errors', run: async (p) => { await p.click('button[type=submit]'); } },
   {
-    name: '33-test-done',
+    name: '33-test-question',
+    run: async (p) => {
+      await p.fill('#f-firstName', 'Deneme');
+      await p.fill('#f-lastName', 'Katılımcı');
+      await p.check('#f-gender-female');
+      await p.fill('#f-age', '70');
+      await p.check('#f-consent');
+      await p.click('button[type=submit]');
+    },
+  },
+  { name: '34-test-selected', run: async (p) => { await p.click('[data-option="b"]'); } },
+  {
+    name: '35-test-done',
     run: async (p) => {
       await next(p);
       for (let i = 1; i < 10; i++) { await p.click('[data-option="a"]'); await next(p); }
+      await p.waitForSelector('.save--saved');
     },
   },
   { name: '40-not-found', run: (p, url) => p.goto(url + '#/nowhere') },

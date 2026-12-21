@@ -55,22 +55,21 @@ Rules (the checks enforce them):
 
 The full format is in `docs/content-schema.md`. You can edit a file directly on GitHub ("Edit this file"). After you save, the checks run. If a check fails, the site is not updated, and the error message says which file and which text to fix.
 
-## Deploy (Cloudflare Pages)
+## Run and deploy
 
-Live site: **https://cybersafe-seniors.pages.dev/** (Cloudflare Pages project `cybersafe-seniors`, production branch `main`).
-
-The site is static: the build output is the `dist/` folder. It is currently uploaded directly with Wrangler (no Git connection), so **a change only goes live after someone redeploys**:
+The product is now one Node server (Node 22.13+) that serves the built site, stores test results in SQLite and serves the staff panel at `/admin`.
 
 ```bash
-export CLOUDFLARE_API_TOKEN=...      # from the Cloudflare dashboard, never commit it
-export CLOUDFLARE_ACCOUNT_ID=...
-npm run build
-npx wrangler pages deploy dist --project-name cybersafe-seniors --branch main
+npm ci
+npm run build                                   # checks + builds dist/
+ADMIN_PASSWORD='long-password' npm start        # http://localhost:3000  (panel: /admin)
 ```
 
-To have the site update by itself on every push instead, connect the repository to the same project in the Cloudflare dashboard (Workers & Pages → cybersafe-seniors → Settings → Builds) with build command `npm run build`, output directory `dist`, and environment variable `NODE_VERSION` = `22`.
+For development: `npm run dev` (site, proxies `/api` to a server on port 3000).
 
-`public/_headers` sets the security and privacy headers (Content-Security-Policy, no referrer, no framing, noindex).
+**Production** runs on the Contabo server at a subdomain of `mbicer.com.tr` with Docker and Caddy. The steps are in `docs/deploy.md`. The old Cloudflare Pages address (`cybersafe-seniors.pages.dev`) is blocked on some Turkish networks and is no longer used; it also has no server, so the test form cannot save there.
+
+Secrets (`ADMIN_PASSWORD`, `SESSION_SECRET`) and the private answer key live only on the server (`deploy/.env`, `data/`), never in this repository.
 
 ## Project documents
 
@@ -84,4 +83,8 @@ To have the site update by itself on every push instead, connect the repository 
 
 ## Privacy
 
-The site sets no cookies, uses no browser storage, loads no web fonts, analytics or trackers, and sends no requests to other sites. Answers are kept in the page's memory only and disappear when the page is closed. See `docs/decisions.md`.
+The learning modules (SMS and phone call) store nothing and send nothing: no cookies, no browser storage, no trackers, no requests to other sites. Only when someone starts a **test form** are first name, surname, gender and age asked (with a consent box), and the answers are sent to our own server when the form is finished. Results are visible only in the password-protected staff panel. See `docs/decisions.md` (2026-12-21) for the reasons and the open ethics point.
+
+## Caller voice
+
+See `docs/audio.md`.

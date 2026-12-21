@@ -35,7 +35,7 @@ A web-based educational prototype that runs in the browser of a computer or tabl
 
 ## 3. Constraints
 
-- No personal data, no banking information, no passwords, no verification codes. No real messages or calls.
+- The learning modules collect nothing. Only the two test forms ask first name, surname, gender and age (with consent) and send them to our own server (decision of 2026-12-21, see `docs/decisions.md`). Never banking information, passwords or verification codes. No real messages or calls.
 - No backend is required. If one is ever added, record the reason in `docs/decisions.md` and keep the no-personal-data rule.
 - Pre- and post-test (10 questions each, comparable forms A and B) are run by PSY. The proposal does not place them inside the product. Whether they are embedded is an open team decision (`docs/decisions.md`). If embedded, they must be anonymous.
 - The findings are preliminary (6–10 volunteers); the product must not claim proven effectiveness.

@@ -1,6 +1,7 @@
 import { h } from '../dom';
+import { audioUrl, speak, stopAudio } from '../audio';
 import { icon } from '../icons';
-import { loc, t } from '../i18n';
+import { getLang, loc, t } from '../i18n';
 import { backButton, button, nextButton, refresh, renderPage, verdictBadge } from '../layout';
 import { go, redirect, type Route } from '../router';
 import { call } from '../content';
@@ -55,6 +56,48 @@ function callCard(s: CallScenario, node: CallDecisionNode): HTMLElement {
   );
 }
 
+
+/**
+ * "Listen" button and status line under the phone card. The caller's line
+ * starts by itself when a question opens (unless the person switched the sound
+ * off); the button replays it or stops it.
+ */
+function voiceBlock(s: CallScenario, id: string, node: CallDecisionNode, autoplay: boolean): HTMLElement {
+  const status = h('p', { class: 'voice__status', id: 'voice-status', role: 'status', 'aria-live': 'polite' });
+  const label = h('span', null, t('call.sound.listen'));
+  const btn = h('button', { type: 'button', class: 'btn btn--secondary', 'data-voice': true }, icon('volume', 28), label);
+  let playing = false;
+
+  const show = (p: boolean, msg = '') => {
+    playing = p;
+    label.textContent = p ? t('call.sound.stop') : started ? t('call.sound.again') : t('call.sound.listen');
+    status.textContent = p ? t('call.sound.playing') : msg;
+  };
+  let started = false;
+
+  const play = async () => {
+    state.soundOn = true;
+    started = true;
+    show(true);
+    const r = await speak(audioUrl(s.id, id, getLang()), loc(node.text), getLang(), () => show(false));
+    if (r === 'blocked') show(false, t('call.sound.hint'));
+    else if (r === 'none') show(false);
+  };
+
+  btn.addEventListener('click', () => {
+    if (playing) {
+      state.soundOn = false;
+      stopAudio();
+      show(false);
+    } else {
+      void play();
+    }
+  });
+
+  if (autoplay && state.soundOn) setTimeout(() => void play(), 350);
+  return h('div', { class: 'voice', role: 'group', 'aria-label': t('call.sound.group') }, btn, status);
+}
+
 function feedback(node: CallDecisionNode, choiceIndex: number): HTMLElement {
   const choice = node.choices[choiceIndex];
   const safer = node.choices.filter((c) => c.safe && c !== choice);
@@ -91,6 +134,7 @@ function introScreen(s: CallScenario, focus: RenderFocus): void {
         h('p', { class: 'lead' }, t('call.intro.1')),
         h('p', null, t('call.intro.2', { n: decisionsRemaining(s, s.start) })),
         h('p', null, t('call.intro.3')),
+        h('div', { class: 'note' }, h('p', null, icon('volume', 28), t('call.sound.note'))),
       ],
       nav: [
         backButton(() => go('/modules')),
@@ -150,7 +194,9 @@ function stepScreen(s: CallScenario, k: number, focus: RenderFocus): void {
     {
       title: t('call.question'),
       progress: { current: k + 1, total, label: t('call.progress', { n: k + 1, total }) },
-      body: made ? [callCard(s, node), feedback(node, made.choice)] : [h('p', null, t('call.instruction')), callCard(s, node), choices],
+      body: made
+        ? [callCard(s, node), voiceBlock(s, id, node, false), feedback(node, made.choice)]
+        : [h('p', null, t('call.instruction')), callCard(s, node), voiceBlock(s, id, node, true), choices],
       nav: [
         backButton(() => go(k === 0 ? '/call' : `/call/${k}`)),
         made ? nextButton(() => go(lastStep ? '/call/done' : `/call/${k + 2}`), lastStep ? t('call.finish') : t('call.continue')) : null,
