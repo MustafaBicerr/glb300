@@ -31,6 +31,8 @@
 
 ## Log
 
+- 2026-12-21 — **Logout ends the session on the server.** Found during the live check by the server session: logout only cleared the cookie, so a copied cookie stayed valid for up to 8 h. Each session now has a random id; logout stores it in the SQLite table `revoked_sessions` until it would expire, so it also survives a restart. Test in `tests/server.test.mjs`. Sessions opened before this change must log in again.
+
 - 2026-12-21 — **Deployed behind the existing nginx, not Caddy.** The deploy task (`docs/prompts/deploy-contabo.md`) says to use the bundled app + Caddy if 80/443 are free. They are not: the Contabo server runs other sites behind nginx on the host, with certbot. A second proxy would have to take 80/443 from them. So `docker-compose.yml` now publishes the app on `127.0.0.1:${APP_PORT}` (3002 here) and Caddy only starts with `--profile caddy`. We added one nginx site file and one certbot certificate (webroot), nothing else on the server changed.
 - 2026-12-21 — **DNS only, no Cloudflare proxy.** `cybersafe.mbicer.com.tr` is an A record to 5.183.34.239 with the grey cloud. Reason: avoid another layer that could be blocked or interfere, and let certbot validate directly. No AAAA record: the zone has a proxied wildcard AAAA, which no longer applies to this name once it has its own record; the server's IPv6 is not used for this site.
 - 2026-12-21 — **Range requests.** The server answers `Range: bytes=…` with 206 (and 416 for impossible ranges). Safari/iOS need this to play `<audio>`. Tests in `tests/server.test.mjs`.

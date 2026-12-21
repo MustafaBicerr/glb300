@@ -105,6 +105,16 @@ describe('admin panel', () => {
     expect(ok.status).toBe(200);
     expect((await fetch(`${base}/api/admin/submissions/${id}`, { method: 'DELETE', headers: { cookie } })).status).toBe(404);
   });
+  it('logout ends the session on the server, not only in the browser', async () => {
+    const login = await post('/api/admin/login', { password: 'pw-test' });
+    const c = login.headers.get('set-cookie').split(';')[0];
+    expect((await fetch(base + '/api/admin/submissions', { headers: { cookie: c } })).status).toBe(200);
+    const out = await fetch(base + '/api/admin/logout', { method: 'POST', headers: { cookie: c } });
+    expect(out.status).toBe(200);
+    expect(out.headers.get('set-cookie')).toMatch(/Max-Age=0/);
+    expect((await fetch(base + '/api/admin/submissions', { headers: { cookie: c } })).status).toBe(401);
+    expect((await fetch(base + '/api/admin/submissions', { headers: { cookie } })).status).toBe(200); // other sessions stay
+  });
   it('blocks a forged cookie', async () => {
     const r = await fetch(base + '/api/admin/submissions', { headers: { cookie: 'cs_admin=eyJleHAiOjk5OTk5OTk5OTl9.AAAA' } });
     expect(r.status).toBe(401);

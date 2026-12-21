@@ -12,27 +12,55 @@ export function passwordMatches(given, expected) {
   return timingSafeEqual(sha(given), sha(expected));
 }
 
-export function makeSessions(secretFromEnv) {
+/**
+ * Signed session tokens: `<payload>.<hmac>`, payload = { sid, exp }.
+ * `revoked` remembers logged-out sessions until they expire (a Map by default;
+ * the app passes a SQLite-backed store so a logout also survives a restart).
+ */
+export function makeSessions(secretFromEnv, revoked = memoryRevocations()) {
   const secret = secretFromEnv || randomBytes(32).toString('hex');
   const sign = (payload) => createHmac('sha256', secret).update(payload).digest('base64url');
+  const read = (token, now) => {
+    if (typeof token !== 'string') return null;
+    const [payload, sig] = token.split('.');
+    if (!payload || !sig) return null;
+    const good = sign(payload);
+    if (sig.length !== good.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
+    try {
+      const data = JSON.parse(Buffer.from(payload, 'base64url').toString());
+      if (typeof data.sid !== 'string' || !(data.exp * 1000 > now)) return null;
+      return data;
+    } catch {
+      return null;
+    }
+  };
   return {
     create(now = Date.now()) {
-      const payload = Buffer.from(JSON.stringify({ exp: Math.floor(now / 1000) + SESSION_SECONDS })).toString('base64url');
+      const sid = randomBytes(16).toString('base64url');
+      const payload = Buffer.from(JSON.stringify({ sid, exp: Math.floor(now / 1000) + SESSION_SECONDS })).toString('base64url');
       return `${payload}.${sign(payload)}`;
     },
     verify(token, now = Date.now()) {
-      if (typeof token !== 'string') return false;
-      const [payload, sig] = token.split('.');
-      if (!payload || !sig) return false;
-      const good = sign(payload);
-      if (sig.length !== good.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return false;
-      try {
-        return JSON.parse(Buffer.from(payload, 'base64url').toString()).exp * 1000 > now;
-      } catch {
-        return false;
-      }
+      const data = read(token, now);
+      return Boolean(data) && !revoked.has(data.sid, now);
+    },
+    /** Ends a session on the server (logout): the same cookie no longer works. */
+    revoke(token, now = Date.now()) {
+      const data = read(token, now);
+      if (data) revoked.add(data.sid, data.exp, now);
     },
     maxAge: SESSION_SECONDS,
+  };
+}
+
+export function memoryRevocations() {
+  const map = new Map();
+  return {
+    has: (sid) => map.has(sid),
+    add(sid, exp, now = Date.now()) {
+      for (const [k, e] of map) if (e * 1000 <= now) map.delete(k);
+      map.set(sid, exp);
+    },
   };
 }
 

@@ -27,8 +27,26 @@ export function openDb(dataDir) {
       consent_version TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS submissions_person ON submissions (person_key);
+    CREATE TABLE IF NOT EXISTS revoked_sessions (
+      sid TEXT PRIMARY KEY,
+      exp INTEGER NOT NULL
+    );
   `);
   return db;
+}
+
+/** Logged-out panel sessions, kept until they would have expired anyway. */
+export function dbRevocations(db) {
+  const has = db.prepare('SELECT 1 FROM revoked_sessions WHERE sid = ?');
+  const add = db.prepare('INSERT OR REPLACE INTO revoked_sessions (sid, exp) VALUES (?, ?)');
+  const prune = db.prepare('DELETE FROM revoked_sessions WHERE exp <= ?');
+  return {
+    has: (sid) => Boolean(has.get(sid)),
+    add(sid, exp, now = Date.now()) {
+      prune.run(Math.floor(now / 1000));
+      add.run(sid, exp);
+    },
+  };
 }
 
 export function insertSubmission(db, v) {

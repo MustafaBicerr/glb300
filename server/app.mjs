@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { COOKIE, makeLimiter, makeSessions, parseCookies, passwordMatches } from './auth.mjs';
-import { deleteSubmission, insertSubmission, listSubmissions, openDb } from './db.mjs';
+import { dbRevocations, deleteSubmission, insertSubmission, listSubmissions, openDb } from './db.mjs';
 import { loadKeys, score } from './keys.mjs';
 import { validateSubmission } from './validate.mjs';
 
@@ -63,7 +63,7 @@ export function parseRange(header, size) {
 export function createApp(config, log = console) {
   const db = openDb(config.dataDir);
   const keys = loadKeys(config);
-  const sessions = makeSessions(config.sessionSecret);
+  const sessions = makeSessions(config.sessionSecret, dbRevocations(db));
   const submitLimit = makeLimiter(40, 60_000);
   const loginFails = makeLimiter(8, 15 * 60_000);
 
@@ -162,6 +162,7 @@ export function createApp(config, log = console) {
     if (url.pathname.startsWith('/api/admin/')) {
       if (!config.adminPassword) return api(res, 503, { error: 'disabled' });
       if (url.pathname === '/api/admin/logout' && req.method === 'POST') {
+        sessions.revoke(parseCookies(req.headers.cookie)[COOKIE]);
         return api(res, 200, { ok: true }, { 'Set-Cookie': `${COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0` });
       }
       if (!isAdmin(req)) return api(res, 401, { error: 'auth' });
