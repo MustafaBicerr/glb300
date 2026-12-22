@@ -1,0 +1,61 @@
+{
+  "_note": "TEST-ONLY key for automated tests: every answer is \"a\". NOT the real key. The real key is only on the server in data/answer-keys.json and must never be committed.",
+  "forms": {
+    "messages": {
+      "answers": {
+        "m1": "a",
+        "m2": "a",
+        "m3": "a",
+        "m4": "a",
+        "m5": "a",
+        "m6": "a",
+        "m7": "a",
+        "m8": "a",
+        "m9": "a",
+        "m10": "a"
+      }
+    },
+    "calls": {
+      "answers": {
+        "t1": "a",
+        "t2": "a",
+        "t3": "a",
+        "t4": "a",
+        "t5": "a",
+        "t6": "a",
+        "t7": "a",
+        "t8": "a",
+        "t9": "a",
+        "t10": "a"
+      }
+    },
+    "codes": {
+      "answers": {
+        "k1": "a",
+        "k2": "a",
+        "k3": "a",
+        "k4": "a",
+        "k5": "a",
+        "k6": "a",
+        "k7": "a",
+        "k8": "a",
+        "k9": "a",
+        "k10": "a"
+      }
+    },
+    "money": {
+      "answers": {
+        "p1": "a",
+        "p2": "a",
+        "p3": "a",
+        "p4": "a",
+        "p5": "a",
+        "p6": "a",
+        "p7": "a",
+        "p8": "a",
+        "p9": "a",
+        "p10": "a"
+      }
+    }
+  }
+}

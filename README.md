@@ -41,23 +41,24 @@ All texts are in the `content/` folder. You do not need to touch any code.
 | File | What it holds |
 |---|---|
 | `content/sms.json` | The 10 SMS messages, their feedback and the recap points |
-| `content/call.json` | The phone-call conversation, choices, feedback and recap |
-| `content/tests/form-a.json`, `form-b.json` | Pre/post-test questions (currently placeholders) |
+| `content/calls/call-01.json` … `call-05.json` | The five phone calls: what the caller says, the choices, feedback and recap |
+| `content/tests/01-messages.json` … `04-money.json` | The four test forms (10 questions each, one topic each), used as pre- and post-test |
 | `content/ui.tr.json`, `content/ui.en.json` | Buttons, headings and all other interface texts |
 
-Each text has a Turkish (`"tr"`) and an English (`"en"`) version. When a text has been reviewed, change its `"status"` from `"draft"` to `"reviewed"`. While any text is a draft, the footer says so.
+Each text has a Turkish (`"tr"`) and an English (`"en"`) version. All texts are final (`"status": "reviewed"`). If a new text is added and is not final yet, mark it `"draft"`.
 
 Rules (the checks enforce them):
 
 - Names, numbers and links are invented. Links end in `.example`. Phone numbers are masked with X, for example `0 5XX XXX XX 47`.
 - Feedback is short: the warning sign first, then the safe action.
-- Test files must not contain the correct answers (this repository is public).
+- Test files must not contain the correct answers (this repository is public). The answer key is only on the server (`data/answer-keys.json`, see `docs/deploy.md`).
+- A changed caller line needs a new recording (`docs/audio.md`).
 
 The full format is in `docs/content-schema.md`. You can edit a file directly on GitHub ("Edit this file"). After you save, the checks run. If a check fails, the site is not updated, and the error message says which file and which text to fix.
 
 ## Run and deploy
 
-The product is now one Node server (Node 22.13+) that serves the built site, stores test results in SQLite and serves the staff panel at `/admin`.
+The product is now one Node server (Node 22.13+) that serves the built site, stores sign-ups and every finished activity in SQLite and serves the staff panel at `/admin`.
 
 ```bash
 npm ci

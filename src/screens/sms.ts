@@ -1,20 +1,14 @@
 import { h } from '../dom';
 import { icon } from '../icons';
 import { loc, t } from '../i18n';
-import { backButton, button, nextButton, refresh, renderPage, verdictBadge } from '../layout';
+import { backButton, button, nextButton, refresh, renderPage, saveLine, verdictBadge } from '../layout';
 import { go, redirect, type Route } from '../router';
 import { sms } from '../content';
+import { FAKE_LINK_TEST, smsPhone, stamp } from '../phone';
+import { record, retry, forget } from '../record';
 import { resetSms, state } from '../state';
 import type { SmsItem } from '../types';
 import type { RenderFocus } from '../main';
-
-const FAKE_LINK = /([a-z0-9-]+(?:\.[a-z0-9-]+)*\.example(?:\/[^\s]*)?)/gi;
-const FAKE_LINK_TEST = /\.example\b/i;
-
-/** Message text with .example addresses styled like links (they are plain text and do nothing). */
-function messageText(text: string): (Node | string)[] {
-  return text.split(FAKE_LINK).map((part, i) => (i % 2 === 1 ? h('span', { class: 'fake-link' }, part) : part));
-}
 
 function firstUnanswered(): number {
   const n = sms!.items.length;
@@ -22,24 +16,14 @@ function firstUnanswered(): number {
   return n;
 }
 
-function phoneCard(item: SmsItem): HTMLElement {
-  return h(
-    'figure',
-    { class: 'phone', 'aria-labelledby': 'sms-sender' },
-    h(
-      'div',
-      { class: 'phone__top' },
-      h('span', { class: 'phone__avatar' }, icon('user', 28)),
-      h(
-        'div',
-        null,
-        h('span', { class: 'phone__label' }, t('sms.from')),
-        h('span', { class: 'phone__sender', id: 'sms-sender' }, loc(item.sender)),
-      ),
-    ),
-    h('div', { class: 'phone__body' }, h('blockquote', { class: 'bubble' }, h('p', null, ...messageText(loc(item.text))))),
-    h('figcaption', { class: 'phone__note' }, FAKE_LINK_TEST.test(loc(item.text)) ? t('sms.fictionalLink') : t('sms.fictional')),
-  );
+function phoneFor(item: SmsItem, answered: boolean): HTMLElement {
+  const text = loc(item.text);
+  return smsPhone({
+    sender: loc(item.sender),
+    text,
+    note: FAKE_LINK_TEST.test(text) ? t('sms.fictionalLink') : t('sms.fictional'),
+    stamp: answered ? stamp(item.isSuspicious ? 'danger' : 'safe', item.isSuspicious ? t('sms.suspicious') : t('sms.legit')) : null,
+  });
 }
 
 function feedback(item: SmsItem, answeredSuspicious: boolean): HTMLElement {
@@ -48,67 +32,50 @@ function feedback(item: SmsItem, answeredSuspicious: boolean): HTMLElement {
   return h(
     'section',
     { class: `feedback ${correct ? 'feedback--correct' : 'feedback--incorrect'}`, 'aria-labelledby': 'feedback-title' },
-    h(
-      'h2',
-      { id: 'feedback-title', tabindex: '-1' },
-      icon(correct ? 'check' : 'info', 32),
-      h('span', null, correct ? t('sms.correct') : t('sms.incorrect')),
-    ),
-    h('p', { class: 'feedback__answer' }, t('sms.yourAnswer', { answer: yourAnswer })),
+    h('h2', { id: 'feedback-title', tabindex: '-1' }, icon(correct ? 'checkCircle' : 'info', 32), h('span', null, correct ? t('sms.correct') : t('sms.incorrect'))),
     h(
       'p',
       { class: 'feedback__verdict' },
       h('span', null, t('sms.verdictLabel')),
       ' ',
       item.isSuspicious ? verdictBadge('danger', t('sms.suspicious')) : verdictBadge('safe', t('sms.legit')),
+      h('span', { class: 'feedback__answer' }, t('sms.yourAnswer', { answer: yourAnswer })),
     ),
     h('p', null, loc(correct ? item.feedbackCorrect : item.feedbackIncorrect)),
-    item.warningSigns.length
-      ? [h('h3', null, t('sms.signs')), h('ul', { class: 'signs' }, item.warningSigns.map((s) => h('li', null, loc(s))))]
-      : null,
-    h('h3', null, t('sms.safeAction')),
-    h('p', null, loc(item.safeAction)),
+    item.warningSigns.length ? [h('h3', null, t('sms.signs')), h('ul', { class: 'signs' }, item.warningSigns.map((s) => h('li', null, loc(s))))] : null,
+    h('div', { class: 'safe-action' }, h('h3', null, icon('shield', 26), h('span', null, t('sms.safeAction'))), h('p', null, loc(item.safeAction))),
   );
 }
 
 function introScreen(focus: RenderFocus): void {
-  const started = state.smsAnswers.some((a) => a !== undefined);
-  const resumeAt = firstUnanswered();
   const total = sms!.items.length;
+  const resumeAt = firstUnanswered();
+  const started = resumeAt > 0 && resumeAt < total;
+  const begin = () => {
+    if (resumeAt >= total) {
+      resetSms();
+      forget('sms');
+    }
+    go('/sms/1');
+  };
   renderPage(
     {
-      title: t('modules.sms.title'),
+      title: t('sms.title'),
       body: [
-        h('p', { class: 'lead' }, t('sms.intro.1', { n: total })),
-        h('p', null, t('sms.intro.2')),
-        h('p', null, t('sms.intro.3')),
-        h(
-          'div',
-          { class: 'example-answers', 'aria-hidden': 'true' },
-          verdictBadge('safe', t('sms.legit')),
-          verdictBadge('danger', t('sms.suspicious')),
-        ),
+        h('p', { class: 'lead' }, t('sms.intro', { n: total })),
+        h('div', { class: 'example-answers', 'aria-hidden': 'true' }, verdictBadge('safe', t('sms.legit')), verdictBadge('danger', t('sms.suspicious'))),
+        h('p', { class: 'fine' }, icon('info', 24), h('span', null, t('sms.intro.note'))),
       ],
       nav: [
-        backButton(() => go('/modules')),
-        started && resumeAt < total
+        backButton(() => go('/hub')),
+        started
           ? h(
               'div',
               { class: 'nav-group' },
-              button(
-                t('sms.restart'),
-                () => {
-                  resetSms();
-                  go('/sms/1');
-                },
-                { variant: 'secondary' },
-              ),
+              button(t('sms.restart'), () => { resetSms(); forget('sms'); go('/sms/1'); }, { variant: 'secondary' }),
               nextButton(() => go(`/sms/${resumeAt + 1}`), t('sms.resume')),
             )
-          : nextButton(() => {
-              if (resumeAt >= total) resetSms();
-              go('/sms/1');
-            }, t('sms.begin')),
+          : nextButton(begin, t('sms.begin')),
       ],
     },
     focus,
@@ -120,42 +87,38 @@ function messageScreen(index: number, focus: RenderFocus): void {
   const item = items[index];
   const answer = state.smsAnswers[index];
   const isLast = index === items.length - 1;
-
-  const answerButtons = h(
-    'div',
-    { class: 'choice-row', role: 'group', 'aria-labelledby': 'page-title' },
-    button(
-      t('sms.legit'),
-      () => {
-        state.smsAnswers[index] = false;
-        refresh({ focusId: 'feedback-title' });
-      },
-      { variant: 'secondary', iconName: 'check', attrs: { 'data-answer': 'legit' } },
-    ),
-    button(
-      t('sms.suspicious'),
-      () => {
-        state.smsAnswers[index] = true;
-        refresh({ focusId: 'feedback-title' });
-      },
-      { variant: 'secondary', iconName: 'warning', attrs: { 'data-answer': 'suspicious' } },
-    ),
-  );
+  const choose = (suspicious: boolean) => {
+    state.smsAnswers[index] = suspicious;
+    refresh({ focusId: 'feedback-title' });
+  };
 
   renderPage(
     {
       title: t('sms.question'),
+      variant: 'stage',
       progress: { current: index + 1, total: items.length, label: t('sms.progress', { n: index + 1, total: items.length }) },
       body: [
-        answer === undefined ? h('p', null, t('sms.instruction')) : null,
-        phoneCard(item),
-        answer === undefined ? answerButtons : feedback(item, answer),
+        h(
+          'div',
+          { class: 'stage' },
+          h('div', { class: 'stage__device' }, phoneFor(item, answer !== undefined)),
+          h(
+            'div',
+            { class: 'stage__side' },
+            answer === undefined
+              ? h(
+                  'div',
+                  { class: 'verdict-buttons', role: 'group', 'aria-labelledby': 'page-title' },
+                  button(t('sms.legit'), () => choose(false), { variant: 'secondary', iconName: 'check', extraClass: 'btn--verdict btn--verdict-safe', attrs: { 'data-answer': 'legit' } }),
+                  button(t('sms.suspicious'), () => choose(true), { variant: 'secondary', iconName: 'warning', extraClass: 'btn--verdict btn--verdict-danger', attrs: { 'data-answer': 'suspicious' } }),
+                )
+              : feedback(item, answer),
+          ),
+        ),
       ],
       nav: [
         backButton(() => go(index === 0 ? '/sms' : `/sms/${index}`)),
-        answer !== undefined
-          ? nextButton(() => go(isLast ? '/sms/done' : `/sms/${index + 2}`), isLast ? t('sms.finish') : t('sms.nextMessage'))
-          : null,
+        answer !== undefined ? nextButton(() => go(isLast ? '/sms/done' : `/sms/${index + 2}`), isLast ? t('sms.finish') : t('sms.nextMessage')) : null,
       ],
     },
     focus,
@@ -163,30 +126,20 @@ function messageScreen(index: number, focus: RenderFocus): void {
 }
 
 function doneScreen(focus: RenderFocus): void {
-  const total = sms!.items.length;
+  const items = sms!.items;
+  const correct = items.filter((item, i) => state.smsAnswers[i] === item.isSuspicious).length;
+  record('sms', 'sms', 'sms', items.map((_, i) => state.smsAnswers[i] === true));
   renderPage(
     {
       title: t('sms.done.title'),
       body: [
-        h('p', { class: 'lead' }, t('sms.done.text', { n: total })),
-        h(
-          'section',
-          { class: 'note', 'aria-labelledby': 'recap-title' },
-          h('h2', { id: 'recap-title' }, t('recap.title')),
-          h('ul', null, sms!.recap.map((r) => h('li', null, loc(r)))),
-        ),
-        h('p', null, t('sms.done.next')),
+        h('div', { class: 'result' }, h('span', { class: 'result__mark', 'aria-hidden': 'true' }, icon('check', 44)), h('p', { class: 'lead' }, t('sms.done.score', { n: items.length, correct }))),
+        saveLine(state.saveStatus.sms, () => retry('sms')),
+        h('section', { class: 'recap', 'aria-labelledby': 'recap-title' }, h('h2', { id: 'recap-title' }, t('recap.title')), h('ul', null, sms!.recap.map((r) => h('li', null, loc(r))))),
       ],
       nav: [
-        button(
-          t('sms.done.again'),
-          () => {
-            resetSms();
-            go('/sms/1');
-          },
-          { variant: 'secondary' },
-        ),
-        nextButton(() => go('/modules'), t('nav.modules')),
+        button(t('sms.done.again'), () => { resetSms(); forget('sms'); go('/sms/1'); }, { variant: 'secondary' }),
+        nextButton(() => go('/hub'), t('nav.hub')),
       ],
     },
     focus,
@@ -194,7 +147,7 @@ function doneScreen(focus: RenderFocus): void {
 }
 
 export function smsScreen(route: Route, focus: RenderFocus): void {
-  if (!sms) return redirect('/modules');
+  if (!sms) return redirect('/hub');
   const [, step] = route.path;
   const total = sms.items.length;
   if (step === undefined) return introScreen(focus);

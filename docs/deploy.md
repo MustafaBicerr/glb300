@@ -47,13 +47,17 @@ cd /opt/cybersafe-seniors && deploy/update.sh
 
 It takes a backup, runs `git pull --ff-only` and rebuilds the container. The database (`data/`) is kept.
 
-## PSY's real answer key (needed for real scores)
+## Answer key (needed for scores)
 
-The test files in `content/tests/` are placeholders and contain no answers (the repo is public). Scores come from a private file on the server:
+The test files in `content/tests/` contain no answers (the repo is public). Scores come from a private file on the server, `data/answer-keys.json` (git-ignored, mounted into the container at `/data`):
 
-1. Copy `server/answer-keys.example.json` to `data/answer-keys.json` on the server (owner uid 1000).
-2. Replace the letters with PSY's correct answers for forms A and B (keep `form-a` = `pre`, `form-b` = `post`).
-3. Restart: `docker compose --env-file deploy/.env restart app`. The red "answer key is an example" banner in the panel disappears.
+```json
+{ "forms": { "messages": { "answers": { "m1": "b", "…": "…" } }, "calls": { … }, "codes": { … }, "money": { … } } }
+```
+
+1. Put the file at `/opt/cybersafe-seniors/data/answer-keys.json` (owner uid 1000, mode 600).
+2. Restart: `docker compose --env-file deploy/.env restart app`. Without the file the panel shows a red "answer key not found" banner and tests are stored but not scored.
+3. `deploy/backup.sh` keeps a dated copy of it next to each database backup.
 
 Never commit `data/`. It is git-ignored.
 

@@ -1,0 +1,225 @@
+{
+  "id": "call-05",
+  "status": "reviewed",
+  "title": {
+    "tr": "Hattınız kapanacak",
+    "en": "\"Your line will be cut off\""
+  },
+  "topic": {
+    "tr": "Kod, uygulama yükletme ve ekran paylaşımı",
+    "en": "Codes, installing an app and sharing your screen"
+  },
+  "persona": {
+    "tr": "Kendini telefon şirketi çalışanı olarak tanıtan biri",
+    "en": "Someone who says they work for your phone company"
+  },
+  "callerName": {
+    "tr": "Bilinmeyen numara",
+    "en": "Unknown number"
+  },
+  "callerNumber": "0 8XX XXX XX 09",
+  "start": "n1",
+  "recap": [
+    {
+      "tr": "Hattınızın kapanacağını söyleyen aramalara hemen inanmayın.",
+      "en": "Do not believe calls that say your line will be cut off."
+    },
+    {
+      "tr": "Telefonunuza gelen kodu kimseyle paylaşmayın.",
+      "en": "Do not share the code sent to your phone with anyone."
+    },
+    {
+      "tr": "Arayan birinin söylediği uygulamayı yüklemeyin.",
+      "en": "Do not install an app a caller tells you to."
+    },
+    {
+      "tr": "Ekranınızı ve banka uygulamanızı kimseye göstermeyin.",
+      "en": "Do not show your screen or banking app to anyone."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Merhaba, Örnek Telekom müşteri hizmetlerinden Burcu. Hattınızın kaydı güncellenmediği için hattınız bugün kapanacak.",
+        "en": "Hello, this is Burcu from Example Telecom customer service. Your line will be cut off today because its registration was not updated."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Kapanmasın! Ne yapmam lazım?",
+            "en": "Please do not cut it off! What do I need to do?"
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Hattınızın kapanacağını söyleyerek sizi telaşlandırmak istiyor. Önce durun ve kendiniz kontrol edin.",
+            "en": "The caller wants to panic you by saying your line will be cut. Stop first and check it yourself."
+          },
+          "next": "n2"
+        },
+        {
+          "label": {
+            "tr": "Hattımı kendim, şirketin mağazasından kontrol ederim.",
+            "en": "I will check my line myself at the company's shop."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Hattınızla ilgili bir sorunu resmî yollardan kendiniz sorun. Bu alıştırmada devam ediyoruz.",
+            "en": "Very good. Ask about any problem with your line yourself, through official channels. In this practice we carry on."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Güncelleme için telefonunuza bir kod gönderdim. Kodu bana okur musunuz?",
+        "en": "I have sent a code to your phone for the update. Could you read the code to me?"
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Telefonuma gelen kodu kimseye söylemem.",
+            "en": "I never tell anyone the code sent to my phone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Kod yalnızca sizin içindir. Şirket çalışanları kodu sormaz.",
+            "en": "Correct. The code is for you only. Company staff never ask for it."
+          },
+          "next": "n3"
+        },
+        {
+          "label": {
+            "tr": "Kod geldi, okuyorum.",
+            "en": "The code has arrived, I am reading it out."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Bu kodla hattınızı, mesajlaşma uygulamanızı ya da banka hesabınızı ele geçirebilirler.",
+            "en": "With this code they can take over your line, your messaging app or your bank account."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Size yardımcı olabilmem için telefonunuza bir destek uygulaması yükleyelim. Adını söylüyorum.",
+        "en": "So that I can help you, let us install a support app on your phone. I will tell you its name."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Yükleyeyim, siz halledin.",
+            "en": "I will install it, you sort it out."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Bu tür uygulamalar, arayan kişinin telefonunuzu uzaktan görmesini ve kullanmasını sağlayabilir.",
+            "en": "Apps like this can let the caller see and use your phone from far away."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Uygulamayı torunum yüklesin, siz ona anlatın.",
+            "en": "Let my grandchild install it, you explain it to them."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Uygulamayı kim yüklerse yüklesin, telefonunuz arayanın eline geçebilir. Hiç yüklemeyin.",
+            "en": "Whoever installs it, your phone can fall into the caller's hands. Do not install it at all."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Telefonda söylenen bir uygulamayı yüklemem.",
+            "en": "I do not install an app someone tells me to on the phone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Arayan birinin söylediği uygulamayı yüklemeyin.",
+            "en": "Very good. Do not install an app a caller tells you to."
+          },
+          "next": "n4"
+        }
+      ]
+    },
+    "n4": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Uygulamayı açınca ekranda bir sayı çıkacak. O sayıyı bana söylemeniz yeterli, ekranınızı göreceğim.",
+        "en": "When you open the app, a number will appear on the screen. Just tell me that number and I will see your screen."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Ekranımı kimseyle paylaşmam.",
+            "en": "I do not share my screen with anyone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Ekranınızı gören biri, şifrelerinizi ve kodlarınızı da görebilir.",
+            "en": "Correct. Someone who sees your screen can also see your passwords and codes."
+          },
+          "next": "n5"
+        },
+        {
+          "label": {
+            "tr": "Peki, sayıyı söylüyorum.",
+            "en": "All right, I am telling you the number."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Bu sayıyla arayan kişi ekranınızı görebilir ve telefonunuzu yönetebilir.",
+            "en": "With this number the caller can see your screen and control your phone."
+          },
+          "next": "n5"
+        }
+      ]
+    },
+    "n5": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Son olarak banka uygulamanızı da açın lütfen. Hattınızla bağlantılı, kontrol etmem gerekiyor.",
+        "en": "Finally, please open your banking app too. It is linked to your line and I need to check it."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Açtım, bakabilirsiniz.",
+            "en": "I have opened it, you can look."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Telefon şirketinin banka uygulamanızla işi yoktur. Bu, paranızı almak için yapılan bir tuzaktır.",
+            "en": "A phone company has nothing to do with your banking app. This is a trap to take your money."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Hayır. Aramayı kapatıyorum.",
+            "en": "No. I am hanging up."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Harika. Aramayı kapatmak en güvenli davranıştır.",
+            "en": "Excellent. Hanging up is the safest thing to do."
+          },
+          "next": "end"
+        }
+      ]
+    },
+    "end": {
+      "summary": {
+        "tr": "Görüşme bitti. Bu kurgusal arayan, hattınızın kapanacağını söyleyip sizi telaşlandırdı, kod istedi, telefonunuza uygulama yükletmeye ve ekranınızı görmeye çalıştı, sonunda banka uygulamanızı açmanızı istedi. Bunların hepsi dolandırıcılık işaretidir.",
+        "en": "The call is over. This fictional caller panicked you about your line, asked for a code, tried to make you install an app and see your screen, and finally asked you to open your banking app. These are all signs of fraud."
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "call-03",
+  "status": "reviewed",
+  "title": {
+    "tr": "Hastaneden arıyoruz",
+    "en": "\"The hospital\" calling"
+  },
+  "topic": {
+    "tr": "Yakınınız kaza geçirdi, acil para",
+    "en": "A relative had an accident, urgent money"
+  },
+  "persona": {
+    "tr": "Kendini hastanede hemşire olarak tanıtan biri",
+    "en": "Someone who says they are a hospital nurse"
+  },
+  "callerName": {
+    "tr": "Bilinmeyen numara",
+    "en": "Unknown number"
+  },
+  "callerNumber": "0 5XX XXX XX 18",
+  "start": "n1",
+  "recap": [
+    {
+      "tr": "Kötü haber veren bir arayana hemen inanmayın.",
+      "en": "Do not believe a caller with bad news straight away."
+    },
+    {
+      "tr": "Yakınınızı bildiğiniz numaradan ya da başka bir aile üyesi üzerinden arayın.",
+      "en": "Call your relative on the number you know, or through another family member."
+    },
+    {
+      "tr": "Hastaneler acil tedavi için telefonda para istemez.",
+      "en": "Hospitals do not ask for money on the phone for emergency treatment."
+    },
+    {
+      "tr": "Acele ettirmek ve suçluluk duygusu yaratmak bir tuzaktır.",
+      "en": "Rushing you and making you feel guilty is a trap."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Alo, ben Örnek Hastanesi acil servisinden hemşire Derya. Oğlunuz trafik kazası geçirdi. Şu anda ameliyata alınıyor.",
+        "en": "Hello, this is nurse Derya from the emergency department of Example Hospital. Your son has had a traffic accident. He is being taken into surgery right now."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Kapatıp oğlumu kendi numarasından arayacağım.",
+            "en": "I will hang up and call my son on his own number."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Kötü bir haberi önce kendiniz kontrol edin. Bu alıştırmada, arayanın neler deneyeceğini görmek için devam ediyoruz.",
+            "en": "Very good. Check bad news yourself first. In this practice we carry on, to see what the caller tries."
+          },
+          "next": "n2"
+        },
+        {
+          "label": {
+            "tr": "Eyvah! Ne gerekiyorsa yapın!",
+            "en": "Oh no! Do whatever it takes!"
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Korku ve telaş, dolandırıcıların en güçlü silahıdır. Önce durun ve haberi kendiniz kontrol edin.",
+            "en": "Fear and panic are the fraudster's strongest weapons. Stop first and check the news yourself."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Ameliyat için hemen bir ücret yatırılması gerekiyor. Ödeme yapılmazsa doktor ameliyata başlayamıyor.",
+        "en": "A fee must be paid for the surgery right away. Without payment the doctor cannot start the operation."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Ne kadar? Hemen göndereyim.",
+            "en": "How much? I will send it right away."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Hastaneler acil bir ameliyat için telefonda para istemez. Bu bir dolandırıcılık işaretidir.",
+            "en": "Hospitals do not ask for money on the phone for emergency surgery. This is a sign of fraud."
+          },
+          "next": "n3"
+        },
+        {
+          "label": {
+            "tr": "Acil ameliyat için telefonda para istenmez. Ödeme yapmam.",
+            "en": "Nobody asks for money on the phone for emergency surgery. I will not pay."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Acil tedavi, telefonla para gönderilmesine bağlı değildir.",
+            "en": "Correct. Emergency treatment does not depend on money sent over the phone."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Oğlunuzun telefonu kazada kırıldı, onu arayamazsınız. Lütfen bana güvenin, zaman çok az.",
+        "en": "Your son's phone was broken in the accident, you cannot call him. Please trust me, there is very little time."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Peki, size güveniyorum.",
+            "en": "All right, I trust you."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Arayan kişi, yakınınıza ulaşmanızı engellemeye çalışıyor. Bu, önemli bir uyarı işaretidir.",
+            "en": "The caller is trying to stop you from reaching your relative. This is an important warning sign."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Yine de oğlumun eşini ya da başka bir yakınımı arayacağım.",
+            "en": "I will still call my son's wife or another relative."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Bir yakınınıza ulaşmak, haberin doğru olup olmadığını hızla gösterir.",
+            "en": "Very good. Reaching a relative quickly shows whether the news is true."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Hangi hastanedesiniz? Parayı elden getireyim.",
+            "en": "Which hospital are you in? Let me bring the money in person."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Parayı elden götürmek de aynı tuzaktır. Önce yakınınızı kendiniz arayın.",
+            "en": "Taking the money in person is the same trap. First call your relative yourself."
+          },
+          "next": "n4"
+        }
+      ]
+    },
+    "n4": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Parayı size söyleyeceğim hesaba gönderin. Açıklamaya oğlunuzun adını yazmanız yeterli.",
+        "en": "Send the money to the account I will give you. Just write your son's name in the description."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Telefonda söylenen hiçbir hesaba para göndermem.",
+            "en": "I will not send money to any account given to me on the phone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Telefonda söylenen bir hesaba para göndermeyin.",
+            "en": "Correct. Do not send money to an account given to you on the phone."
+          },
+          "next": "n5"
+        },
+        {
+          "label": {
+            "tr": "Banka uygulamamı açıyorum, söyleyin.",
+            "en": "I am opening my banking app, tell me."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Gönderdiğiniz parayı geri almak çok zordur. Önce yakınınızı kendiniz arayın.",
+            "en": "Money you send is very hard to get back. First call your relative yourself."
+          },
+          "next": "n5"
+        }
+      ]
+    },
+    "n5": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Lütfen, her dakika önemli! Oğlunuzun hayatı sizin elinizde.",
+        "en": "Please, every minute counts! Your son's life is in your hands."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Haklısınız, hemen gönderiyorum.",
+            "en": "You are right, I am sending it now."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Suçluluk duygusu ve acele, sizi düşünmeden hareket ettirmek içindir. Durun ve kontrol edin.",
+            "en": "Guilt and hurry are used to make you act without thinking. Stop and check."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Aramayı kapatıyorum. Ailemle konuşacağım.",
+            "en": "I am hanging up. I will talk to my family."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Harika. Aramayı kapatıp ailenizle konuşmak en güvenli davranıştır.",
+            "en": "Excellent. Hanging up and talking to your family is the safest thing to do."
+          },
+          "next": "end"
+        }
+      ]
+    },
+    "end": {
+      "summary": {
+        "tr": "Görüşme bitti. Bu kurgusal arayan, hastane çalışanı gibi davranıp sizi korkuttu, acele ettirdi, yakınınızı aramanızı engellemeye çalıştı ve para istedi. Bunların hepsi dolandırıcılık işaretidir.",
+        "en": "The call is over. This fictional caller pretended to be hospital staff, scared you, rushed you, tried to stop you from calling your relative and asked for money. These are all signs of fraud."
+      }
+    }
+  }
+}

@@ -12,6 +12,13 @@ function file(name: string): unknown {
   return files[`../content/${name}`];
 }
 
+function folder(prefix: string): [string, unknown][] {
+  return Object.entries(files)
+    .filter(([path]) => path.startsWith(`../content/${prefix}/`))
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, data]) => [path.replace('../content/', ''), data]);
+}
+
 const errors: string[] = [];
 
 errors.push(...validateUi({ tr: file('ui.tr.json') as Record<string, unknown>, en: file('ui.en.json') as Record<string, unknown> }));
@@ -19,13 +26,15 @@ errors.push(...validateUi({ tr: file('ui.tr.json') as Record<string, unknown>, e
 const smsRaw = file('sms.json');
 if (smsRaw !== undefined) errors.push(...validateSms(smsRaw));
 
-const callRaw = file('call.json');
-if (callRaw !== undefined) errors.push(...validateCall(callRaw));
+const callList: CallScenario[] = [];
+for (const [name, data] of folder('calls')) {
+  const e = validateCall(data, name);
+  errors.push(...e);
+  if (e.length === 0) callList.push(data as CallScenario);
+}
 
 const tests: TestForm[] = [];
-for (const [path, data] of Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) {
-  if (!path.startsWith('../content/tests/')) continue;
-  const name = path.replace('../content/', '');
+for (const [name, data] of folder('tests')) {
   const e = validateTestForm(data, name);
   errors.push(...e);
   if (e.length === 0) tests.push(data as TestForm);
@@ -34,15 +43,9 @@ for (const [path, data] of Object.entries(files).sort(([a], [b]) => a.localeComp
 export const contentErrors: readonly string[] = errors;
 
 export const sms: SmsModule | undefined = smsRaw as SmsModule | undefined;
-export const call: CallScenario | undefined = callRaw as CallScenario | undefined;
+export const calls: readonly CallScenario[] = callList;
 export const testForms: readonly TestForm[] = tests;
 
-/** True when any scenario text is still an unreviewed draft (shown as a notice on screen). */
-export function hasDraftContent(): boolean {
-  return (
-    sms?.status === 'draft' ||
-    sms?.items.some((i) => i.status === 'draft') === true ||
-    call?.status === 'draft' ||
-    tests.some((t) => t.status === 'draft')
-  );
+export function findCall(id: string | undefined): CallScenario | undefined {
+  return calls.find((c) => c.id === id);
 }

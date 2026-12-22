@@ -1,0 +1,314 @@
+{
+  "id": "money",
+  "status": "reviewed",
+  "title": {
+    "tr": "Para İstekleri ve Ödüller",
+    "en": "Money Requests and Prizes"
+  },
+  "description": {
+    "tr": "Yakın taklidi, sahte ödül, kredi ve yatırım teklifleri",
+    "en": "Pretend relatives, fake prizes, loans and investment offers"
+  },
+  "questions": [
+    {
+      "id": "p1",
+      "text": {
+        "tr": "Yeni bir numaradan çocuğunuz olduğunu söyleyen biri acil para istiyor. Ne yaparsınız?",
+        "en": "Someone writing from a new number says they are your child and urgently asks for money. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Çocuğumu bildiğim eski numarasından ararım.",
+            "en": "I call my child on the old number I know."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hemen para gönderirim.",
+            "en": "I send the money straight away."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "text": {
+        "tr": "Bir mesajda \"Anne, telefonum bozuldu, acil para lazım\" yazıyor. Numara tanıdık değil. Ne yaparsınız?",
+        "en": "A message says \"Mum, my phone broke, I need money urgently\". You don't know the number. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Para gönderirim.",
+            "en": "I send the money."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yakınımı bildiğim numarasından arayıp sorarım.",
+            "en": "I call my relative on the number I know and ask."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "text": {
+        "tr": "Sosyal medyada torununuz olduğunu söyleyen bir hesap, acil borç istiyor. Ne yaparsınız?",
+        "en": "An account on social media that says it is your grandchild asks for an urgent loan. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hemen para gönderirim.",
+            "en": "I send money right away."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Torunumu bildiğim numarasından arayıp sorarım.",
+            "en": "I call my grandchild on the number I know and ask."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "text": {
+        "tr": "Bir arkadaşınızdan geldiği görünen mesajda “Kartım bloke oldu, biraz para gönderir misin?” yazıyor. Ne yaparsınız?",
+        "en": "A message that seems to come from a friend says “My card is blocked, can you send me some money?” What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Arkadaşımı arayıp kendisine sorarım.",
+            "en": "I call my friend and ask them."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Arkadaşım olduğu için gönderirim.",
+            "en": "It is my friend, so I send it."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "text": {
+        "tr": "Katılmadığınız bir çekilişte ödül kazandığınızı söyleyen bir mesaj, ödül için ücret istiyor. Bu mesaj nasıldır?",
+        "en": "A message says you won a prize draw you never entered and asks for a fee. What is this message like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "It looks trustworthy."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "It is suspicious."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "text": {
+        "tr": "Bir mesaj \"Büyük ödül kazandınız!\" diyor ve kimlik numaranızı istiyor. Bu mesaj nasıldır?",
+        "en": "A message says \"You have won a big prize!\" and asks for your ID number. What is this message like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "It is suspicious."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "It looks trustworthy."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "text": {
+        "tr": "Hiç başvurmadığınız bir kredinin onaylandığı, parayı almak için önce masraf ödemeniz gerektiği söyleniyor. Bu teklif nasıldır?",
+        "en": "You are told a loan you never applied for has been approved, and you must first pay a fee to get the money. What is this offer like?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Güvenilir görünüyor.",
+            "en": "Looks trustworthy."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şüpheli.",
+            "en": "Suspicious."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "text": {
+        "tr": "Size yüksek ve garantili kazanç vaat eden bir yatırım teklifi geliyor. Ne yaparsınız?",
+        "en": "You receive an investment offer that promises high, guaranteed profits. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şüphelenirim, kimseye para göndermem.",
+            "en": "I am suspicious and do not send money to anyone."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kaçırmamak için hemen para yatırırım.",
+            "en": "I invest at once so I do not miss it."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p9",
+      "text": {
+        "tr": "Kapınıza gelen biri, kendini görevli olarak tanıtıp evdeki paranızı “kontrol etmek” istiyor. Ne yaparsınız?",
+        "en": "Someone at your door says they are an official and wants to “check” the money in your home. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kimliğine bakıp paramı gösteririm.",
+            "en": "I look at their ID card and show my money."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kapıyı açmam, paramı göstermem, bir yakınımı ararım.",
+            "en": "I do not open the door or show my money, and I call someone close to me."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "text": {
+        "tr": "Emekli maaşınıza promosyon verileceğini söyleyen biri, bunun için kart bilgilerinizi istiyor. Ne yaparsınız?",
+        "en": "Someone says you will get a bonus with your pension and asks for your card details for it. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Vermem. Bankama kendim sorarım.",
+            "en": "I do not give them. I ask my bank myself."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Promosyonu kaçırmamak için veririm.",
+            "en": "I give them so I do not miss the bonus."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "calls",
+  "status": "reviewed",
+  "title": {
+    "tr": "Telefon Aramaları",
+    "en": "Phone Calls"
+  },
+  "description": {
+    "tr": "Kendini banka, polis ya da şirket çalışanı olarak tanıtan arayanlar",
+    "en": "Callers who say they are from a bank, the police or a company"
+  },
+  "questions": [
+    {
+      "id": "t1",
+      "text": {
+        "tr": "Arayan kişi kendini banka çalışanı olarak tanıtıyor ve paranızı \"güvenli hesaba\" aktarmanızı istiyor. Ne yaparsınız?",
+        "en": "A caller says they work for your bank and asks you to move your money to a \"safe account\". What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Parayı aktarırım.",
+            "en": "I move the money."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Aramayı kapatır, bankamı kendim ararım.",
+            "en": "I hang up and call my bank myself."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "text": {
+        "tr": "Telefonda bir \"güvenlik görevlisi\", paranızı korumak için başka bir hesaba göndermenizi söylüyor. Ne yaparsınız?",
+        "en": "A \"security officer\" on the phone tells you to send your money to another account to protect it. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hiçbir yere para göndermem, aramayı kapatırım.",
+            "en": "I don't send money anywhere; I hang up."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Parayı söylenen hesaba gönderirim.",
+            "en": "I send the money to the account they give."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "text": {
+        "tr": "Arayan kişi kendini polis olarak tanıtıyor ve evinizdeki altınları kapınıza gelecek bir görevliye teslim etmenizi istiyor. Ne yaparsınız?",
+        "en": "The caller says they are a police officer and asks you to hand over the gold in your home to an officer who will come to your door. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Görevli gelince teslim ederim.",
+            "en": "I hand it over when the officer comes."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Teslim etmem. Aramayı kapatıp karakolu kendim ararım.",
+            "en": "I do not hand it over. I hang up and call the police station myself."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "text": {
+        "tr": "Arayan kişi, bu konuşmayı ailenizden saklamanızı istiyor. Bu ne anlama gelebilir?",
+        "en": "A caller asks you to keep the call secret from your family. What could this mean?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Normal bir istektir.",
+            "en": "It is a normal request."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Bir dolandırıcılık işareti olabilir.",
+            "en": "It may be a sign of a scam."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "text": {
+        "tr": "Arayan kişi sizi çok acele ettiriyor ve telefonu kapatmamanızı istiyor. Bu ne anlama gelebilir?",
+        "en": "A caller rushes you a lot and tells you not to hang up. What could this mean?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bir dolandırıcılık işareti olabilir.",
+            "en": "It may be a sign of a scam."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önemli bir durum olduğunu gösterir, söyleneni yaparım.",
+            "en": "It shows something important is happening; I do what they say."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "text": {
+        "tr": "Ekranda görünen numara bankanızın numarasına benziyor. Bu, arayanın gerçekten bankanız olduğunu gösterir mi?",
+        "en": "The number on your screen looks like your bank's number. Does this show the caller is really your bank?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hayır. Ekranda görünen numara taklit edilebilir.",
+            "en": "No. The number on the screen can be faked."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Evet, numara aynıysa bankamdır.",
+            "en": "Yes, if the number is the same, it is my bank."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t7",
+      "text": {
+        "tr": "Arayan kişi sizi tehdit ediyor ve söylediğini yapmazsanız gözaltına alınacağınızı söylüyor. Ne yaparsınız?",
+        "en": "The caller threatens you and says you will be detained if you do not do what they say. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Korktuğum için söylediğini yaparım.",
+            "en": "I am scared, so I do what they say."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Aramayı kapatır, bir yakınıma anlatırım.",
+            "en": "I hang up and tell someone close to me."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8",
+      "text": {
+        "tr": "Telefon şirketinden aradığını söyleyen biri, telefonunuza bir uygulama yüklemenizi istiyor. Ne yaparsınız?",
+        "en": "Someone who says they are calling from your phone company asks you to install an app on your phone. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yüklemem. Aramayı kapatırım.",
+            "en": "I do not install it. I hang up."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Söylediği uygulamayı yüklerim.",
+            "en": "I install the app they name."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t9",
+      "text": {
+        "tr": "Hastaneden aradığını söyleyen biri, yakınınızın kaza geçirdiğini ve ameliyat için hemen para gerektiğini söylüyor. İlk ne yaparsınız?",
+        "en": "Someone who says they are calling from a hospital says your relative has had an accident and money is needed for surgery right away. What do you do first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "İstenen parayı hemen gönderirim.",
+            "en": "I send the money right away."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Yakınımı ve ailemi bildiğim numaralardan ararım.",
+            "en": "I call my relative and my family on the numbers I know."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "text": {
+        "tr": "Şüpheli bir arama aldığınızda en güvenli davranış hangisidir?",
+        "en": "What is the safest thing to do when you get a suspicious call?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Konuşmaya devam edip ne istediklerini anlarım.",
+            "en": "I keep talking to find out what they want."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Aramayı kapatır, kurumu kendim ararım.",
+            "en": "I hang up and call the organisation myself."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -22,6 +22,7 @@ export async function startServer(port = 4173, { extraDist } = {}) {
     DIST_DIR: distDir,
     ADMIN_PASSWORD: 'e2e-password',
     SESSION_SECRET: 'e2e-secret',
+    ANSWER_KEYS_FILE: join(process.cwd(), 'tests', 'fixtures', 'answer-keys.json'),
   };
   const child = spawn(process.execPath, ['server/index.mjs'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   const url = `http://127.0.0.1:${port}/`;

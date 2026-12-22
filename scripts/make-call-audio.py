@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make the caller recordings for the phone-call module from content/call.json.
+"""Make the caller recordings for one phone-call scenario from content/calls/<scenario>.json.
 
 The voice engine and the reference voice are NOT in this public repository. They come
 from the team's voice tool (VoxCPM2 + Whisper check, `tts.py`) and a reference
@@ -9,7 +9,7 @@ recording with its transcript next to it (`<voice>.wav` + `<voice>.txt`).
          --voice /path/to/voices/kadin-a.wav [--lang tr] [--nodes n1,n3] [--asr medium]
 
 For every node with speaker "caller" it reads the text exactly as written in
-content/call.json, makes each sentence separately (each one is checked by Whisper and
+content/calls/<scenario>.json, makes each sentence separately (each one is checked by Whisper and
 retried with another seed if it drifts from the text), joins them with 0.35 s pauses,
 normalises loudness to -16 LUFS and writes public/audio/<scenario>/<node>.<lang>.mp3
 (mono, 80 kbps). Then it checks every MP3 again: transcript vs text (CER), duration and
@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tts-dir", required=True, help="folder that holds tts.py")
     ap.add_argument("--voice", required=True, help="reference .wav (with a .txt transcript next to it)")
+    ap.add_argument("--scenario", default="call-01", help="scenario id: content/calls/<id>.json")
     ap.add_argument("--lang", default="tr")
     ap.add_argument("--nodes", default="", help="comma-separated node ids (default: all caller nodes)")
     ap.add_argument("--asr", default="medium", help="Whisper size for the check (medium | small)")
@@ -49,7 +50,7 @@ def main():
     if not voice.exists() or not voice.with_suffix(".txt").exists():
         sys.exit(f"need {voice} and {voice.with_suffix('.txt')} (reference recording + its transcript)")
 
-    call = json.loads((ROOT / "content" / "call.json").read_text(encoding="utf-8"))
+    call = json.loads((ROOT / "content" / "calls" / f"{a.scenario}.json").read_text(encoding="utf-8"))
     want = {n for n in a.nodes.split(",") if n}
     lines = [(nid, node["text"][a.lang]) for nid, node in call["nodes"].items()
              if node.get("speaker") == "caller" and (not want or nid in want)]

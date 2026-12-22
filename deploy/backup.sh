@@ -23,5 +23,7 @@ docker compose --env-file deploy/.env exec -T app node --disable-warning=Experim
 
 mv "data/$TMP" "$DEST/cybersafe-$STAMP.sqlite"
 chmod 600 "$DEST/cybersafe-$STAMP.sqlite"
-find "$DEST" -name 'cybersafe-*.sqlite' -type f -mtime +"$KEEP_DAYS" -delete
+# The answer key is not in git either: keep a copy next to the database.
+if [ -f data/answer-keys.json ]; then cp data/answer-keys.json "$DEST/answer-keys-$STAMP.json" && chmod 600 "$DEST/answer-keys-$STAMP.json"; fi
+find "$DEST" \( -name 'cybersafe-*.sqlite' -o -name 'answer-keys-*.json' \) -type f -mtime +"$KEEP_DAYS" -delete
 echo "backup: $DEST/cybersafe-$STAMP.sqlite ($(stat -c %s "$DEST/cybersafe-$STAMP.sqlite") bytes)"

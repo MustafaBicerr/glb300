@@ -8,6 +8,8 @@ export function loadConfig(env = process.env) {
     host: env.HOST ?? '0.0.0.0',
     /** Folder for the SQLite file and the (private) answer key. Mount it as a volume. */
     dataDir: resolve(env.DATA_DIR ?? './data'),
+    /** The public content files (scenarios, test forms), used to check and score results. */
+    contentDir: resolve(env.CONTENT_DIR ?? './content'),
     /** The built website (output of `npm run build`). */
     distDir: resolve(env.DIST_DIR ?? './dist'),
     /** Password for the monitoring panel. Empty = panel disabled. */

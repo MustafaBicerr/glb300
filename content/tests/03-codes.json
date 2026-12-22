@@ -1,0 +1,314 @@
+{
+  "id": "codes",
+  "status": "reviewed",
+  "title": {
+    "tr": "Şifre, Kod ve Kart Bilgileri",
+    "en": "Passwords, Codes and Card Details"
+  },
+  "description": {
+    "tr": "Doğrulama kodu, şifre ve kart bilgilerini korumak",
+    "en": "Keeping verification codes, passwords and card details safe"
+  },
+  "questions": [
+    {
+      "id": "k1",
+      "text": {
+        "tr": "Telefonunuza gelen doğrulama kodunu biri sizden istiyor. Ne yaparsınız?",
+        "en": "Someone asks you for the verification code that arrived on your phone. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kodu kimseyle paylaşmam.",
+            "en": "I don't share the code with anyone."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Acil olduğunu söylediği için kodu veririm.",
+            "en": "I give the code because they say it is urgent."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "text": {
+        "tr": "Biri size yanlışlıkla kod gönderdiğini söyleyip kodu geri istiyor. Ne yaparsınız?",
+        "en": "Someone says they sent you a code by mistake and asks you to send it back. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Kodu geri gönderirim.",
+            "en": "I send the code back."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Kodu kimseye göndermem.",
+            "en": "I don't send the code to anyone."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k3",
+      "text": {
+        "tr": "Bir banka çalışanı telefonda internet bankacılığı şifrenizi sorabilir mi?",
+        "en": "Can a bank employee ask for your online banking password on the phone?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Evet, sorabilir.",
+            "en": "Yes, they can."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hayır, sormaz.",
+            "en": "No, they do not."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k4",
+      "text": {
+        "tr": "Banka kartınızın şifresini kimlerle paylaşabilirsiniz?",
+        "en": "Who can you share your bank card PIN with?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Banka çalışanıyla paylaşabilirim.",
+            "en": "I can share it with a bank employee."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Hiç kimseyle paylaşmam.",
+            "en": "I do not share it with anyone."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k5",
+      "text": {
+        "tr": "Telefonda biri, bir işlemi durdurmak için kart numaranızı istiyor. Verir misiniz?",
+        "en": "Someone on the phone asks for your card number to stop a transaction. Do you give it?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hayır, vermem.",
+            "en": "No, I don't."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Evet, veririm.",
+            "en": "Yes, I do."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k6",
+      "text": {
+        "tr": "Bir arayan ya da bir internet sayfası, kartınızın arkasındaki üç haneli güvenlik kodunu istiyor. Bu kod nasıl bir bilgidir?",
+        "en": "A caller or a web page asks for the three-digit security code on the back of your card. What kind of information is this code?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Şifre gibi gizli tutulması gereken bir bilgidir.",
+            "en": "It must be kept secret, like a password."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Önemsiz bir bilgidir, söylenebilir.",
+            "en": "It is not important, it can be shared."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k7",
+      "text": {
+        "tr": "Bir arayan, “güvenliğiniz için” internet bankacılığı şifrenizi değiştirmenizi ve yeni şifreyi ona söylemenizi istiyor. Ne yaparsınız?",
+        "en": "A caller asks you to change your online banking password “for your safety” and to tell them the new one. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Yeni şifremi söylerim.",
+            "en": "I tell them my new password."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Şifremi kimseye söylemem.",
+            "en": "I do not tell my password to anyone."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k8",
+      "text": {
+        "tr": "Biri size para göndereceğini ve bunun için kart şifrenize ihtiyacı olduğunu söylüyor. Bu doğru mu?",
+        "en": "Someone says they will send you money and need your card PIN to do it. Is this true?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Hayır. Para almak için şifre gerekmez.",
+            "en": "No. You do not need a PIN to receive money."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Evet, şifre gerekir.",
+            "en": "Yes, the PIN is needed."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k9",
+      "text": {
+        "tr": "İnternet bankacılığı şifrenizi bir kâğıda yazıp banka kartınızla birlikte cüzdanınızda taşımak nasıldır?",
+        "en": "What about writing your online banking password on a piece of paper and carrying it in your wallet with your bank card?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Güvenlidir, unutmamak için iyidir.",
+            "en": "It is safe, it helps me not forget."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Risklidir. Cüzdan kaybolursa ikisi birden ele geçer.",
+            "en": "It is risky. If the wallet is lost, both are lost together."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    },
+    {
+      "id": "k10",
+      "text": {
+        "tr": "Banka kartınız kaybolduğunda ya da çalındığında ne yapmalısınız?",
+        "en": "What should you do when your bank card is lost or stolen?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "tr": "Bankamı bildiğim numaradan hemen arayıp kartı kapattırırım.",
+            "en": "I call my bank on the number I know straight away and have the card blocked."
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "tr": "Birkaç gün bekler, kartın bulunmasını umarım.",
+            "en": "I wait a few days and hope the card turns up."
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "tr": "Emin değilim.",
+            "en": "I am not sure."
+          }
+        }
+      ]
+    }
+  ]
+}

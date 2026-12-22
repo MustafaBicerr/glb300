@@ -1,15 +1,45 @@
 {
   "id": "call-01",
-  "status": "draft",
-  "callerName": { "tr": "Bilinmeyen numara", "en": "Unknown number" },
+  "status": "reviewed",
+  "title": {
+    "tr": "Bankadan arıyoruz",
+    "en": "\"Your bank\" calling"
+  },
+  "topic": {
+    "tr": "Güvenli hesap, kod ve şifre tuzağı",
+    "en": "The \"safe account\", code and password trap"
+  },
+  "persona": {
+    "tr": "Kendini banka güvenlik görevlisi olarak tanıtan biri",
+    "en": "Someone who says they work in bank security"
+  },
+  "callerName": {
+    "tr": "Bilinmeyen numara",
+    "en": "Unknown number"
+  },
   "callerNumber": "0 8XX XXX XX 00",
   "start": "n1",
   "recap": [
-    { "tr": "Bankalar telefonda kod, şifre veya kart bilgisi sormaz.", "en": "Banks do not ask for codes, passwords or card details on the phone." },
-    { "tr": "\"Güvenli hesap\" diye bir şey yoktur. Para aktarmayın.", "en": "There is no such thing as a \"safe account\". Do not transfer money." },
-    { "tr": "Acele ettiren ve gizlilik isteyen arayanlara güvenmeyin.", "en": "Do not trust callers who rush you or ask you to keep a secret." },
-    { "tr": "Şüphelenirseniz aramayı kapatın. Bankanızı kartınızın arkasındaki numaradan arayın.", "en": "If in doubt, hang up. Call your bank on the number on the back of your card." },
-    { "tr": "Bir yakınınıza danışmaktan çekinmeyin.", "en": "Do not hesitate to talk it over with someone you trust." }
+    {
+      "tr": "Bankalar telefonda kod, şifre veya kart bilgisi sormaz.",
+      "en": "Banks do not ask for codes, passwords or card details on the phone."
+    },
+    {
+      "tr": "\"Güvenli hesap\" diye bir şey yoktur. Para aktarmayın.",
+      "en": "There is no such thing as a \"safe account\". Do not transfer money."
+    },
+    {
+      "tr": "Acele ettiren ve gizlilik isteyen arayanlara güvenmeyin.",
+      "en": "Do not trust callers who rush you or ask you to keep a secret."
+    },
+    {
+      "tr": "Şüphelenirseniz aramayı kapatın. Bankanızı kartınızın arkasındaki numaradan arayın.",
+      "en": "If in doubt, hang up. Call your bank on the number on the back of your card."
+    },
+    {
+      "tr": "Bir yakınınıza danışmaktan çekinmeyin.",
+      "en": "Do not hesitate to talk it over with someone you trust."
+    }
   ],
   "nodes": {
     "n1": {
@@ -20,7 +50,10 @@
       },
       "choices": [
         {
-          "label": { "tr": "Aman! Ne yapmam gerekiyor? Söyleyin, hemen yapayım.", "en": "Oh no! What do I need to do? Tell me and I will do it now." },
+          "label": {
+            "tr": "Aman! Ne yapmam gerekiyor? Söyleyin, hemen yapayım.",
+            "en": "Oh no! What do I need to do? Tell me and I will do it now."
+          },
           "safe": false,
           "feedback": {
             "tr": "Sizi telaşlandırmak, dolandırıcıların ilk adımıdır. Acele etmeyin. Bankanızı kendiniz arayarak durumu sorabilirsiniz.",
@@ -29,7 +62,10 @@
           "next": "n2"
         },
         {
-          "label": { "tr": "Sizi tanımıyorum. Kapatıp bankamı kartımın arkasındaki numaradan arayacağım.", "en": "I don't know you. I will hang up and call my bank on the number on the back of my card." },
+          "label": {
+            "tr": "Sizi tanımıyorum. Kapatıp bankamı kartımın arkasındaki numaradan arayacağım.",
+            "en": "I don't know you. I will hang up and call my bank on the number on the back of my card."
+          },
           "safe": true,
           "feedback": {
             "tr": "Çok iyi. Gerçek hayatta en güvenli yol budur. Bu alıştırmada, arayanın başka neler deneyebileceğini görmek için devam ediyoruz.",
@@ -38,7 +74,10 @@
           "next": "n2"
         },
         {
-          "label": { "tr": "Hangi işlem? Hesap numaramı söyleyeyim, kontrol edin.", "en": "Which withdrawal? Let me give you my account number so you can check." },
+          "label": {
+            "tr": "Hangi işlem? Hesap numaramı söyleyeyim, kontrol edin.",
+            "en": "Which withdrawal? Let me give you my account number so you can check."
+          },
           "safe": false,
           "feedback": {
             "tr": "Arayan kişiye bilgi vermeyin. Gerçek bankanız sizi zaten tanır ve bu bilgileri sormaz.",
@@ -56,7 +95,10 @@
       },
       "choices": [
         {
-          "label": { "tr": "Hayır. Telefonuma gelen kodları kimseyle paylaşmam.", "en": "No. I never share the codes I receive with anyone." },
+          "label": {
+            "tr": "Hayır. Telefonuma gelen kodları kimseyle paylaşmam.",
+            "en": "No. I never share the codes I receive with anyone."
+          },
           "safe": true,
           "feedback": {
             "tr": "Doğru. Kod yalnızca sizin içindir. Banka çalışanları kodu asla sormaz.",
@@ -65,7 +107,10 @@
           "next": "n3"
         },
         {
-          "label": { "tr": "Tamam, kod geldi. Okuyorum.", "en": "All right, the code has arrived. I'll read it out." },
+          "label": {
+            "tr": "Tamam, kod geldi. Okuyorum.",
+            "en": "All right, the code has arrived. I'll read it out."
+          },
           "safe": false,
           "feedback": {
             "tr": "Kodu söyleyen kişi hesabınıza girebilir. Size gelen kodu kimseye söylemeyin.",
@@ -74,7 +119,10 @@
           "next": "n3"
         },
         {
-          "label": { "tr": "Önce adınızı ve sicil numaranızı söyleyin.", "en": "First tell me your full name and staff number." },
+          "label": {
+            "tr": "Önce adınızı ve sicil numaranızı söyleyin.",
+            "en": "First tell me your full name and staff number."
+          },
           "safe": false,
           "feedback": {
             "tr": "Dolandırıcılar sahte isim ve numara verebilir. Bu, güvenmek için yeterli değildir. Kodu yine de paylaşmayın.",
@@ -92,7 +140,10 @@
       },
       "choices": [
         {
-          "label": { "tr": "Peki, paramı korumak için aktarayım.", "en": "All right, I'll move my money to protect it." },
+          "label": {
+            "tr": "Peki, paramı korumak için aktarayım.",
+            "en": "All right, I'll move my money to protect it."
+          },
           "safe": false,
           "feedback": {
             "tr": "Bankalar sizden parayı \"güvenli bir hesaba\" aktarmanızı asla istemez. Bu, açık bir dolandırıcılık işaretidir.",
@@ -101,7 +152,10 @@
           "next": "n4"
         },
         {
-          "label": { "tr": "Hiçbir yere para aktarmayacağım.", "en": "I am not moving my money anywhere." },
+          "label": {
+            "tr": "Hiçbir yere para aktarmayacağım.",
+            "en": "I am not moving my money anywhere."
+          },
           "safe": true,
           "feedback": {
             "tr": "Çok iyi. \"Güvenli hesap\" diye bir şey yoktur. Bu istek tek başına bir dolandırıcılık işaretidir.",
@@ -119,7 +173,10 @@
       },
       "choices": [
         {
-          "label": { "tr": "Bunu önce bir yakınıma ve bankama danışacağım.", "en": "I will talk to someone in my family and to my bank first." },
+          "label": {
+            "tr": "Bunu önce bir yakınıma ve bankama danışacağım.",
+            "en": "I will talk to someone in my family and to my bank first."
+          },
           "safe": true,
           "feedback": {
             "tr": "Doğru. Güvendiğiniz birine danışmak sizi korur. Gerçek kurumlar sizden bunu saklamanızı istemez.",
@@ -128,7 +185,10 @@
           "next": "n5"
         },
         {
-          "label": { "tr": "Peki, kimseye söylemem.", "en": "All right, I won't tell anyone." },
+          "label": {
+            "tr": "Peki, kimseye söylemem.",
+            "en": "All right, I won't tell anyone."
+          },
           "safe": false,
           "feedback": {
             "tr": "Sizden gizlilik istemek bir tuzaktır. Böyle bir aramayı bir yakınınıza anlatmak sizi korur.",
@@ -146,7 +206,10 @@
       },
       "choices": [
         {
-          "label": { "tr": "Şifremi değil, sadece kart numaramı söyleyeyim.", "en": "Not my password, but I can give you my card number." },
+          "label": {
+            "tr": "Şifremi değil, sadece kart numaramı söyleyeyim.",
+            "en": "Not my password, but I can give you my card number."
+          },
           "safe": false,
           "feedback": {
             "tr": "Kart numarası, şifre ya da kod: hiçbirini sizi arayan kişiye vermeyin.",
@@ -155,7 +218,10 @@
           "next": "end"
         },
         {
-          "label": { "tr": "Aramayı kapatıyorum. Bankamı kendim arayacağım.", "en": "I am hanging up. I will call my bank myself." },
+          "label": {
+            "tr": "Aramayı kapatıyorum. Bankamı kendim arayacağım.",
+            "en": "I am hanging up. I will call my bank myself."
+          },
           "safe": true,
           "feedback": {
             "tr": "Harika. Aramayı kapatıp bankanızı kendiniz aramak en güvenli davranıştır.",
@@ -164,7 +230,10 @@
           "next": "end"
         },
         {
-          "label": { "tr": "Tamam, şifremi söylüyorum.", "en": "All right, I'll tell you my password." },
+          "label": {
+            "tr": "Tamam, şifremi söylüyorum.",
+            "en": "All right, I'll tell you my password."
+          },
           "safe": false,
           "feedback": {
             "tr": "Şifrenizi asla kimseye söylemeyin. Banka çalışanları şifre sormaz.",

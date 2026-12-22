@@ -1,0 +1,237 @@
+{
+  "id": "call-04",
+  "status": "reviewed",
+  "title": {
+    "tr": "Büyük ödül kazandınız",
+    "en": "\"You have won a prize\""
+  },
+  "topic": {
+    "tr": "Sahte çekiliş, ödül için ücret",
+    "en": "Fake prize draw, a fee for the prize"
+  },
+  "persona": {
+    "tr": "Kendini bir çekilişin sorumlusu olarak tanıtan biri",
+    "en": "Someone who says they run a prize draw"
+  },
+  "callerName": {
+    "tr": "Bilinmeyen numara",
+    "en": "Unknown number"
+  },
+  "callerNumber": "0 8XX XXX XX 72",
+  "start": "n1",
+  "recap": [
+    {
+      "tr": "Katılmadığınız bir çekilişten ödül çıkmaz.",
+      "en": "You cannot win a draw you did not enter."
+    },
+    {
+      "tr": "Gerçek bir ödül için ücret istenmez.",
+      "en": "A real prize never needs a fee."
+    },
+    {
+      "tr": "Kimlik ve kart bilgilerinizi telefonda vermeyin.",
+      "en": "Do not give identity or card details on the phone."
+    },
+    {
+      "tr": "“Bugün bitiyor” baskısı bir tuzaktır.",
+      "en": "“It ends today” pressure is a trap."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Tebrikler! Ben Örnek Market çekiliş biriminden Mehmet. Katıldığınız çekilişte size sıfır kilometre bir araba çıktı!",
+        "en": "Congratulations! This is Mehmet from the Example Market prize team. You have won a brand-new car in our prize draw!"
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Gerçekten mi? Çok sevindim! Ne yapmam lazım?",
+            "en": "Really? I am so happy! What do I need to do?"
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sevinmeniz çok doğal. Ama katılmadığınız bir çekilişten ödül çıkmaz. Önce şüphelenin.",
+            "en": "Feeling happy is natural. But you cannot win a draw you did not enter. Be suspicious first."
+          },
+          "next": "n2"
+        },
+        {
+          "label": {
+            "tr": "Ben bir çekilişe katılmadım. Bu bana tuhaf geliyor.",
+            "en": "I did not enter any draw. This seems strange to me."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Katılmadığınız bir çekilişten ödül çıkmaz. Bu alıştırmada, arayanın neler deneyeceğini görmek için devam ediyoruz.",
+            "en": "Very good. You cannot win a draw you did not enter. In this practice we carry on, to see what the caller tries."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Arabayı teslim alabilmeniz için noter ve vergi masrafını bugün yatırmanız gerekiyor. Sadece iki bin lira.",
+        "en": "To collect the car you need to pay the notary and tax fees today. Only two thousand lira."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "İki bin lira, bir araba için az. Yatırayım.",
+            "en": "Two thousand lira is little for a car. I will pay it."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Gerçek bir ödül için sizden ücret istenmez. Ücret istenmesi açık bir dolandırıcılık işaretidir.",
+            "en": "A real prize never needs a fee. Being asked to pay is a clear sign of fraud."
+          },
+          "next": "n3"
+        },
+        {
+          "label": {
+            "tr": "Masrafı ödülden düşün o zaman.",
+            "en": "Then take the fees out of the prize."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Pazarlık etmek sizi konuşmada tutar. Ödül için hiçbir ücret konuşmayın, aramayı bitirin.",
+            "en": "Bargaining keeps you on the line. Do not discuss any fee for a prize, end the call."
+          },
+          "next": "n3"
+        },
+        {
+          "label": {
+            "tr": "Ödül için hiçbir ücret ödemem.",
+            "en": "I will not pay any fee for a prize."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Gerçek bir ödül için ücret ödenmez.",
+            "en": "Correct. You never pay a fee for a real prize."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Kimliğinizi doğrulamam gerekiyor. Kimlik numaranızı ve doğum tarihinizi alabilir miyim?",
+        "en": "I need to confirm your identity. Can I have your ID number and date of birth?"
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Kimlik bilgilerimi telefonda vermem.",
+            "en": "I do not give my identity details on the phone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Kimlik bilgileriniz, adınıza işlem yapmak için kullanılabilir.",
+            "en": "Very good. Your identity details can be used to act in your name."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Tabii, hemen söylüyorum.",
+            "en": "Of course, I will tell you now."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Kimlik bilgilerinizle adınıza hat, kredi ya da hesap açılabilir. Telefonda vermeyin.",
+            "en": "Your details can be used to open phone lines, loans or accounts in your name. Do not give them on the phone."
+          },
+          "next": "n4"
+        }
+      ]
+    },
+    "n4": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Bu kampanya bugün bitiyor. Bir saat içinde ödeme yapmazsanız ödül başkasına geçecek.",
+        "en": "This offer ends today. If you do not pay within an hour, the prize goes to someone else."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Kaçırmayayım, hemen ödüyorum.",
+            "en": "I do not want to miss it, I am paying now."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "“Bugün bitiyor” baskısı, düşünmenizi engellemek içindir. Acele ettiren aramalara güvenmeyin.",
+            "en": "“It ends today” is used to stop you thinking. Do not trust calls that rush you."
+          },
+          "next": "n5"
+        },
+        {
+          "label": {
+            "tr": "Acele ettirmeniz şüphemi artırıyor. İlgilenmiyorum.",
+            "en": "Rushing me makes me more suspicious. I am not interested."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Acele ettirmek, dolandırıcıların en sık kullandığı yöntemdir.",
+            "en": "Correct. Rushing you is one of the methods fraudsters use most."
+          },
+          "next": "n5"
+        }
+      ]
+    },
+    "n5": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Size ödeme için bir bağlantı gönderiyorum. Kart bilgilerinizi oraya girmeniz yeterli.",
+        "en": "I am sending you a link for the payment. You only need to enter your card details there."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Kart numaramı size söyleyeyim, siz girin.",
+            "en": "Let me tell you my card number, you enter it."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Kart bilgilerinizi asla telefonda söylemeyin. Bu bilgilerle hesabınızdan para çekilebilir.",
+            "en": "Never give your card details on the phone. They can be used to take money from your account."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Bağlantıya tıklamam, kart bilgimi girmem. Aramayı kapatıyorum.",
+            "en": "I will not click the link or enter my card. I am hanging up."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Harika. Bilmediğiniz bağlantılara tıklamamak ve aramayı kapatmak en güvenli davranıştır.",
+            "en": "Excellent. Not clicking unknown links and hanging up is the safest thing to do."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Gönderin, bilgilerimi girerim.",
+            "en": "Send it, I will enter my details."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sahte ödeme sayfaları gerçeğine çok benzer. Size gönderilen bağlantıya kart bilgisi girmeyin.",
+            "en": "Fake payment pages look very real. Do not enter card details on a link sent to you."
+          },
+          "next": "end"
+        }
+      ]
+    },
+    "end": {
+      "summary": {
+        "tr": "Görüşme bitti. Bu kurgusal arayan, katılmadığınız bir çekilişten ödül çıktığını söyledi, ödül için para istedi, kimlik ve kart bilgilerinizi almaya çalıştı ve sizi acele ettirdi. Bunların hepsi dolandırıcılık işaretidir.",
+        "en": "The call is over. This fictional caller said you won a draw you never entered, asked for money for the prize, tried to get your identity and card details and rushed you. These are all signs of fraud."
+      }
+    }
+  }
+}

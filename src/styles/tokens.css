@@ -2,43 +2,54 @@
  * Design tokens — derived from the team's Week 2 accessibility rules
  * (CLAUDE.md, "Accessibility rules"), aligned with WCAG 2.2.
  *
- * Contrast ratios (checked by scripts/contrast.mjs, run in `npm test`):
- *   --text on --bg ............ ≥ 7:1  (body text rule)
- *   --text-muted on --bg ...... ≥ 7:1
- *   --on-primary on --primary . ≥ 7:1
+ * Contrast ratios (checked by tests/contrast.test.ts, run in `npm test`):
+ *   --text on --bg / --surface / --bubble ..... ≥ 7:1  (body text rule)
+ *   --text-muted on --bg / --surface .......... ≥ 7:1
+ *   --on-primary on --primary ................. ≥ 7:1
  *   --safe / --danger on their tinted backgrounds ≥ 7:1
- *   --border on --bg .......... ≥ 3:1  (non-text UI, WCAG 1.4.11)
+ *   --on-screen(-muted) on --screen (call UI) . ≥ 7:1
+ *   --border on --bg .......................... ≥ 3:1  (non-text UI, WCAG 1.4.11)
  *
- * No web fonts are loaded (privacy: no third-party requests).
+ * Typeface: Atkinson Hyperlegible Next (Braille Institute, OFL), made for
+ * low-vision readers: open counters, unambiguous I/l/1 and O/0. Bundled with
+ * the site (no third-party font requests).
  */
 :root {
   /* Typography */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
   --fs-body: 1.375rem;   /* 22px — rule: at least 20px */
   --fs-small: 1.25rem;   /* 20px — smallest size used anywhere */
-  --fs-h1: 2.125rem;     /* 34px — rule: headings at least 28px */
+  --fs-h1: 2.25rem;      /* 36px — rule: headings at least 28px */
   --fs-h2: 1.75rem;      /* 28px */
+  --fs-display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
   --lh-body: 1.5;
-  --lh-heading: 1.25;
-  --measure: 36em;       /* short lines */
+  --lh-heading: 1.2;
+  --measure: 34em;       /* short lines */
 
-  /* Colour — dark text on a soft off-white background */
-  --bg: #faf7f0;
-  --surface: #fffdf8;
-  --bubble: #efece4;
-  --text: #1a1a1a;
-  --text-muted: #3b3b3b;
-  --border: #6b6b6b;
-  --primary: #174a7c;
-  --primary-hover: #0f3a63;
+  /* Colour — dark ink on a cool, pale "mineral" paper */
+  --bg: #f1f3f1;
+  --surface: #ffffff;
+  --bubble: #e7ebef;
+  --text: #16202c;
+  --text-muted: #3b4655;
+  --border: #6b7584;
+  --line: #d3d8dd;        /* decorative rules only; never the only boundary of a control */
+  --primary: #1f3f99;     /* "dial-tone" blue */
+  --primary-hover: #162f75;
+  --primary-tint: #e4eaf8;
   --on-primary: #ffffff;
-  --safe: #17501d;
-  --safe-bg: #e6f2e7;
-  --danger: #8a1c1c;
-  --danger-bg: #fbeceb;
-  --info: #174a7c;
-  --info-bg: #e8eff7;
-  --focus-ring: #1a1a1a;
+  --safe: #11583a;
+  --safe-bg: #e1f1e8;
+  --danger: #8c1424;
+  --danger-bg: #fbe8ea;
+  --info: #1f3f99;
+  --info-bg: #e4eaf8;
+  --signal: #f4c542;      /* yellow highlighter: warning signs, decorative only */
+  --screen: #18202b;      /* the phone's in-call screen */
+  --on-screen: #ffffff;
+  --on-screen-muted: #c8d0db;
+  --answer: #16824f;      /* the green "answer call" disc (white icon/text on it ≥ 4.5:1) */
+  --focus-ring: #16202c;
   --focus-halo: #ffd34e;
 
   /* Sizing and spacing */
@@ -49,6 +60,11 @@
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --radius: 0.75rem;
-  --page-max: 48rem;
+  --radius-s: 0.625rem;
+  --radius: 1rem;
+  --radius-phone: 2.25rem;
+  --page-max: 46rem;
+  --stage-max: 68rem;
+  --shadow-phone: 0 1px 0 rgba(22, 32, 44, 0.06), 0 18px 40px -18px rgba(22, 32, 44, 0.45);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

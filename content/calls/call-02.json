@@ -1,0 +1,249 @@
+{
+  "id": "call-02",
+  "status": "reviewed",
+  "title": {
+    "tr": "Polisten arıyoruz",
+    "en": "\"The police\" calling"
+  },
+  "topic": {
+    "tr": "Sahte polis, altın ve para teslimi",
+    "en": "Fake police, handing over gold and cash"
+  },
+  "persona": {
+    "tr": "Kendini polis memuru olarak tanıtan biri",
+    "en": "Someone who says they are a police officer"
+  },
+  "callerName": {
+    "tr": "Bilinmeyen numara",
+    "en": "Unknown number"
+  },
+  "callerNumber": "0 2XX XXX XX 41",
+  "start": "n1",
+  "recap": [
+    {
+      "tr": "Polis, savcı veya asker telefonda para ya da altın istemez.",
+      "en": "Police, prosecutors or soldiers do not ask for money or gold on the phone."
+    },
+    {
+      "tr": "Kapınıza gelen bir “görevliye” hiçbir şey teslim etmeyin.",
+      "en": "Do not hand anything to an “officer” who comes to your door."
+    },
+    {
+      "tr": "Tehdit ve gizlilik isteği bir tuzaktır.",
+      "en": "Threats and requests for secrecy are a trap."
+    },
+    {
+      "tr": "Şüphelenirseniz kapatın, bir yakınınıza haber verin, karakolu kendiniz arayın.",
+      "en": "If in doubt, hang up, tell someone close to you and call the police station yourself."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "speaker": "caller",
+      "text": {
+        "tr": "İyi günler, ben polis merkezinden Komiser Murat. Adınız bir dolandırıcılık soruşturmasında geçiyor. Banka hesaplarınız tehlikede.",
+        "en": "Good afternoon, this is Inspector Murat from the police station. Your name has come up in a fraud investigation. Your bank accounts are in danger."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Eyvah! Ne yapmam gerekiyor? Hemen söyleyin.",
+            "en": "Oh no! What do I need to do? Tell me now."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sizi korkutmak, dolandırıcıların ilk adımıdır. Gerçek polis sizi telefonda böyle sorgulamaz.",
+            "en": "Scaring you is the fraudster's first step. Real police do not question you like this on the phone."
+          },
+          "next": "n2"
+        },
+        {
+          "label": {
+            "tr": "Telefonu kapatıp karakolu kendim arayacağım.",
+            "en": "I will hang up and call the police station myself."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Gerçek hayatta en güvenli yol budur. Bu alıştırmada, arayanın başka neler deneyeceğini görmek için devam ediyoruz.",
+            "en": "Very good. In real life this is the safest way. In this practice we carry on, to see what else the caller tries."
+          },
+          "next": "n2"
+        },
+        {
+          "label": {
+            "tr": "Hangi soruşturma? Kimlik numaramı söyleyeyim, bakın.",
+            "en": "What investigation? Let me give you my ID number so you can check."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Kimlik numaranızı arayan kişiye vermeyin. Dolandırıcılar bu bilgiyi sizi kandırmak için kullanır.",
+            "en": "Do not give your ID number to the caller. Fraudsters use it to deceive you."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Kapatmayın! Bu hat kayıt altında. Bankadaki paranız çalınmak üzere. Paranızı hemen çekip evde tutmanız gerekiyor.",
+        "en": "Do not hang up! This line is being recorded. The money in your bank is about to be stolen. You need to withdraw it now and keep it at home."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Polis benden para çekmemi istemez. Hiçbir şey yapmayacağım.",
+            "en": "The police would not ask me to withdraw money. I will not do anything."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Polis, savcı ya da asker sizden asla para çekmenizi istemez.",
+            "en": "Correct. Police, prosecutors or soldiers never ask you to withdraw money."
+          },
+          "next": "n3"
+        },
+        {
+          "label": {
+            "tr": "Peki, bankaya gidip paramı çekeyim.",
+            "en": "All right, I will go to the bank and withdraw my money."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Bu, açık bir dolandırıcılık işaretidir. Gerçek polis sizden para çekmenizi istemez.",
+            "en": "This is a clear sign of fraud. Real police do not ask you to withdraw money."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Evinizdeki altınları ve parayı güvenceye alacağız. Bir meslektaşım birazdan kapınıza gelip teslim alacak.",
+        "en": "We will keep the gold and cash in your home safe. A colleague of mine will come to your door shortly to collect it."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Bana tutanak verirse teslim ederim.",
+            "en": "I will hand it over if he gives me an official record."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sahte belge kolayca hazırlanır. Polis evden para ya da altın teslim almaz.",
+            "en": "Fake papers are easy to make. The police do not collect money or gold from homes."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Gelen kişinin kimliğine bakıp veririm.",
+            "en": "I will check his ID card and then give it."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Kimlik kartı da sahte olabilir. Kapınıza gelen kimseye para ya da altın vermeyin.",
+            "en": "An ID card can be fake too. Do not give money or gold to anyone who comes to your door."
+          },
+          "next": "n4"
+        },
+        {
+          "label": {
+            "tr": "Kimseye para ya da altın teslim etmem.",
+            "en": "I will not hand over money or gold to anyone."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Çok iyi. Kapıya gelen bir “görevliye” hiçbir şey teslim etmeyin.",
+            "en": "Very good. Do not hand anything to an “officer” who comes to your door."
+          },
+          "next": "n4"
+        }
+      ]
+    },
+    "n4": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Bu gizli bir operasyon. Çocuklarınıza ya da komşularınıza söylerseniz siz de suçlu duruma düşersiniz.",
+        "en": "This is a secret operation. If you tell your children or neighbours, you will be treated as guilty too."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Tamam, kimseye söylemem.",
+            "en": "All right, I will not tell anyone."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sizden gizlilik istemek bir tuzaktır. Böyle bir aramayı bir yakınınıza anlatmak sizi korur.",
+            "en": "Asking you to keep a secret is a trap. Telling someone close to you about such a call protects you."
+          },
+          "next": "n5"
+        },
+        {
+          "label": {
+            "tr": "Hemen bir yakınıma anlatacağım.",
+            "en": "I will tell someone close to me straight away."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Doğru. Gerçek polis sizden ailenizden bir şey saklamanızı istemez.",
+            "en": "Correct. Real police do not ask you to hide things from your family."
+          },
+          "next": "n5"
+        }
+      ]
+    },
+    "n5": {
+      "speaker": "caller",
+      "text": {
+        "tr": "Son kez söylüyorum. İş birliği yapmazsanız hakkınızda gözaltı kararı çıkacak.",
+        "en": "I am telling you for the last time. If you do not cooperate, there will be an order to detain you."
+      },
+      "choices": [
+        {
+          "label": {
+            "tr": "Korkuyorum, söylediğinizi yapacağım.",
+            "en": "I am scared, I will do what you say."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Tehdit, size baskı kurmak içindir. Gerçek polis telefonda böyle tehdit etmez.",
+            "en": "Threats are there to pressure you. Real police do not threaten you like this on the phone."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Önce sicil numaranızı söyleyin.",
+            "en": "First tell me your badge number."
+          },
+          "safe": false,
+          "feedback": {
+            "tr": "Sahte bir sicil numarası söylemek çok kolaydır. Bu, güvenmek için yeterli değildir.",
+            "en": "Making up a badge number is very easy. It is not enough to trust the caller."
+          },
+          "next": "end"
+        },
+        {
+          "label": {
+            "tr": "Aramayı kapatıyorum. Bir yakınımla karakola kendim gideceğim.",
+            "en": "I am hanging up. I will go to the police station myself with someone close to me."
+          },
+          "safe": true,
+          "feedback": {
+            "tr": "Harika. Aramayı kapatıp resmî kuruma kendiniz ulaşmak en güvenli davranıştır.",
+            "en": "Excellent. Hanging up and contacting the real authority yourself is the safest thing to do."
+          },
+          "next": "end"
+        }
+      ]
+    },
+    "end": {
+      "summary": {
+        "tr": "Görüşme bitti. Bu kurgusal arayan, polis gibi davranıp sizi korkuttu, paranızı çekmenizi ve altınlarınızı teslim etmenizi istedi, konuyu saklamanızı söyledi ve sizi tehdit etti. Gerçek polis bunların hiçbirini yapmaz.",
+        "en": "The call is over. This fictional caller pretended to be the police, scared you, asked you to withdraw money and hand over your gold, told you to keep it secret and threatened you. Real police do none of these things."
+      }
+    }
+  }
+}

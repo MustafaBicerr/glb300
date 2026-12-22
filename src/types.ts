@@ -48,6 +48,12 @@ export type CallNode = CallDecisionNode | CallEndNode;
 export interface CallScenario {
   id: string;
   status: ContentStatus;
+  /** Short name shown in the list of calls, e.g. "Bankadan arıyoruz". */
+  title: Localized;
+  /** One line: what this call is about. */
+  topic: Localized;
+  /** Who the caller claims to be (shown on the intro screen). */
+  persona: Localized;
   callerName: Localized;
   callerNumber: string;
   start: string;
@@ -68,14 +74,15 @@ export interface TestQuestion {
 }
 
 /**
- * Pre/post-test form. Deliberately has no answer key: the product never
- * scores the test. Answers are shown to the facilitator at the end and are
- * not stored or sent anywhere (see docs/decisions.md).
+ * A test form built around one topic. The answer key is never in this file:
+ * only the server scores, with data/answer-keys.json on the server (never in git). Each form is taken once
+ * before the practice modules (pre-test) and once after them (post-test).
  */
 export interface TestForm {
   id: string;
   status: ContentStatus;
   title: Localized;
+  description: Localized;
   questions: TestQuestion[];
 }
 

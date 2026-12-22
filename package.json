@@ -15,9 +15,12 @@
     "screenshots": "node scripts/screenshots.mjs",
     "audio:list": "node scripts/audio-list.mjs"
   },
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "license": "MIT",
   "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@types/node": "^26.6.12",
     "axe-core": "^4.14.1",
     "typescript": "^7.0.2",

@@ -98,22 +98,24 @@ export function validateSms(data: unknown): Errors {
   return errors;
 }
 
-export function validateCall(data: unknown): Errors {
+export function validateCall(data: unknown, file = 'call.json'): Errors {
   const errors: Errors = [];
-  if (!isObj(data)) return ['call.json: must be an object'];
-  checkStatus(data.status, 'call.json', errors);
-  checkLocalized(data.callerName, 'call.json callerName', errors);
-  if (typeof data.callerNumber !== 'string') errors.push('call.json: missing "callerNumber"');
-  if (!Array.isArray(data.recap) || data.recap.length === 0) errors.push('call.json: "recap" must be a non-empty list');
-  else data.recap.forEach((r, i) => checkLocalized(r, `call.json recap[${i}]`, errors));
+  if (!isObj(data)) return [`${file}: must be an object`];
+  checkStatus(data.status, file, errors);
+  if (typeof data.id !== 'string' || !/^[a-z0-9-]+$/.test(data.id)) errors.push(`${file}: "id" must be lower-case letters, digits and dashes`);
+  for (const f of ['title', 'topic', 'persona']) checkLocalized(data[f], `${file} ${f}`, errors);
+  checkLocalized(data.callerName, `${file} callerName`, errors);
+  if (typeof data.callerNumber !== 'string') errors.push(`${file}: missing "callerNumber"`);
+  if (!Array.isArray(data.recap) || data.recap.length === 0) errors.push(`${file}: "recap" must be a non-empty list`);
+  else data.recap.forEach((r, i) => checkLocalized(r, `${file} recap[${i}]`, errors));
   if (!isObj(data.nodes)) {
-    errors.push('call.json: "nodes" must be an object');
+    errors.push(`${file}: "nodes" must be an object`);
     return errors;
   }
   const nodes = data.nodes as Record<string, unknown>;
-  if (typeof data.start !== 'string' || !(data.start in nodes)) errors.push('call.json: "start" must name a node');
+  if (typeof data.start !== 'string' || !(data.start in nodes)) errors.push(`${file}: "start" must name a node`);
   for (const [id, node] of Object.entries(nodes)) {
-    const w = `call.json node "${id}"`;
+    const w = `${file} node "${id}"`;
     if (!isObj(node)) {
       errors.push(`${w}: must be an object`);
       continue;
@@ -143,9 +145,9 @@ export function validateCall(data: unknown): Errors {
       errors.push(`${w}: must have "choices" (a decision point) or "summary" (an ending)`);
     }
   }
-  checkNoRealContacts(data, 'call.json', errors);
+  checkNoRealContacts(data, `${file}`, errors);
   if (errors.length === 0 && hasCycle(data as unknown as CallScenario)) {
-    errors.push('call.json: the conversation loops back on itself; every path must reach an ending');
+    errors.push(`${file}: the conversation loops back on itself; every path must reach an ending`);
   }
   return errors;
 }
@@ -184,6 +186,7 @@ export function validateTestForm(data: unknown, file: string): Errors {
   if (typeof data.id !== 'string' || !data.id) errors.push(`${file}: missing "id"`);
   checkStatus(data.status, file, errors);
   checkLocalized(data.title, `${file} title`, errors);
+  checkLocalized(data.description, `${file} description`, errors);
   if (!Array.isArray(data.questions) || data.questions.length === 0) {
     errors.push(`${file}: "questions" must be a non-empty list`);
     return errors;

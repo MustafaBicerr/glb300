@@ -36,6 +36,12 @@ const pairs: [fg: string, bg: string, min: number][] = [
   ['text', 'danger-bg', 7],
   ['border', 'bg', 3],
   ['border', 'surface', 3],
+  ['primary', 'primary-tint', 7],
+  ['text', 'primary-tint', 7],
+  ['on-screen', 'screen', 7],
+  ['on-screen-muted', 'screen', 7],
+  ['on-primary', 'answer', 4.5],
+  ['text', 'signal', 7],
   ['focus-ring', 'bg', 3],
   ['focus-ring', 'focus-halo', 3],
 ];

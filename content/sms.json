@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "reviewed",
   "recap": [
     { "tr": "Bağlantıya tıklamanızı isteyen mesajlara dikkat edin.", "en": "Be careful with messages that ask you to click a link." },
     { "tr": "Size gelen kodları kimseyle paylaşmayın.", "en": "Never share the codes you receive with anyone." },
@@ -10,7 +10,7 @@
   "items": [
     {
       "id": "sms-01",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "bank-alert",
       "sender": { "tr": "ORNEKBANK", "en": "ORNEKBANK" },
@@ -38,7 +38,7 @@
     },
     {
       "id": "sms-02",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": false,
       "type": "appointment-reminder",
       "sender": { "tr": "ORNEK HASTANESI", "en": "ORNEK HOSPITAL" },
@@ -62,7 +62,7 @@
     },
     {
       "id": "sms-03",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "parcel-fee",
       "sender": { "tr": "0 5XX XXX XX 18", "en": "0 5XX XXX XX 18" },
@@ -90,7 +90,7 @@
     },
     {
       "id": "sms-04",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": false,
       "type": "bank-transaction-info",
       "sender": { "tr": "ORNEKBANK", "en": "ORNEKBANK" },
@@ -114,7 +114,7 @@
     },
     {
       "id": "sms-05",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "code-request",
       "sender": { "tr": "0 5XX XXX XX 63", "en": "0 5XX XXX XX 63" },
@@ -142,7 +142,7 @@
     },
     {
       "id": "sms-06",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "relative-new-number",
       "sender": { "tr": "0 5XX XXX XX 47", "en": "0 5XX XXX XX 47" },
@@ -170,7 +170,7 @@
     },
     {
       "id": "sms-07",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": false,
       "type": "family-saved-contact",
       "sender": { "tr": "Kızım Elif", "en": "My daughter Elif" },
@@ -194,7 +194,7 @@
     },
     {
       "id": "sms-08",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "prize-notice",
       "sender": { "tr": "ORNEK-CEKILIS", "en": "ORNEK-PRIZE" },
@@ -222,7 +222,7 @@
     },
     {
       "id": "sms-09",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": false,
       "type": "parcel-delivery-info",
       "sender": { "tr": "ORNEKKARGO", "en": "ORNEKKARGO" },
@@ -246,7 +246,7 @@
     },
     {
       "id": "sms-10",
-      "status": "draft",
+      "status": "reviewed",
       "isSuspicious": true,
       "type": "fine-notice",
       "sender": { "tr": "CEZA-BILGI", "en": "FINE-INFO" },

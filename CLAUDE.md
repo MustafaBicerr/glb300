@@ -14,10 +14,10 @@ It is an MVP, not a commercial platform. A mobile app is **not** required and mu
 ## Hard rules
 
 - No real SMS, no real calls, no real institutions' branding. Names, numbers and links in scenarios are invented and non-functional (use reserved domains such as `.example`, never clickable real URLs).
-- The learning modules collect **no personal data**. By the user's decision of 2026-12-21 only the two test forms collect first name, surname, gender and age (with a consent box) and store results on our own server (see `docs/decisions.md`). Never collect banking details, passwords or verification codes, and no analytics or third-party trackers. Record anything else you store in `docs/decisions.md`.
+- By the user's decisions of 2026-12-21 and 2026-12-22, every participant signs up once (first name, surname, gender, age, consent) and every finished activity (test forms, SMS, phone calls, feedback form) is stored on our own server (see `docs/decisions.md`). Never collect banking details, passwords, verification codes or contact details, and no analytics or third-party trackers. Record anything else you store in `docs/decisions.md`.
 - No timers or time pressure in the interface. The user can stop at any time.
-- This repository is **public**. Never commit secrets, API keys, tokens, volunteer names or contact details, consent forms, test answers or results. Credentials come from environment variables or the hosting dashboard only.
-- Scenario texts belong to PSY (Zeynep Tuluk). Keep all scenario/feedback text in content files (`content/`), not hard-coded in components, so PSY can edit them without touching code. Draft text you write is a placeholder for PSY review and must be marked `"status": "draft"`.
+- This repository is **public**. Never commit secrets, API keys, tokens, volunteer names or contact details, consent forms, the answer key (`data/answer-keys.json`, server only), test answers or results. Credentials come from environment variables or the hosting dashboard only.
+- Scenario texts belong to PSY (Zeynep Tuluk). Keep all scenario/feedback text in content files (`content/`), not hard-coded in components, so PSY can edit them without touching code. PSY accepted all texts on 2026-12-22 and they are final (`"status": "reviewed"`); a new text that is not final yet is marked `"status": "draft"`.
 - Do not claim the product protects users from fraud. It supports awareness and education.
 
 ## Accessibility rules (team-agreed in Week 2, aligned with WCAG 2.2)

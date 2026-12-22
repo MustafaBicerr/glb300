@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-21 — **M9: live at https://cybersafe.mbicer.com.tr** (Contabo server, Docker behind the server's nginx, Let's Encrypt). Caller voice recordings added. Code merged into `main`.
+Last updated: 2026-12-22 — **M10: sign-up, every answer saved, four topic test forms, five phone calls with voice, feedback form, new panel and a redesign.** Content is final (PSY accepted it). Live site: https://cybersafe.mbicer.com.tr (M10 deploy: see the M10 entry below).
 
 ## Done
 - M1 — Project skeleton (Vite + TypeScript, no framework), design tokens from the accessibility rules (`src/styles/tokens.css`), content loader with validation (`src/content.ts`, `src/validate.ts`), Turkish/English interface strings (`content/ui.tr.json`, `content/ui.en.json`) with a language button on every screen, hash router, in-memory state.
@@ -31,21 +31,29 @@ Last updated: 2026-12-21 — **M9: live at https://cybersafe.mbicer.com.tr** (Co
 - M8 voice — **Recordings added** (`public/audio/call-01/n1…n5.tr.mp3`), VoxCPM2 (Apache-2.0) designed voice, not a real person. Whisper check of the final files: worst CER 0.009, 5.0–9.1 s, peaks −0.7 to −2.1 dBFS, 49–91 KB. Plays on the live site. **Nobody has listened to them yet**: the user must approve them by ear. English has no recordings (browser voice or text). `docs/audio.md`.
 - Full QA run after M8: `docs/status/m4/qa-report.md` says "All checks passed" (screens, keyboard, privacy of the learning modules, voice, staff panel).
 
+- M10 — **Sign-up and saving everything.** After the home page every participant signs up once (first name, surname, gender, age, consent with a "What is stored?" list). Every finished activity is saved on our server: each test form, the SMS round (10 verdicts), each phone call (the option chosen at each decision) and the feedback form. The end screens show saving / saved / try again.
+- M10 — **Four topic test forms of 10 questions** (`content/tests/01-messages.json` … `04-money.json`): Mesajlar ve Bağlantılar, Telefon Aramaları, Şifre, Kod ve Kart Bilgileri, Para İstekleri ve Ödüller. They contain the 20 questions of the old forms A and B plus 20 new ones. Before the practice they count as the pre-test, after it as the post-test (decided by the server). The answer key is on the server only (`data/answer-keys.json`), never in git; tests use a test-only key.
+- M10 — **Five phone calls** (`content/calls/call-01…05.json`): bank (existing), fake police and gold handover, hospital and an accident, a prize, the phone line being cut. Five decisions each, the safe option in different places, final text. Voice: see "Voice" below.
+- M10 — **Feedback form** (proposal section VII): four optional questions with face buttons (clear? easy to find your way? text big enough? voice understandable?) and a comment.
+- M10 — **New panel** at `/admin`: summary with gain against the +2 target and the rule-based analysis, per-form pre/post table, participants with every answer per person (delete a result or a person), per-question wrong-answer share before/after with the right option, per-decision choices for every call, feedback bars and comments, filters, CSV (one row per result).
+- M10 — **Redesign** (fewer words, more visuals, calm motion, phone-friendly): phone-shaped SMS and call screens, a "Şüpheli"/"Güvenilir" stamp on answered messages, an incoming-call screen with an answer button and rings and a level meter while the caller speaks, a four-step path as the main menu, Atkinson Hyperlegible Next typeface (bundled, OFL). Motion is off when the device asks for reduced motion. Checked at 390×844 (phone) as well as the tablet and desktop sizes. Screenshots: `docs/status/m10/` (I looked at them).
+- M10 — checks: see "M10 checks" below; voice and deploy state there too.
+
 ## Acceptance criteria (spec section 7)
 
 | Criterion | State |
 |---|---|
 | Module A end to end, 10 messages, per-message feedback | Done, checked by e2e |
-| Module B end to end, 5 decision points, feedback | Done, checked by e2e |
+| Module B end to end, 5 decision points, feedback | Done for five calls, checked by e2e |
 | Welcome, chooser, progress, end summary, back/stop on every screen | Done |
 | All scenario and feedback text from `content/` | Done |
-| No requests with user data, no identifying storage, no trackers or external fonts | Done for the learning modules (e2e). The test forms now send details to our own server by decision of 2026-12-21; no third parties |
+| No requests with user data, no identifying storage, no trackers or external fonts | Changed by user decision (2026-12-21/22): sign-up and all answers go to our own server only; no third parties, no browser storage, fonts bundled (e2e) |
 | No real URLs, phone numbers or institution names | Done, checked by `npm test` (names are "Örnek …"; PSY to confirm) |
 | Text sizes, contrast, button sizes and spacing | Done, checked by `npm test` and e2e |
 | Keyboard-operable with visible focus | Done, checked by e2e |
 | Usable at 200% zoom | Done, checked by e2e and screenshots |
 | Colour never the only cue | Done (icons + text labels on all verdicts and selections) |
-| Screenshots at 1024×768, 768×1024 and desktop for every screen | Done: `docs/status/m1`–`m3` |
+| Screenshots at 1024×768, 768×1024 and desktop for every screen | Done: `docs/status/m10` (plus 390×844 phone) |
 | Works in current Chrome, Safari and Edge | **Partly**: tested in Chromium only (the Chrome/Edge engine). Safari not tested (no WebKit in this environment); EEE should check on an iPad or Mac. |
 | Deployed at a stable URL | Done: https://cybersafe.mbicer.com.tr (M9). Still to test from several Turkish networks |
 | README: run, edit content, deploy | Done |
@@ -53,22 +61,15 @@ Last updated: 2026-12-21 — **M9: live at https://cybersafe.mbicer.com.tr** (Co
 - M5 — Deployed to Cloudflare Pages, project `cybersafe-seniors`, uploaded with Wrangler from the build of this branch. I checked the live site: it loads, the SMS and call feedback work in a real browser, the security headers are served, there are no console or CSP errors and no requests to other sites. Screenshot: `docs/status/m5/`.
 
 ## Next
-- **User:** open https://cybersafe.mbicer.com.tr on own mobile data, 2–3 different Wi-Fi networks and a friend's phone that could not open the old address; note operator and error message if it fails.
-- **User:** read the panel password on the server (`grep ADMIN_PASSWORD /opt/cybersafe-seniors/deploy/.env`), keep it safe; change it if it was shown anywhere.
-- **User:** listen to the five recordings and approve them (or ask for a re-take).
-- PSY: real forms A and B and the answer key → `data/answer-keys.json` on the server (until then the panel shows a red "example key" banner and scores are not real). Review all texts and the consent wording.
-- PSY and the instructor: consent text / KVKK approval for collecting names (open item 3 in `docs/decisions.md`).
-- EEE: try Safari on an iPad or Mac (the server now answers byte ranges, which Safari needs for audio).
+- **Deploy M10** (needs a rebuild: the image now also contains `content/`) and put the answer key on the server as `data/answer-keys.json`. See the M10 entries.
+- **User:** listen to the 20 new recordings (calls 02–05) and approve them or ask for a re-take.
+- **User:** open https://cybersafe.mbicer.com.tr on own mobile data and 2–3 different Wi-Fi networks; note operator and error if it fails.
+- Instructor: confirm the consent text and retention period (open item 3 in `docs/decisions.md`).
+- EEE: try Safari on an iPad or Mac.
 - Team: decide whether the repo stays public.
 
-## For PSY review
-- All SMS texts are drafts. Points to check: the relative messages address the user as "Anne" (Mum); the feedback is one or two sentences plus a list of two or three warning signs plus one safe-action sentence, which is a little longer than the "two to three sentences" rule; the trustworthy examples say "looks trustworthy" rather than "is safe".
-
-- The phone-call draft: caller name "Selin" (changed from "Murat" because the caller is voiced by a female voice), tone of the risky-choice feedback, and the decision to keep going after a safe "hang up" choice so all five points are seen.
-- The test forms are placeholders. PSY's forms A and B need to replace them (same JSON shape, no answer key).
-
 ## Open questions
-- Real test questions from PSY, and whether they may sit in this public repo. See `docs/decisions.md`.
+- Consent text and retention period (instructor). Whether the repo stays public (team). See `docs/decisions.md`.
 
 ## Live URL
 - **https://cybersafe.mbicer.com.tr** (panel: `/admin`). Live since 2026-12-21.

@@ -1,50 +1,70 @@
 import './admin.css';
 import { clear, h } from '../dom';
 import { icon } from '../icons';
-import { applyFilters, buildInsights, fmt, groupPeople, noFilters, TARGET_GAIN, type Filters, type Gender, type Person, type Row } from './analysis';
+import {
+  applyFilters,
+  buildInsights,
+  callStats,
+  feedbackStats,
+  fmt,
+  formStats,
+  groupPeople,
+  noFilters,
+  signed,
+  sumScores,
+  FEEDBACK_QUESTIONS,
+  TARGET_GAIN,
+  type Filters,
+  type Gender,
+  type Participant,
+  type Person,
+  type Result,
+} from './analysis';
 
-/* ---------- question texts (public content, used to explain the analysis) ---------- */
-type FormFile = { id: string; questions: { id: string; text: { tr: string } }[] };
-const formFiles = Object.values(import.meta.glob('../../content/tests/*.json', { eager: true, import: 'default' })) as FormFile[];
-function questionLabel(formId: string, qid: string): string | undefined {
-  return formFiles.find((f) => f.id === formId)?.questions.find((q) => q.id === qid)?.text.tr;
-}
+/* ---------- public content (question texts and titles, to label the numbers) ---------- */
+type FormFile = { id: string; title: { tr: string }; questions: { id: string; text: { tr: string }; options: { id: string; label: { tr: string } }[] }[] };
+type CallFile = { id: string; title: { tr: string }; nodes: Record<string, { text: { tr: string }; choices?: { label: { tr: string }; safe: boolean }[] }> };
+const formFiles = (Object.values(import.meta.glob('../../content/tests/*.json', { eager: true, import: 'default' })) as FormFile[]).sort((a, b) => a.id.localeCompare(b.id));
+const order = ['messages', 'calls', 'codes', 'money'];
+formFiles.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+const callFiles = (Object.values(import.meta.glob('../../content/calls/*.json', { eager: true, import: 'default' })) as CallFile[]).sort((a, b) => a.id.localeCompare(b.id));
+const formTitle = (id: string) => formFiles.find((f) => f.id === id)?.title.tr ?? id;
+const callTitle = (id: string) => callFiles.find((c) => c.id === id)?.title.tr ?? id;
+const questionLabel = (formId: string, qid: string) => formFiles.find((f) => f.id === formId)?.questions.find((q) => q.id === qid)?.text.tr;
 
 /* ---------- state ---------- */
-interface Meta {
-  keyKind: 'configured' | 'example';
-  forms: { id: string; phase: 'pre' | 'post'; total: number }[];
-}
-type Tab = 'people' | 'records';
+type Tab = 'summary' | 'people' | 'tests' | 'calls' | 'feedback';
 interface Sort {
   key: string;
   dir: 1 | -1;
 }
 
-let rows: Row[] = [];
-let meta: Meta | null = null;
+let participants: Participant[] = [];
+let keys: Record<string, Record<string, string>> = {};
+let keyKind = 'configured';
 let filters: Filters = { ...noFilters };
-let tab: Tab = 'people';
-const sorts: Record<Tab, Sort> = { people: { key: 'name', dir: 1 }, records: { key: 'createdAt', dir: -1 } };
+let tab: Tab = 'summary';
+let openPerson: string | null = null;
+let peopleSort: Sort = { key: 'firstSeen', dir: -1 };
 
 const root = document.getElementById('root')!;
 const GENDER = { female: 'Kadın', male: 'Erkek', na: 'Belirtmemiş' } as const;
+const FB = { yes: 'Evet', partly: 'Kısmen', no: 'Hayır' } as const;
+const FBQ = { clarity: 'Anlaşılır mıydı?', navigation: 'Yolunu bulmak kolay mıydı?', readability: 'Yazılar yeterince büyük müydü?', audio: 'Ses anlaşılır mıydı?' } as const;
 const when = (iso: string) => new Date(iso).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
-const pts = (r: Row | null) => (r && r.score !== null && r.total ? `${r.score}/${r.total}` : '–');
-const pct = (n: number | null, d: number | null) => (n !== null && d ? Math.round((n / d) * 100) : null);
+const pctText = (x: number | null) => (x === null ? '–' : `%${fmt(x * 100, 0)}`);
 
 /* ---------- network ---------- */
-async function api(path: string, init?: RequestInit): Promise<Response> {
-  return fetch(path, { credentials: 'same-origin', ...init });
-}
+const api = (path: string, init?: RequestInit) => fetch(path, { credentials: 'same-origin', ...init });
 
 async function load(): Promise<boolean> {
-  const res = await api('/api/admin/submissions');
+  const res = await api('/api/admin/data');
   if (res.status === 401) return false;
   if (!res.ok) throw new Error(String(res.status));
   const data = await res.json();
-  meta = { keyKind: data.keyKind, forms: data.forms };
-  rows = data.submissions;
+  participants = data.participants;
+  keys = data.keys ?? {};
+  keyKind = data.keyKind;
   return true;
 }
 
@@ -74,176 +94,166 @@ function loginView(message = ''): void {
   input.focus();
 }
 
-/* ---------- sorting ---------- */
-type Cell = string | number | null;
-function sortRows<T>(items: T[], get: (x: T, key: string) => Cell, s: Sort): T[] {
-  return [...items].sort((a, b) => {
-    const x = get(a, s.key);
-    const y = get(b, s.key);
-    if (x === null && y === null) return 0;
-    if (x === null) return 1; // empty values always last
-    if (y === null) return -1;
-    const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'tr');
-    return c * s.dir;
-  });
+/* ---------- small pieces ---------- */
+function kpi(label: string, value: string, note = '', tone = ''): HTMLElement {
+  return h('div', { class: `kpi ${tone}` }, h('p', { class: 'kpi__label' }, label), h('p', { class: 'kpi__value' }, value), note ? h('p', { class: 'kpi__note' }, note) : null);
 }
 
-function headerCell(label: string, key: string, which: Tab, rerender: () => void): HTMLElement {
-  const s = sorts[which];
-  const active = s.key === key;
+/** A horizontal bar for a share (0..1), with the number written next to it. */
+function bar(share: number | null, tone: 'good' | 'bad' | 'plain' = 'plain'): HTMLElement {
   return h(
-    'th',
-    { scope: 'col', 'aria-sort': active ? (s.dir === 1 ? 'ascending' : 'descending') : 'none' },
-    h(
-      'button',
-      {
-        type: 'button',
-        onclick: () => {
-          sorts[which] = { key, dir: active ? (s.dir === 1 ? -1 : 1) : 1 };
-          rerender();
-        },
-      },
-      label,
-      h('span', { 'aria-hidden': 'true' }, active ? (s.dir === 1 ? '▲' : '▼') : '↕'),
-    ),
+    'span',
+    { class: 'bar' },
+    h('span', { class: `bar__track` }, h('span', { class: `bar__fill bar__fill--${tone}`, style: `width:${share === null ? 0 : Math.round(share * 100)}%` })),
+    h('span', { class: 'bar__num' }, pctText(share)),
   );
 }
 
-/* ---------- results area ---------- */
-const results = h('div', { id: 'results' });
-
-function kpi(label: string, value: string, note = ''): HTMLElement {
-  return h('div', { class: 'kpi' }, h('p', { class: 'kpi__label' }, label), h('p', { class: 'kpi__value' }, value), note ? h('p', { class: 'kpi__note' }, note) : null);
+function empty(text: string): HTMLElement {
+  return h('p', { class: 'empty' }, text);
 }
 
-function renderResults(): void {
-  const filtered = applyFilters(rows, filters);
-  const people = groupPeople(filtered);
+async function remove(path: string, question: string): Promise<boolean> {
+  if (!window.confirm(question)) return false;
+  const res = await api(path, { method: 'DELETE' });
+  if (!res.ok) {
+    window.alert('Silinemedi. Sayfayı yenileyip tekrar deneyin.');
+    return false;
+  }
+  await load();
+  return true;
+}
+
+/* ---------- tabs ---------- */
+const results = h('div', { id: 'results' });
+
+function summaryTab(people: Person[]): Node[] {
   const matched = people.filter((p) => p.gain !== null);
-  const preScores = people.filter((p) => p.pre?.score != null).map((p) => p.pre!.score!);
-  const postScores = people.filter((p) => p.post?.score != null).map((p) => p.post!.score!);
-  const avg = (xs: number[]) => (xs.length ? fmt(xs.reduce((a, b) => a + b, 0) / xs.length) : '–');
-  const gainAvg = matched.length ? matched.reduce((a, p) => a + p.gain!, 0) / matched.length : null;
+  const gain = matched.length ? matched.reduce((a, p) => a + p.gain!, 0) / matched.length : null;
+  const preDone = people.filter((p) => Object.keys(p.pre).length === formFiles.length).length;
+  const postDone = people.filter((p) => Object.keys(p.post).length === formFiles.length).length;
+  const practiced = people.filter((p) => p.sms || Object.keys(p.calls).length).length;
 
   const kpis = h(
     'section',
     { class: 'kpis', 'aria-label': 'Özet sayılar' },
-    kpi('Kişi', String(people.length), `${filtered.length} kayıt`),
-    kpi('Ön test ortalaması', avg(preScores), `${preScores.length} kişi`),
-    kpi('Son test ortalaması', avg(postScores), `${postScores.length} kişi`),
-    kpi('Ortalama gelişim', gainAvg === null ? '–' : `${gainAvg >= 0 ? '+' : ''}${fmt(gainAvg)}`, gainAvg === null ? 'Hem ön hem son testi bitiren yok' : `Hedef +${TARGET_GAIN} · ${matched.length} kişi`),
+    kpi('Katılımcı', String(people.length), `${people.reduce((a, p) => a + p.results.length, 0)} kayıt`),
+    kpi('Ön testi bitiren', String(preDone), `${formFiles.length} formun hepsi`),
+    kpi('Alıştırma yapan', String(practiced), 'SMS veya arama'),
+    kpi('Son testi bitiren', String(postDone), `${formFiles.length} formun hepsi`),
+    kpi('Ortalama gelişim', gain === null ? '–' : signed(gain), gain === null ? 'Aynı formu iki kez çözen yok' : `Form başına, hedef +${TARGET_GAIN} (${matched.length} kişi)`, gain === null ? '' : gain >= TARGET_GAIN ? 'kpi--good' : 'kpi--warn'),
   );
 
-  const insights = buildInsights(filtered, filters, { questionLabel });
+  const insights = buildInsights(people, filters, { formTitle, questionLabel, callTitle });
   const icons = { good: 'check', warn: 'warning', note: 'info' } as const;
   const insightCard = h(
     'section',
     { class: 'insights', 'aria-labelledby': 'insights-title' },
-    h('div', { class: 'insights__head' }, icon('info', 26), h('h2', { id: 'insights-title' }, 'Otomatik analiz özeti')),
+    h('div', { class: 'insights__head' }, icon('info', 26), h('h2', { id: 'insights-title' }, 'Analiz özeti')),
     h('p', { class: 'insights__sub' }, 'İstatistik kurallarıyla üretilir; hiçbir veri bir yapay zekâ servisine gönderilmez. Seçili filtrelere göre değişir.'),
     h('ul', null, insights.map((i) => h('li', { class: i.tone }, icon(icons[i.tone], 22), h('span', null, i.text)))),
   );
 
-  const tabs = h(
-    'div',
-    { class: 'tabs', role: 'group', 'aria-label': 'Görünüm' },
-    ...(['people', 'records'] as Tab[]).map((t) =>
-      h('button', { type: 'button', class: 'btn btn--secondary', 'aria-pressed': String(tab === t), onclick: () => { tab = t; renderResults(); } }, t === 'people' ? `Katılımcılar (${people.length})` : `Tüm kayıtlar (${filtered.length})`),
+  const perForm = h(
+    'section',
+    { 'aria-labelledby': 'forms-title' },
+    h('h2', { id: 'forms-title' }, 'Formlara göre ön ve son test'),
+    h(
+      'div',
+      { class: 'table-wrap' },
+      h(
+        'table',
+        null,
+        h('caption', null, 'Ortalama doğru sayısı (10 üzerinden). Gelişim yalnızca aynı formu iki kez çözenler üzerinden hesaplanır.'),
+        h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Form'), h('th', { scope: 'col' }, 'Ön test'), h('th', { scope: 'col' }, 'Son test'), h('th', { scope: 'col' }, 'Gelişim'))),
+        h(
+          'tbody',
+          null,
+          formFiles.map((f) => {
+            const s = formStats(people, f.id, f.questions.map((q) => q.id));
+            return h(
+              'tr',
+              null,
+              h('th', { scope: 'row' }, f.title.tr),
+              h('td', { class: 'num' }, s.preMean === null ? '–' : `${fmt(s.preMean)} (${s.preN} kişi)`),
+              h('td', { class: 'num' }, s.postMean === null ? '–' : `${fmt(s.postMean)} (${s.postN} kişi)`),
+              h('td', { class: `num ${s.gain === null ? '' : s.gain >= TARGET_GAIN ? 'gain-up' : s.gain < 0 ? 'gain-down' : ''}` }, s.gain === null ? '–' : `${signed(s.gain)} (${s.pairs} kişi)`),
+            );
+          }),
+        ),
+      ),
     ),
   );
-
-  clear(results);
-  results.append(kpis, insightCard, tabs, tab === 'people' ? peopleTable(people) : recordsTable(filtered));
+  return [kpis, insightCard, perForm];
 }
 
-function peopleTable(people: Person[]): HTMLElement {
-  const get = (p: Person, k: string): Cell =>
-    ({
-      name: p.name,
-      gender: GENDER[p.gender],
-      age: p.age,
-      pre: p.pre?.score ?? null,
-      post: p.post?.score ?? null,
-      gain: p.gain,
-      sms: pct(p.post?.smsCorrect ?? p.pre?.smsCorrect ?? null, p.post?.smsTotal ?? p.pre?.smsTotal ?? null),
-      call: pct(p.post?.callSafe ?? p.pre?.callSafe ?? null, p.post?.callTotal ?? p.pre?.callTotal ?? null),
-    })[k] ?? null;
-  const sorted = sortRows(people, get, sorts.people);
-  const re = renderResults;
+function personScores(p: Person, phase: 'pre' | 'post'): string {
+  const s = sumScores(phase === 'pre' ? p.pre : p.post);
+  if (!s) return '–';
+  const n = Object.keys(phase === 'pre' ? p.pre : p.post).length;
+  return `${s.score}/${s.total}${n < formFiles.length ? ` (${n} form)` : ''}`;
+}
+
+function resultLabel(r: Result): string {
+  if (r.kind === 'test') return `${r.phase === 'post' ? 'Son test' : 'Ön test'}: ${formTitle(r.activityId)}`;
+  if (r.kind === 'call') return `Arama: ${callTitle(r.activityId)}`;
+  if (r.kind === 'sms') return 'SMS alıştırması';
+  return 'Görüş formu';
+}
+
+function resultValue(r: Result): string {
+  if (r.kind === 'feedback') {
+    const a = r.answers as Record<string, string>;
+    const parts = FEEDBACK_QUESTIONS.filter((q) => a[q]).map((q) => `${FBQ[q]} ${FB[a[q] as keyof typeof FB]}`);
+    return [...parts, a.comment ? `“${a.comment}”` : ''].filter(Boolean).join(' · ');
+  }
+  if (r.score === null || !r.total) return '–';
+  return r.kind === 'call' ? `${r.score}/${r.total} güvenli seçim` : `${r.score}/${r.total} doğru`;
+}
+
+/** A valid element id for a person's detail (names contain spaces). */
+const detailId = (p: Person) => `detail-${encodeURIComponent(p.key).replace(/%/g, '_')}`;
+
+function personDetail(p: Person): HTMLElement {
   return h(
     'div',
-    { class: 'table-wrap' },
-    sorted.length
+    { class: 'detail', id: detailId(p) },
+    h(
+      'div',
+      { class: 'detail__head' },
+      h('p', null, `İlk kayıt: ${when(p.firstSeen)} · ${p.participants.length > 1 ? `${p.participants.length} kez giriş yaptı` : 'Bir kez giriş yaptı'}`),
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'btn btn--danger btn--small',
+          onclick: async () => {
+            const ok = await remove(`/api/admin/participants/${encodeURIComponent(p.participants[p.participants.length - 1].id)}`, `${p.name} ve bu girişe ait tüm cevaplar kalıcı olarak silinsin mi?`);
+            if (ok) {
+              if (p.participants.length === 1) openPerson = null;
+              renderResults();
+            }
+          },
+        },
+        p.participants.length > 1 ? 'Son girişi sil' : 'Kişiyi sil',
+      ),
+    ),
+    p.results.length
       ? h(
           'table',
-          null,
-          h('caption', null, 'Katılımcılar: isim, cinsiyet ve yaşa göre. Başlığa basarak sıralayın.'),
-          h('thead', null, h('tr', null, headerCell('Ad soyad', 'name', 'people', re), headerCell('Cinsiyet', 'gender', 'people', re), headerCell('Yaş', 'age', 'people', re), headerCell('Ön test', 'pre', 'people', re), headerCell('Son test', 'post', 'people', re), headerCell('Gelişim', 'gain', 'people', re), headerCell('SMS %', 'sms', 'people', re), headerCell('Arama %', 'call', 'people', re))),
+          { class: 'detail__table' },
+          h('caption', { class: 'visually-hidden' }, `${p.name}: tüm cevaplar`),
+          h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Tarih'), h('th', { scope: 'col' }, 'Etkinlik'), h('th', { scope: 'col' }, 'Sonuç'), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'İşlem')))),
           h(
             'tbody',
             null,
-            sorted.map((p) => {
-              const sms = get(p, 'sms');
-              const call = get(p, 'call');
-              return h(
-                'tr',
-                null,
-                h('th', { scope: 'row' }, p.name),
-                h('td', null, GENDER[p.gender]),
-                h('td', { class: 'num' }, String(p.age)),
-                h('td', { class: 'num' }, pts(p.pre)),
-                h('td', { class: 'num' }, pts(p.post)),
-                h('td', { class: `num ${p.gain === null ? '' : p.gain > 0 ? 'gain-up' : p.gain < 0 ? 'gain-down' : ''}` }, p.gain === null ? '–' : `${p.gain > 0 ? '+' : ''}${p.gain}`),
-                h('td', { class: 'num' }, sms === null ? '–' : `%${sms}`),
-                h('td', { class: 'num' }, call === null ? '–' : `%${call}`),
-              );
-            }),
-          ),
-        )
-      : h('p', { class: 'empty' }, 'Bu filtrelerle katılımcı yok.'),
-  );
-}
-
-function recordsTable(list: Row[]): HTMLElement {
-  const get = (r: Row, k: string): Cell =>
-    ({
-      createdAt: r.createdAt,
-      name: `${r.firstName} ${r.lastName}`,
-      gender: GENDER[r.gender],
-      age: r.age,
-      form: `${r.phase === 'pre' ? 'Ön' : r.phase === 'post' ? 'Son' : ''} ${r.formId}`,
-      score: r.score,
-      sms: pct(r.smsCorrect, r.smsTotal),
-      call: pct(r.callSafe, r.callTotal),
-    })[k] ?? null;
-  const sorted = sortRows(list, get, sorts.records);
-  const re = renderResults;
-  return h(
-    'div',
-    { class: 'table-wrap' },
-    sorted.length
-      ? h(
-          'table',
-          null,
-          h('caption', null, 'Tüm kayıtlar: her bitirilen test formu bir satırdır.'),
-          h('thead', null, h('tr', null, headerCell('Tarih', 'createdAt', 'records', re), headerCell('Ad soyad', 'name', 'records', re), headerCell('Cinsiyet', 'gender', 'records', re), headerCell('Yaş', 'age', 'records', re), headerCell('Form', 'form', 'records', re), headerCell('Puan', 'score', 'records', re), headerCell('SMS %', 'sms', 'records', re), headerCell('Arama %', 'call', 'records', re), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'İşlem')))),
-          h(
-            'tbody',
-            null,
-            sorted.map((r) => {
-              const sms = pct(r.smsCorrect, r.smsTotal);
-              const call = pct(r.callSafe, r.callTotal);
-              return h(
+            [...p.results].reverse().map((r) =>
+              h(
                 'tr',
                 null,
                 h('td', null, when(r.createdAt)),
-                h('th', { scope: 'row' }, `${r.firstName} ${r.lastName}`),
-                h('td', null, GENDER[r.gender]),
-                h('td', { class: 'num' }, String(r.age)),
-                h('td', null, `${r.phase === 'pre' ? 'Ön test' : r.phase === 'post' ? 'Son test' : ''} (${r.formId})`),
-                h('td', { class: 'num' }, pts(r)),
-                h('td', { class: 'num' }, sms === null ? '–' : `%${sms}`),
-                h('td', { class: 'num' }, call === null ? '–' : `%${call}`),
+                h('th', { scope: 'row' }, resultLabel(r)),
+                h('td', null, resultValue(r)),
                 h(
                   'td',
                   null,
@@ -252,25 +262,220 @@ function recordsTable(list: Row[]): HTMLElement {
                     {
                       type: 'button',
                       class: 'btn btn--danger btn--small',
-                      'aria-label': `${r.firstName} ${r.lastName} kaydını sil`,
+                      'aria-label': `${resultLabel(r)} kaydını sil`,
                       onclick: async () => {
-                        if (!window.confirm(`${r.firstName} ${r.lastName} kaydı kalıcı olarak silinsin mi?`)) return;
-                        const res = await api(`/api/admin/submissions/${r.id}`, { method: 'DELETE' });
-                        if (res.ok) {
-                          rows = rows.filter((x) => x.id !== r.id);
-                          renderResults();
-                        }
+                        if (await remove(`/api/admin/results/${r.id}`, `${p.name}: “${resultLabel(r)}” kaydı kalıcı olarak silinsin mi?`)) renderResults();
                       },
                     },
                     'Sil',
                   ),
                 ),
+              ),
+            ),
+          ),
+        )
+      : empty('Bu kişi henüz bir etkinlik bitirmedi.'),
+  );
+}
+
+function peopleTab(people: Person[]): Node[] {
+  type Cell = string | number | null;
+  const get = (p: Person, k: string): Cell =>
+    ({
+      name: p.name,
+      gender: GENDER[p.gender],
+      age: p.age,
+      firstSeen: p.firstSeen,
+      pre: sumScores(p.pre)?.score ?? null,
+      post: sumScores(p.post)?.score ?? null,
+      gain: p.gain,
+      sms: p.sms?.score ?? null,
+      calls: Object.keys(p.calls).length,
+    })[k] ?? null;
+  const sorted = [...people].sort((a, b) => {
+    const x = get(a, peopleSort.key);
+    const y = get(b, peopleSort.key);
+    if (x === null && y === null) return 0;
+    if (x === null) return 1;
+    if (y === null) return -1;
+    const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'tr');
+    return c * peopleSort.dir;
+  });
+  const head = (label: string, key: string) => {
+    const active = peopleSort.key === key;
+    return h(
+      'th',
+      { scope: 'col', 'aria-sort': active ? (peopleSort.dir === 1 ? 'ascending' : 'descending') : 'none' },
+      h('button', { type: 'button', onclick: () => { peopleSort = { key, dir: active ? (peopleSort.dir === 1 ? -1 : 1) : 1 }; renderResults(); } }, label, h('span', { 'aria-hidden': 'true' }, active ? (peopleSort.dir === 1 ? '▲' : '▼') : '↕')),
+    );
+  };
+  if (!sorted.length) return [empty('Bu filtrelerle katılımcı yok.')];
+  return [
+    h(
+      'div',
+      { class: 'table-wrap' },
+      h(
+        'table',
+        null,
+        h('caption', null, 'Bir kişinin tüm cevaplarını görmek için adına basın. Başlığa basarak sıralayın.'),
+        h('thead', null, h('tr', null, head('Ad soyad', 'name'), head('Cinsiyet', 'gender'), head('Yaş', 'age'), head('Kayıt', 'firstSeen'), head('Ön test', 'pre'), head('Son test', 'post'), head('Gelişim', 'gain'), head('SMS', 'sms'), head('Arama', 'calls'))),
+        h(
+          'tbody',
+          null,
+          sorted.flatMap((p) => {
+            const open = openPerson === p.key;
+            const row = h(
+              'tr',
+              { class: open ? 'is-open' : '' },
+              h(
+                'th',
+                { scope: 'row' },
+                h('button', { type: 'button', class: 'linkish', 'aria-expanded': String(open), 'aria-controls': detailId(p), onclick: () => { openPerson = open ? null : p.key; renderResults(); } }, icon('chevronRight', 20), p.name),
+              ),
+              h('td', null, GENDER[p.gender]),
+              h('td', { class: 'num' }, String(p.age)),
+              h('td', null, when(p.firstSeen)),
+              h('td', { class: 'num' }, personScores(p, 'pre')),
+              h('td', { class: 'num' }, personScores(p, 'post')),
+              h('td', { class: `num ${p.gain === null ? '' : p.gain >= TARGET_GAIN ? 'gain-up' : p.gain < 0 ? 'gain-down' : ''}` }, p.gain === null ? '–' : signed(p.gain)),
+              h('td', { class: 'num' }, p.sms ? `${p.sms.score}/${p.sms.total}` : '–'),
+              h('td', { class: 'num' }, `${Object.keys(p.calls).length}/${callFiles.length}`),
+            );
+            return open ? [row, h('tr', { class: 'detail-row' }, h('td', { colspan: 9 }, personDetail(p)))] : [row];
+          }),
+        ),
+      ),
+    ),
+  ];
+}
+
+function testsTab(people: Person[]): Node[] {
+  return formFiles.map((f) => {
+    const s = formStats(people, f.id, f.questions.map((q) => q.id));
+    const key = keys[f.id] ?? {};
+    return h(
+      'section',
+      { class: 'block', 'aria-labelledby': `t-${f.id}` },
+      h('h2', { id: `t-${f.id}` }, f.title.tr),
+      h('p', { class: 'block__sub' }, `Ön test: ${s.preN} kişi${s.preMean === null ? '' : `, ortalama ${fmt(s.preMean)}/10`}. Son test: ${s.postN} kişi${s.postMean === null ? '' : `, ortalama ${fmt(s.postMean)}/10`}.${s.gain === null ? '' : ` Gelişim ${signed(s.gain)} (${s.pairs} kişi).`}`),
+      h(
+        'div',
+        { class: 'table-wrap' },
+        h(
+          'table',
+          null,
+          h('caption', { class: 'visually-hidden' }, `${f.title.tr}: soru başına yanlış oranı`),
+          h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Soru'), h('th', { scope: 'col' }, 'Doğru cevap'), h('th', { scope: 'col' }, 'Ön testte yanlış'), h('th', { scope: 'col' }, 'Son testte yanlış'))),
+          h(
+            'tbody',
+            null,
+            f.questions.map((q, i) => {
+              const st = s.questions[i];
+              const right = q.options.find((o) => o.id === key[q.id]);
+              return h(
+                'tr',
+                null,
+                h('th', { scope: 'row', class: 'qtext' }, `${i + 1}. ${q.text.tr}`),
+                h('td', null, right ? `${right.id.toUpperCase()}) ${right.label.tr}` : '–'),
+                h('td', null, bar(st.preWrong, 'bad'), h('span', { class: 'bar__n' }, `${st.preN} cevap`)),
+                h('td', null, bar(st.postWrong, 'bad'), h('span', { class: 'bar__n' }, `${st.postN} cevap`)),
               );
             }),
           ),
-        )
-      : h('p', { class: 'empty' }, 'Bu filtrelerle kayıt yok.'),
+        ),
+      ),
+    );
+  });
+}
+
+function callsTab(people: Person[]): Node[] {
+  return callFiles.map((c) => {
+    const s = callStats(people, c.id);
+    const decisionIds = Object.keys(c.nodes).filter((id) => c.nodes[id].choices);
+    return h(
+      'section',
+      { class: 'block', 'aria-labelledby': `c-${c.id}` },
+      h('h2', { id: `c-${c.id}` }, c.title.tr),
+      h('p', { class: 'block__sub' }, s.n ? `${s.n} kişi bitirdi. Ortalama ${fmt(s.meanSafe!)} / ${s.total} güvenli seçim.` : 'Henüz bitiren yok.'),
+      s.n
+        ? h(
+            'ol',
+            { class: 'decisions' },
+            decisionIds.map((id) => {
+              const node = c.nodes[id];
+              const counts = s.nodes[id] ?? [];
+              const n = counts.reduce((a, b) => a + (b ?? 0), 0);
+              return h(
+                'li',
+                null,
+                h('p', { class: 'decisions__q' }, node.text.tr),
+                h(
+                  'ul',
+                  null,
+                  node.choices!.map((ch, i) =>
+                    h(
+                      'li',
+                      { class: ch.safe ? 'is-safe' : 'is-risky' },
+                      h('span', { class: 'decisions__tag' }, ch.safe ? 'Güvenli' : 'Riskli'),
+                      h('span', { class: 'decisions__label' }, ch.label.tr),
+                      bar(n ? (counts[i] ?? 0) / n : null, ch.safe ? 'good' : 'bad'),
+                    ),
+                  ),
+                ),
+              );
+            }),
+          )
+        : null,
+    );
+  });
+}
+
+function feedbackTab(people: Person[]): Node[] {
+  const s = feedbackStats(people);
+  if (!s.n) return [empty('Henüz görüş formu dolduran yok.')];
+  return [
+    h('p', { class: 'block__sub' }, `${s.n} kişi görüş formunu doldurdu.`),
+    h(
+      'div',
+      { class: 'table-wrap' },
+      h(
+        'table',
+        null,
+        h('caption', { class: 'visually-hidden' }, 'Görüş formu cevapları'),
+        h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Soru'), h('th', { scope: 'col' }, 'Evet'), h('th', { scope: 'col' }, 'Kısmen'), h('th', { scope: 'col' }, 'Hayır'))),
+        h(
+          'tbody',
+          null,
+          FEEDBACK_QUESTIONS.map((q) => {
+            const c = s.counts[q];
+            const n = c.yes + c.partly + c.no;
+            return h('tr', null, h('th', { scope: 'row' }, FBQ[q]), h('td', null, bar(n ? c.yes / n : null, 'good')), h('td', null, bar(n ? c.partly / n : null)), h('td', null, bar(n ? c.no / n : null, 'bad')));
+          }),
+        ),
+      ),
+    ),
+    h('h2', null, 'Yorumlar'),
+    s.comments.length ? h('ul', { class: 'comments' }, s.comments.map((c) => h('li', null, h('p', null, c.text), h('p', { class: 'comments__meta' }, `${c.name} · ${when(c.at)}`)))) : empty('Yorum yazan yok.'),
+  ];
+}
+
+function renderResults(): void {
+  const people = groupPeople(applyFilters(participants, filters));
+  const tabs: [Tab, string][] = [
+    ['summary', 'Özet'],
+    ['people', `Katılımcılar (${people.length})`],
+    ['tests', 'Testler'],
+    ['calls', 'Aramalar'],
+    ['feedback', 'Görüşler'],
+  ];
+  const bar = h(
+    'div',
+    { class: 'tabs', role: 'group', 'aria-label': 'Görünüm' },
+    tabs.map(([t, label]) => h('button', { type: 'button', class: 'btn btn--secondary', 'aria-pressed': String(tab === t), onclick: () => { tab = t; renderResults(); } }, label)),
   );
+  const body = tab === 'summary' ? summaryTab(people) : tab === 'people' ? peopleTab(people) : tab === 'tests' ? testsTab(people) : tab === 'calls' ? callsTab(people) : feedbackTab(people);
+  clear(results);
+  results.append(bar, ...body);
 }
 
 /* ---------- filters ---------- */
@@ -283,13 +488,6 @@ function filterBar(): HTMLElement {
     { id: 'f-gender', onchange: (e: Event) => { filters.gender = (e.target as HTMLSelectElement).value as Filters['gender']; renderResults(); } },
     h('option', { value: 'all' }, 'Hepsi'),
     ...(['female', 'male', 'na'] as Gender[]).map((g) => h('option', { value: g }, GENDER[g])),
-  );
-  const phase = h(
-    'select',
-    { id: 'f-phase', onchange: (e: Event) => { filters.phase = (e.target as HTMLSelectElement).value as Filters['phase']; renderResults(); } },
-    h('option', { value: 'all' }, 'Ön ve son test'),
-    h('option', { value: 'pre' }, 'Yalnızca ön test'),
-    h('option', { value: 'post' }, 'Yalnızca son test'),
   );
   const search = h('input', { type: 'search', id: 'f-q', placeholder: 'Ad veya soyad', oninput: (e: Event) => { filters.q = (e.target as HTMLInputElement).value; renderResults(); } });
   const setAge = (min: number | null, max: number | null) => {
@@ -307,7 +505,6 @@ function filterBar(): HTMLElement {
     h('label', null, 'En az yaş', ageMin),
     h('label', null, 'En çok yaş', ageMax),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Hızlı yaş seçimi' }, chip('65–69', 65, 69), chip('70+', 70, null), chip('Tüm yaşlar', null, null)),
-    h('label', null, 'Test', phase),
     h('label', null, 'Ara', search),
     h(
       'button',
@@ -317,7 +514,6 @@ function filterBar(): HTMLElement {
         onclick: () => {
           filters = { ...noFilters };
           gender.value = 'all';
-          phase.value = 'all';
           search.value = '';
           setAge(null, null);
         },
@@ -330,7 +526,7 @@ function filterBar(): HTMLElement {
 /* ---------- main view ---------- */
 function mainView(): void {
   clear(root);
-  const refresh = async () => {
+  const reload = async () => {
     if (await load()) renderResults();
     else loginView();
   };
@@ -345,7 +541,7 @@ function mainView(): void {
         h(
           'div',
           { class: 'topbar__actions' },
-          h('button', { type: 'button', class: 'btn btn--secondary', onclick: () => void refresh() }, 'Yenile'),
+          h('button', { type: 'button', class: 'btn btn--secondary', onclick: () => void reload() }, 'Yenile'),
           h('a', { class: 'btn btn--secondary', href: '/api/admin/export.csv', download: 'cybersafe-sonuclar.csv' }, 'CSV indir'),
           h(
             'button',
@@ -364,8 +560,8 @@ function mainView(): void {
       h(
         'main',
         { id: 'main' },
-        meta?.keyKind === 'example'
-          ? h('div', { class: 'banner', role: 'note' }, h('strong', null, 'Cevap anahtarı örnektir. '), 'Puanlar yer tutucu sorulara göre hesaplanıyor, gerçek değildir. PSY’nin anahtarı sunucuda data/answer-keys.json dosyasına konunca düzelir.')
+        keyKind === 'missing'
+          ? h('div', { class: 'banner', role: 'alert' }, h('strong', null, 'Cevap anahtarı bulunamadı. '), 'Testler kaydediliyor ama puanlanmıyor. Sunucuda data/answer-keys.json dosyasını yerine koyup uygulamayı yeniden başlatın.')
           : null,
         h('div', { class: 'banner banner--info', role: 'note' }, 'Bu sayfada katılımcıların adı, yaşı ve cinsiyeti görünür. Ekran görüntüsünü veya dışa aktarılan dosyayı araştırma ekibi dışında paylaşmayın.'),
         filterBar(),

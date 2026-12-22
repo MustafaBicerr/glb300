@@ -8,10 +8,11 @@ COPY . .
 RUN npx vite build
 
 FROM node:22-alpine
-ENV NODE_ENV=production PORT=3000 DATA_DIR=/data DIST_DIR=/app/dist TRUST_PROXY=1
+ENV NODE_ENV=production PORT=3000 DATA_DIR=/data DIST_DIR=/app/dist CONTENT_DIR=/app/content TRUST_PROXY=1
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY server ./server
+COPY content ./content
 COPY package.json ./
 RUN mkdir -p /data && chown node:node /data
 USER node

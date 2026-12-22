@@ -1,16 +1,19 @@
 // The whole backend: serves the built website and a tiny JSON API.
-//   POST /api/submissions            (public) save one finished test form
-//   POST /api/admin/login|logout     panel session
-//   GET  /api/admin/submissions      all saved results, scored
-//   GET  /api/admin/export.csv       the same as a spreadsheet file
-//   DELETE /api/admin/submissions/:id
+//   POST /api/participants            (public) sign-up: name, gender, age, consent -> participant id
+//   POST /api/results                 (public) one finished test, SMS module, call scenario or feedback
+//   POST /api/admin/login|logout      panel session
+//   GET  /api/admin/data              all participants with their results, scored
+//   GET  /api/admin/export.csv        one row per result, as a spreadsheet file
+//   DELETE /api/admin/participants/:id   (with all their results)
+//   DELETE /api/admin/results/:id
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { extname, join, normalize, sep } from 'node:path';
 import { COOKIE, makeLimiter, makeSessions, parseCookies, passwordMatches } from './auth.mjs';
-import { dbRevocations, deleteSubmission, insertSubmission, listSubmissions, openDb } from './db.mjs';
+import { loadContent } from './content.mjs';
+import { dbRevocations, deleteParticipant, deleteResult, getParticipant, insertParticipant, insertResult, listParticipants, openDb, phaseFor } from './db.mjs';
 import { loadKeys, score } from './keys.mjs';
-import { validateSubmission } from './validate.mjs';
+import { validateParticipant, validateResult } from './validate.mjs';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -20,6 +23,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg',
   '.txt': 'text/plain; charset=utf-8',
@@ -63,11 +67,15 @@ export function parseRange(header, size) {
 export function createApp(config, log = console) {
   const db = openDb(config.dataDir);
   const keys = loadKeys(config);
+  const content = loadContent(config.contentDir);
   const sessions = makeSessions(config.sessionSecret, dbRevocations(db));
-  const submitLimit = makeLimiter(40, 60_000);
+  const signupLimit = makeLimiter(20, 60_000);
+  const submitLimit = makeLimiter(60, 60_000);
   const loginFails = makeLimiter(8, 15 * 60_000);
 
-  if (keys.kind === 'example') log.warn('[keys] No answer key found: using the EXAMPLE key for the placeholder questions. Put the real one in data/answer-keys.json.');
+  for (const id of Object.keys(content.forms)) {
+    if (!keys.forms[id]) log.warn(`[keys] Test form "${id}" has no answer key: its results are saved but not scored.`);
+  }
   if (!config.adminPassword) log.warn('[admin] ADMIN_PASSWORD is not set: the monitoring panel is disabled.');
   if (!config.sessionSecret) log.warn('[admin] SESSION_SECRET is not set: panel sessions end whenever the server restarts.');
 
@@ -125,24 +133,32 @@ export function createApp(config, log = console) {
     return `"${s.replace(/"/g, '""')}"`;
   };
 
-  function scoredRows() {
-    return listSubmissions(db).map((r) => {
-      const s = score(keys, r.formId, r.answers);
-      const form = keys.forms[r.formId];
-      const correct = form ? Object.fromEntries(Object.entries(form.answers).map(([q, o]) => [q, r.answers[q] === o])) : {};
-      return { ...r, score: s?.score ?? null, total: s?.total ?? null, phase: form?.phase ?? null, correct };
-    });
+  /** Test results get a per-question right/wrong map (the panel only; the website never sees the key). */
+  function panelData() {
+    return listParticipants(db).map((p) => ({
+      ...p,
+      results: p.results.map((r) => (r.kind === 'test' ? { ...r, correct: score(keys, r.activityId, r.answers)?.correct ?? {} } : r)),
+    }));
   }
 
   async function handleApi(req, res, url) {
     const ip = clientIp(req);
 
-    if (req.method === 'POST' && url.pathname === '/api/submissions') {
-      if (!submitLimit.take(ip)) return api(res, 429, { error: 'rate' });
-      const result = validateSubmission(await readJson(req), keys);
+    if (req.method === 'POST' && url.pathname === '/api/participants') {
+      if (!signupLimit.take(ip)) return api(res, 429, { error: 'rate' });
+      const result = validateParticipant(await readJson(req));
       if (!result.ok) return api(res, 400, { error: 'invalid', fields: result.errors });
-      const id = insertSubmission(db, result.value);
-      return api(res, 201, { ok: true, id });
+      return api(res, 201, { ok: true, id: insertParticipant(db, result.value) });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/results') {
+      if (!submitLimit.take(ip)) return api(res, 429, { error: 'rate' });
+      const result = validateResult(await readJson(req), content, keys);
+      if (!result.ok) return api(res, 400, { error: 'invalid', fields: result.errors });
+      const person = getParticipant(db, result.value.participantId);
+      if (!person) return api(res, 404, { error: 'participant' });
+      const phase = result.value.kind === 'test' ? phaseFor(db, person.personKey) : null;
+      return api(res, 201, { ok: true, id: insertResult(db, result.value, phase) });
     }
 
     if (req.method === 'POST' && url.pathname === '/api/admin/login') {
@@ -167,28 +183,37 @@ export function createApp(config, log = console) {
       }
       if (!isAdmin(req)) return api(res, 401, { error: 'auth' });
 
-      if (req.method === 'GET' && url.pathname === '/api/admin/submissions') {
+      if (req.method === 'GET' && url.pathname === '/api/admin/data') {
         return api(res, 200, {
           keyKind: keys.kind,
-          forms: Object.entries(keys.forms).map(([id, f]) => ({ id, phase: f.phase, total: Object.keys(f.answers).length })),
-          submissions: scoredRows(),
+          keys: Object.fromEntries(Object.entries(keys.forms).map(([id, f]) => [id, f.answers])),
+          participants: panelData(),
         });
       }
       if (req.method === 'GET' && url.pathname === '/api/admin/export.csv') {
-        const head = ['id', 'tarih', 'form', 'asama', 'ad', 'soyad', 'cinsiyet', 'yas', 'dogru', 'toplam', 'sms_dogru', 'sms_toplam', 'arama_guvenli', 'arama_toplam'];
-        const rows = scoredRows().map((r) =>
-          [r.id, r.createdAt, r.formId, r.phase, r.firstName, r.lastName, r.gender, r.age, r.score, r.total, r.smsCorrect, r.smsTotal, r.callSafe, r.callTotal].map(csvCell).join(','),
-        );
+        const head = ['kayit_id', 'tarih', 'katilimci', 'ad', 'soyad', 'cinsiyet', 'yas', 'tur', 'etkinlik', 'asama', 'dogru_guvenli', 'toplam', 'cevaplar'];
+        const rows = [];
+        for (const p of panelData()) {
+          for (const r of p.results) {
+            rows.push([r.id, r.createdAt, p.id, p.firstName, p.lastName, p.gender, p.age, r.kind, r.activityId, r.phase, r.score, r.total, JSON.stringify(r.answers)].map(csvCell).join(','));
+          }
+          if (p.results.length === 0) rows.push(['', p.createdAt, p.id, p.firstName, p.lastName, p.gender, p.age, 'kayit', '', '', '', '', ''].map(csvCell).join(','));
+        }
         return send(res, 200, `\ufeff${[head.map(csvCell).join(','), ...rows].join('\r\n')}\r\n`, {
           'Content-Type': 'text/csv; charset=utf-8',
           'Content-Disposition': 'attachment; filename="cybersafe-sonuclar.csv"',
           'Cache-Control': 'no-store',
         });
       }
-      const del = /^\/api\/admin\/submissions\/(\d+)$/.exec(url.pathname);
-      if (req.method === 'DELETE' && del) {
+      const delP = /^\/api\/admin\/participants\/([A-Za-z0-9_-]{22})$/.exec(url.pathname);
+      if (req.method === 'DELETE' && delP) {
         if (!sameOrigin(req)) return api(res, 403, { error: 'origin' });
-        return deleteSubmission(db, Number(del[1])) ? api(res, 200, { ok: true }) : api(res, 404, { error: 'missing' });
+        return deleteParticipant(db, delP[1]) ? api(res, 200, { ok: true }) : api(res, 404, { error: 'missing' });
+      }
+      const delR = /^\/api\/admin\/results\/(\d+)$/.exec(url.pathname);
+      if (req.method === 'DELETE' && delR) {
+        if (!sameOrigin(req)) return api(res, 403, { error: 'origin' });
+        return deleteResult(db, Number(delR[1])) ? api(res, 200, { ok: true }) : api(res, 404, { error: 'missing' });
       }
     }
     return api(res, 404, { error: 'not found' });
@@ -245,5 +270,5 @@ export function createApp(config, log = console) {
     }
   });
   server.on('close', () => db.close());
-  return { server, keys };
+  return { server, keys, content };
 }
