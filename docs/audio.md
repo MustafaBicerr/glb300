@@ -33,6 +33,37 @@ For all 25 files see "All calls" below. call-01 (2026-12-21):
 
 CER = character error rate of the Whisper transcript of the final MP3 against the text in `content/calls/call-01.json` (target ≤ 0.02). These numbers say the words are all there and nothing was invented or cut; they do **not** say the voice sounds natural or calm. A person must listen to the five files and approve them.
 
+## All calls
+
+Measured 2026-12-22 on the final MP3s. call-01 is in the table above (female voice, Selin). Target: Whisper CER ≤ 0.02 for each file.
+
+| Call | Voice | Node | Seconds | Size | Peak | CER |
+|---|---|---|---|---|---|---|
+| call-02 | male (Komiser Murat) | n1 | 7.8 | 76 KB | −0.2 dBFS | 0.000 |
+| call-02 | male (Komiser Murat) | n2 | 7.3 | 72 KB | −0.4 dBFS | 0.000 |
+| call-02 | male (Komiser Murat) | n3 | 5.7 | 56 KB | −0.4 dBFS | 0.000 |
+| call-02 | male (Komiser Murat) | n4 | 6.2 | 61 KB | −0.5 dBFS | 0.000 |
+| call-02 | male (Komiser Murat) | n5 | 4.5 | 44 KB | 0.1 dBFS | 0.000 |
+| call-03 | female (Derya) | n1 | 8.3 | 82 KB | −1.1 dBFS | 0.000 |
+| call-03 | female (Derya) | n2 | 6.1 | 60 KB | −1.1 dBFS | 0.000 |
+| call-03 | female (Derya) | n3 | 6.3 | 62 KB | −0.9 dBFS | 0.000 |
+| call-03 | female (Derya) | n4 | 5.3 | 52 KB | 0.0 dBFS | 0.000 |
+| call-03 | female (Derya) | n5 | 4.5 | 44 KB | −1.5 dBFS | 0.000 |
+| call-04 | male (Mehmet) | n1 | 7.2 | 70 KB | −0.5 dBFS | 0.000 |
+| call-04 | male (Mehmet) | n2 | 5.8 | 57 KB | −0.5 dBFS | 0.000 |
+| call-04 | male (Mehmet) | n3 | 4.6 | 45 KB | −1.6 dBFS | 0.000 |
+| call-04 | male (Mehmet) | n4 | 4.9 | 48 KB | −0.5 dBFS | 0.000 |
+| call-04 | male (Mehmet) | n5 | 4.6 | 45 KB | −0.3 dBFS | 0.000 |
+| call-05 | female (Burcu) | n1 | 7.7 | 76 KB | −0.5 dBFS | 0.000 |
+| call-05 | female (Burcu) | n2 | 4.6 | 45 KB | −1.4 dBFS | 0.000 |
+| call-05 | female (Burcu) | n3 | 5.5 | 54 KB | −0.6 dBFS | 0.000 |
+| call-05 | female (Burcu) | n4 | 6.7 | 66 KB | −0.6 dBFS | 0.000 |
+| call-05 | female (Burcu) | n5 | 5.9 | 58 KB | −0.6 dBFS | 0.000 |
+
+Worst CER over all 25 files: 0.009 (call-01 n4, a Whisper spelling only). call-03 n2 first came out at 0.031 ("Ödeme" was slurred in four tries); the line was reworded to "Para gelmezse…" with the same meaning and recorded again (0.000).
+
+The male voice is a designed voice (VoxCPM2 voice design, description "A middle-aged man, deep and calm voice, speaking clearly", seed 11; median pitch about 110 Hz), so it is not a copy of a real person. The reference clip is not in the repo; the description and seed reproduce it.
+
 ## Making or remaking the recordings
 
 Text changes in `content/calls/*.json` need new recordings of the changed lines.

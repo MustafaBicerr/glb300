@@ -74,7 +74,7 @@
     "n2": {
       "speaker": "caller",
       "text": {
-        "tr": "Ameliyat için hemen bir ücret yatırılması gerekiyor. Ödeme yapılmazsa doktor ameliyata başlayamıyor.",
+        "tr": "Ameliyat için hemen bir ücret yatırılması gerekiyor. Para gelmezse doktor ameliyata başlayamıyor.",
         "en": "A fee must be paid for the surgery right away. Without payment the doctor cannot start the operation."
       },
       "choices": [

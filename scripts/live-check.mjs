@@ -1,9 +1,10 @@
 // Checks the LIVE site in a real browser (Chromium via Playwright) and saves screenshots.
-//   node scripts/live-check.mjs https://cybersafe.mbicer.com.tr [docs/status/m9]
+//   node scripts/live-check.mjs https://cybersafe.mbicer.com.tr [docs/status/m10-live]
 //   ADMIN_PASSWORD=... node scripts/live-check.mjs ...   (also logs in, checks the panel and
 //                                                          deletes the test record it made)
-// It submits ONE fictional participant ("Deneme Katılımcı", female, 70). Without the
-// password it cannot delete it: delete it in the panel afterwards.
+// It signs up ONE fictional participant ("Deneme Katılımcı", female, 70) and saves a
+// test form, two SMS answers are not saved (unfinished), one phone call and the
+// feedback form. Without the password it cannot delete it: delete it in the panel.
 // The password is read from the environment and never printed.
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -12,7 +13,7 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const base = (process.argv[2] ?? 'https://cybersafe.mbicer.com.tr').replace(/\/$/, '') + '/';
-const outDir = process.argv[3] ?? 'docs/status/m9';
+const outDir = process.argv[3] ?? 'docs/status/m10-live';
 const password = process.env.ADMIN_PASSWORD ?? '';
 const TEST = { first: 'Deneme', last: 'Katılımcı', gender: 'female', age: '70' };
 mkdirSync(outDir, { recursive: true });
@@ -38,53 +39,70 @@ try {
   if ((await page.getAttribute('html', 'lang')) !== 'tr') bad('page language is not tr');
   await shot(page, '01-home');
 
-  // SMS module: two messages
-  await page.goto(base + '#/sms/1');
-  await page.click('[data-answer="suspicious"]');
-  await page.waitForSelector('nav .btn:last-child');
-  await shot(page, '02-sms-feedback');
-  await page.click('nav .btn:last-child');
-  await page.click('[data-answer="legit"]');
-  ok('SMS: answered two messages, feedback shown');
-
-  // Call module with voice
-  const mp3 = [];
-  page.on('response', (r) => { if (r.url().endsWith('.mp3')) mp3.push({ url: r.url(), status: r.status(), type: r.headers()['content-type'] }); });
-  await page.goto(base + '#/call/1');
-  await page.waitForSelector('[data-voice]');
-  (await page.isVisible('[data-voice]')) ? ok('call: voice button visible') : bad('call: voice button not visible');
-  const started = await page.waitForFunction(() => document.getElementById('voice-status')?.textContent.includes('konuşuyor'), null, { timeout: 6000 }).then(() => true, () => false);
-  started ? ok('call: recording started playing') : bad('call: recording did not start');
-  const playing = await page.evaluate(() => [...document.querySelectorAll('audio')].some((a) => !a.paused && a.currentTime > 0) || null);
-  if (playing === false) bad('call: <audio> element is paused');
-  // Media requests are not always reported as page responses; resource timing always lists them.
-  const timing = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('n1.tr.mp3')).map((e) => e.responseStatus));
-  const head = await ctx.request.get(base + 'audio/call-01/n1.tr.mp3', { headers: { Range: 'bytes=0-99' } });
-  const seen = mp3.find((x) => x.url.endsWith('/audio/call-01/n1.tr.mp3') && (x.status === 200 || x.status === 206) && x.type === 'audio/mpeg');
-  timing.some((s) => s === 200 || s === 206) || seen ? ok(`call: browser loaded n1.tr.mp3 (HTTP ${seen ? `${seen.status}, ${seen.type}` : timing.join(',')})`) : bad(`call: n1.tr.mp3 not loaded by the browser ${JSON.stringify(timing)} ${JSON.stringify(mp3)}`);
-  head.status() === 206 && head.headers()['content-type'] === 'audio/mpeg' && head.headers()['content-range']?.startsWith('bytes 0-99/')
-    ? ok(`call: Range request answered 206, ${head.headers()['content-range']}, audio/mpeg`) : bad(`call: Range request got ${head.status()} ${head.headers()['content-type']}`);
-  if (!(await page.textContent('.bubble')).includes('Selin')) bad('call: text not on screen');
-  await shot(page, '03-call-voice');
-  await page.click('[data-voice]'); // stop
-
-  // Test form A with a fictional participant
-  await page.goto(base + '#/test/form-a/info');
+  // Sign-up with a fictional participant
+  await page.click('text=Başlayın');
   await page.fill('#f-firstName', TEST.first);
   await page.fill('#f-lastName', TEST.last);
   await page.check(`#f-gender-${TEST.gender}`);
   await page.fill('#f-age', TEST.age);
   await page.check('#f-consent');
-  await shot(page, '04-form-details');
+  await shot(page, '02-signup');
   await page.click('button[type=submit]');
-  await page.waitForSelector('[data-option]');
+  const hub = await page.waitForSelector('.path', { timeout: 10000 }).then(() => true, () => false);
+  hub ? ok('sign-up: accepted, main menu shown') : bad('sign-up: failed');
+  await shot(page, '03-hub');
+
+  // One pre-test form
+  await page.click('[data-form="messages"]');
   for (let i = 0; i < 10; i++) {
     await page.click(`[data-option="${'abab'[i % 4]}"]`);
-    await page.click('nav .btn:last-child');
+    await page.click('.btn--forward');
   }
   const saved = await page.waitForSelector('.save--saved', { timeout: 10000 }).then(() => true, () => false);
-  saved ? ok('form A: 10 answers, "saved" shown') : bad('form A: result was not saved');
-  await shot(page, '05-form-saved');
+  saved ? ok('pre-test "messages": 10 answers, "saved" shown') : bad('pre-test: result was not saved');
+  await shot(page, '04-test-saved');
+
+  // SMS module: two messages (not finished, so not saved)
+  await page.evaluate(() => { location.hash = '#/sms/1'; });
+  await page.click('[data-answer="suspicious"]');
+  await page.waitForSelector('.stamp');
+  await shot(page, '05-sms-feedback');
+  ok('SMS: answered a message, stamp and feedback shown');
+
+  // A phone call with voice, played to the end
+  const mp3 = [];
+  page.on('response', (r) => { if (r.url().endsWith('.mp3')) mp3.push({ url: r.url(), status: r.status(), type: r.headers()['content-type'] }); });
+  await page.evaluate(() => { location.hash = '#/call/call-02'; });
+  await page.click('#answer-call');
+  await page.waitForSelector('[data-voice]');
+  const started = await page.waitForFunction(() => document.getElementById('voice-status')?.textContent.includes('konuşuyor'), null, { timeout: 8000 }).then(() => true, () => false);
+  started ? ok('call: recording started playing') : bad('call: recording did not start');
+  const timing = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('/audio/call-02/n1.tr.mp3')).map((e) => e.responseStatus));
+  const seen = mp3.find((x) => x.url.endsWith('/audio/call-02/n1.tr.mp3') && (x.status === 200 || x.status === 206));
+  timing.some((s) => s === 200 || s === 206) || seen ? ok('call: browser loaded call-02/n1.tr.mp3') : bad(`call: call-02/n1.tr.mp3 not loaded ${JSON.stringify(timing)} ${JSON.stringify(mp3)}`);
+  for (const c of ['call-01', 'call-02', 'call-03', 'call-04', 'call-05']) {
+    for (const n of ['n1', 'n2', 'n3', 'n4', 'n5']) {
+      const r = await ctx.request.get(`${base}audio/${c}/${n}.tr.mp3`, { headers: { Range: 'bytes=0-99' } });
+      if (r.status() !== 206 || r.headers()['content-type'] !== 'audio/mpeg') bad(`audio ${c}/${n}: ${r.status()} ${r.headers()['content-type']}`);
+    }
+  }
+  ok('audio: 25 recordings answer a Range request with 206 audio/mpeg (failures listed above)');
+  await shot(page, '06-call-voice');
+  await page.click('[data-voice]'); // stop
+  for (let i = 0; i < 5; i++) {
+    await page.click('[data-safe="true"] >> nth=0');
+    await page.click('.btn--forward');
+  }
+  const callSaved = await page.waitForSelector('.save--saved', { timeout: 10000 }).then(() => true, () => false);
+  callSaved ? ok('call: five choices, "saved" shown') : bad('call: choices were not saved');
+  await shot(page, '07-call-saved');
+
+  // Feedback form
+  await page.evaluate(() => { location.hash = '#/feedback'; });
+  await page.click('#fb-clarity-yes');
+  await page.click('button[type=submit]');
+  const fbSaved = await page.waitForSelector('.save--saved', { timeout: 10000 }).then(() => true, () => false);
+  fbSaved ? ok('feedback: "saved" shown') : bad('feedback: not saved');
 
   csp.length ? bad(`CSP / console refusals: ${csp.join(' | ')}`) : ok('no CSP violations in the console');
   offsite.length ? bad(`requests to other sites: ${offsite.join(', ')}`) : ok('no requests to other sites');
@@ -107,27 +125,28 @@ try {
     inside ? ok('admin: right password accepted') : bad('admin: login failed');
     if (inside) {
       const name = `${TEST.first} ${TEST.last}`;
-      (await ap.textContent('.table-wrap')).includes(name) ? ok('admin: test record listed') : bad('admin: test record missing');
-      await ap.selectOption('#f-gender', 'male');
-      (await ap.textContent('.table-wrap')).includes(name) ? bad('admin: gender filter did not hide her') : ok('admin: gender filter works');
-      await ap.selectOption('#f-gender', 'all');
-      await ap.click('th button:has-text("Yaş")');
-      (await ap.getAttribute('th:has(button:has-text("Yaş"))', 'aria-sort')) === 'ascending' ? ok('admin: sorting works') : bad('admin: sorting failed');
-      (await ap.textContent('.insights')).includes('Otomatik analiz özeti') ? ok('admin: analysis card shown') : bad('admin: analysis card missing');
-      await shot(ap, '07-admin-list');
-      // Delete only the records this script made.
+      const banner = await ap.$('.banner[role="alert"]');
+      banner ? bad(`admin: warning banner shown: ${(await banner.textContent()).trim()}`) : ok('admin: no warning banner (answer key found)');
+      await ap.click('button:has-text("Katılımcılar")');
+      (await ap.textContent('.table-wrap')).includes(name) ? ok('admin: test participant listed') : bad('admin: test participant missing');
+      await ap.click(`button.linkish:has-text("${name}")`);
+      const detail = await ap.textContent('.detail');
+      detail.includes('Ön test: Mesajlar ve Bağlantılar') && detail.includes('Arama: Polisten arıyoruz') && detail.includes('Görüş formu') ? ok('admin: test, call and feedback listed with the person') : bad(`admin: detail incomplete: ${detail.slice(0, 200)}`);
+      /\d+\/10 doğru/.test(detail) ? ok('admin: test scored against the key') : bad('admin: test not scored');
+      await shot(ap, '08-admin-person');
+      // Delete only the participant this script made.
       const removed = await ap.evaluate(async (t) => {
-        const list = (await (await fetch('/api/admin/submissions')).json()).submissions;
-        const mine = list.filter((r) => r.firstName === t.first && r.lastName === t.last && r.age === Number(t.age));
-        for (const r of mine) await fetch(`/api/admin/submissions/${r.id}`, { method: 'DELETE' });
-        const left = (await (await fetch('/api/admin/submissions')).json()).submissions.length;
+        const list = (await (await fetch('/api/admin/data')).json()).participants;
+        const mine = list.filter((p) => p.firstName === t.first && p.lastName === t.last && p.age === Number(t.age));
+        for (const p of mine) await fetch(`/api/admin/participants/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
+        const left = (await (await fetch('/api/admin/data')).json()).participants.length;
         return { removed: mine.length, left };
       }, TEST);
-      removed.removed >= 1 ? ok(`admin: deleted ${removed.removed} test record(s); ${removed.left} record(s) left`) : bad('admin: nothing deleted');
+      removed.removed >= 1 ? ok(`admin: deleted ${removed.removed} test participant(s) with their results; ${removed.left} participant(s) left`) : bad('admin: nothing deleted');
     }
   }
-  const anon = await (await browser.newContext()).request.get(base + 'api/admin/submissions');
-  anon.status() === 401 ? ok('API: submissions closed without login (401)') : bad(`API: without login got ${anon.status()}`);
+  const anon = await (await browser.newContext()).request.get(base + 'api/admin/data');
+  anon.status() === 401 ? ok('API: panel data closed without login (401)') : bad(`API: without login got ${anon.status()}`);
 } finally {
   await browser.close();
 }
