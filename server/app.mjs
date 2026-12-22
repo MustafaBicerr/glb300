@@ -133,11 +133,19 @@ export function createApp(config, log = console) {
     return `"${s.replace(/"/g, '""')}"`;
   };
 
-  /** Test results get a per-question right/wrong map (the panel only; the website never sees the key). */
+  /**
+   * Test results get a per-question right/wrong map (the panel only; the website never sees the key).
+   * The score is worked out again from the stored answers with the key the server has now, so a
+   * test taken while the key file was missing is scored as soon as the key is in place.
+   */
   function panelData() {
     return listParticipants(db).map((p) => ({
       ...p,
-      results: p.results.map((r) => (r.kind === 'test' ? { ...r, correct: score(keys, r.activityId, r.answers)?.correct ?? {} } : r)),
+      results: p.results.map((r) => {
+        if (r.kind !== 'test') return r;
+        const s = score(keys, r.activityId, r.answers);
+        return s ? { ...r, score: s.score, total: s.total, correct: s.correct } : { ...r, correct: {} };
+      }),
     }));
   }
 

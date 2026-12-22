@@ -77,6 +77,8 @@ try {
   await page.waitForSelector('[data-voice]');
   const started = await page.waitForFunction(() => document.getElementById('voice-status')?.textContent.includes('konuşuyor'), null, { timeout: 8000 }).then(() => true, () => false);
   started ? ok('call: recording started playing') : bad('call: recording did not start');
+  // The media request can finish after the status text changes: wait for it in resource timing.
+  await page.waitForFunction(() => performance.getEntriesByType('resource').some((e) => e.name.endsWith('/audio/call-02/n1.tr.mp3')), null, { timeout: 8000 }).catch(() => {});
   const timing = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.endsWith('/audio/call-02/n1.tr.mp3')).map((e) => e.responseStatus));
   const seen = mp3.find((x) => x.url.endsWith('/audio/call-02/n1.tr.mp3') && (x.status === 200 || x.status === 206));
   timing.some((s) => s === 200 || s === 206) || seen ? ok('call: browser loaded call-02/n1.tr.mp3') : bad(`call: call-02/n1.tr.mp3 not loaded ${JSON.stringify(timing)} ${JSON.stringify(mp3)}`);

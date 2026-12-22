@@ -206,3 +206,35 @@ describe('name matching', () => {
     expect(normalizeName('IŞIK Çelik')).toBe(normalizeName('isik celik'));
   });
 });
+
+describe('answer key added later', () => {
+  it('scores a test that was saved while the key file was missing', async () => {
+    const d = mkdtempSync(join(tmpdir(), 'cs-late-'));
+    mkdirSync(join(d, 'dist'));
+    writeFileSync(join(d, 'dist', 'index.html'), '<h1>site</h1>');
+    const cfg = { port: 0, host: '127.0.0.1', dataDir: join(d, 'data'), distDir: join(d, 'dist'), contentDir: resolve('content'), adminPassword: 'pw-late', sessionSecret: 's', trustProxy: false };
+    const start = async (keysFile) => {
+      const a = createApp({ ...cfg, keysFile }, quiet);
+      await new Promise((r) => a.server.listen(0, '127.0.0.1', r));
+      return { a, url: `http://127.0.0.1:${a.server.address().port}` };
+    };
+    const send = (url, path, body) => fetch(url + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: url }, body: JSON.stringify(body) });
+    // 1. No key: the test is stored without a score.
+    const first = await start(join(d, 'no-such-file.json'));
+    const id = (await (await send(first.url, '/api/participants', person)).json()).id;
+    expect((await send(first.url, '/api/results', { participantId: id, kind: 'test', activityId: 'messages', answers: testAnswers })).status).toBe(201);
+    await new Promise((r) => first.a.server.close(r));
+    // 2. Key in place: the panel shows the score from the stored answers.
+    const second = await start(resolve('tests/fixtures/answer-keys.json'));
+    const login = await send(second.url, '/api/admin/login', { password: 'pw-late' });
+    const cookie = login.headers.get('set-cookie').split(';')[0];
+    const data = await (await fetch(second.url + '/api/admin/data', { headers: { cookie } })).json();
+    const r = data.participants[0].results[0];
+    expect([r.score, r.total]).toEqual([9, 10]);
+    expect(r.correct.m10).toBe(false);
+    const csv = await (await fetch(second.url + '/api/admin/export.csv', { headers: { cookie } })).text();
+    expect(csv).toContain('"9","10"');
+    await new Promise((r) => second.a.server.close(r));
+    rmSync(d, { recursive: true, force: true });
+  });
+});
