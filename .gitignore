@@ -12,3 +12,7 @@ data/
 *.sqlite
 *.sqlite-*
 deploy/.env
+
+# In-person sessions: only the empty template is public; filled-in copies hold names.
+docs/in-person/*
+!docs/in-person/yuz-yuze-sablon.json

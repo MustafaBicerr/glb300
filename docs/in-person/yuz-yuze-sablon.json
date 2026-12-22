@@ -1,0 +1,1591 @@
+{
+  "format": "cybersafe-in-person-v1",
+  "howToUse": [
+    "Her yüz yüze görüşme için bu dosyanın bir kopyasını doldurun. Birden fazla kişi için \"participants\" listesine aynı yapıda yeni kişi ekleyin.",
+    "Yapılmayan bir etkinliğin bloğunu \"results\" listesinden silin. Cevabı alınamayan tek bir soruda \"answer\" null kalabilir.",
+    "gender: \"female\" (kadın), \"male\" (erkek) ya da \"na\" (belirtmek istemiyor). age: tam sayı. consent: imzalı rıza formu alındıysa true. date: görüşme tarihi, YYYY-MM-DD.",
+    "Sıra sitedeki akışla aynıdır: ön testler, SMS alıştırması, telefon aramaları, son testler, görüş formu.",
+    "Doldurulmuş dosyada gerçek isimler vardır: depoya koymayın, sohbete yapıştırmayın; panelin \"İçe aktar\" bölümünden yükleyin."
+  ],
+  "participants": [
+    {
+      "firstName": "",
+      "lastName": "",
+      "gender": null,
+      "age": null,
+      "consent": false,
+      "date": "",
+      "results": [
+        {
+          "kind": "test",
+          "activityId": "messages",
+          "phase": "pre",
+          "title": "Ön test: Mesajlar ve Bağlantılar",
+          "description": "Kısa mesajlar, bağlantılar ve güvenilir mesajı tanımak",
+          "questions": [
+            {
+              "no": 1,
+              "id": "m1",
+              "text": "Bankanızdan geldiği söylenen bir SMS, bir bağlantıya tıklayıp hesabınızı açmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Bağlantıya tıklarım.",
+                "b": "Tıklamam. Bankamı bildiğim numaradan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "m2",
+              "text": "Bir SMS hesabınızın bloke edildiğini söylüyor ve bir bağlantıdan açmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Bağlantıya tıklamam. Bankamı kendim ararım.",
+                "b": "Hesabım kapanmasın diye hemen tıklarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "m3",
+              "text": "Kargo firmasından geldiği söylenen bir mesaj, küçük bir ücret için ödeme bağlantısı gönderiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "m4",
+              "text": "Hastaneden gelen bir mesaj randevunuzu hatırlatıyor ve sizden hiçbir bilgi istemiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "m5",
+              "text": "Bir mesaj, bir devlet kurumundan geldiğini söylüyor. Para iadesi için bir bağlantıya girip kart bilgilerinizi yazmanızı istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "m6",
+              "text": "Bir mesaj ödenmemiş bir cezanız olduğunu ve bugün bir bağlantıdan ödemenizi söylüyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "m7",
+              "text": "Tanımadığınız bir numaradan “Fotoğraflarına bak” yazan bir bağlantı geliyor. Ne yaparsınız?",
+              "options": {
+                "a": "Merak edip bağlantıya tıklarım.",
+                "b": "Tıklamam ve mesajı silerim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "m8",
+              "text": "Bankanız, kartınızla yapılan bir harcamayı bildiriyor. Mesajda bağlantı yok ve sizden bilgi istenmiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "m9",
+              "text": "Mesajdaki bir bağlantının gerçek olup olmadığını anlamanın en güvenli yolu hangisidir?",
+              "options": {
+                "a": "Bağlantıya tıklamam. Kurumun resmî uygulamasını ya da bildiğim numarasını kullanırım.",
+                "b": "Bağlantıya tıklayıp sayfaya bakarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "m10",
+              "text": "Bir mesajın gerçek olup olmadığından emin değilseniz en güvenli yol hangisidir?",
+              "options": {
+                "a": "Mesajdaki numarayı ararım.",
+                "b": "Kurumu bildiğim resmî numaradan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "calls",
+          "phase": "pre",
+          "title": "Ön test: Telefon Aramaları",
+          "description": "Kendini banka, polis ya da şirket çalışanı olarak tanıtan arayanlar",
+          "questions": [
+            {
+              "no": 1,
+              "id": "t1",
+              "text": "Arayan kişi kendini banka çalışanı olarak tanıtıyor ve paranızı \"güvenli hesaba\" aktarmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Parayı aktarırım.",
+                "b": "Aramayı kapatır, bankamı kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "t2",
+              "text": "Telefonda bir \"güvenlik görevlisi\", paranızı korumak için başka bir hesaba göndermenizi söylüyor. Ne yaparsınız?",
+              "options": {
+                "a": "Hiçbir yere para göndermem, aramayı kapatırım.",
+                "b": "Parayı söylenen hesaba gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "t3",
+              "text": "Arayan kişi kendini polis olarak tanıtıyor ve evinizdeki altınları kapınıza gelecek bir görevliye teslim etmenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Görevli gelince teslim ederim.",
+                "b": "Teslim etmem. Aramayı kapatıp karakolu kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "t4",
+              "text": "Arayan kişi, bu konuşmayı ailenizden saklamanızı istiyor. Bu ne anlama gelebilir?",
+              "options": {
+                "a": "Normal bir istektir.",
+                "b": "Bir dolandırıcılık işareti olabilir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "t5",
+              "text": "Arayan kişi sizi çok acele ettiriyor ve telefonu kapatmamanızı istiyor. Bu ne anlama gelebilir?",
+              "options": {
+                "a": "Bir dolandırıcılık işareti olabilir.",
+                "b": "Önemli bir durum olduğunu gösterir, söyleneni yaparım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "t6",
+              "text": "Ekranda görünen numara bankanızın numarasına benziyor. Bu, arayanın gerçekten bankanız olduğunu gösterir mi?",
+              "options": {
+                "a": "Hayır. Ekranda görünen numara taklit edilebilir.",
+                "b": "Evet, numara aynıysa bankamdır.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "t7",
+              "text": "Arayan kişi sizi tehdit ediyor ve söylediğini yapmazsanız gözaltına alınacağınızı söylüyor. Ne yaparsınız?",
+              "options": {
+                "a": "Korktuğum için söylediğini yaparım.",
+                "b": "Aramayı kapatır, bir yakınıma anlatırım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "t8",
+              "text": "Telefon şirketinden aradığını söyleyen biri, telefonunuza bir uygulama yüklemenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Yüklemem. Aramayı kapatırım.",
+                "b": "Söylediği uygulamayı yüklerim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "t9",
+              "text": "Hastaneden aradığını söyleyen biri, yakınınızın kaza geçirdiğini ve ameliyat için hemen para gerektiğini söylüyor. İlk ne yaparsınız?",
+              "options": {
+                "a": "İstenen parayı hemen gönderirim.",
+                "b": "Yakınımı ve ailemi bildiğim numaralardan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "t10",
+              "text": "Şüpheli bir arama aldığınızda en güvenli davranış hangisidir?",
+              "options": {
+                "a": "Konuşmaya devam edip ne istediklerini anlarım.",
+                "b": "Aramayı kapatır, kurumu kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "codes",
+          "phase": "pre",
+          "title": "Ön test: Şifre, Kod ve Kart Bilgileri",
+          "description": "Doğrulama kodu, şifre ve kart bilgilerini korumak",
+          "questions": [
+            {
+              "no": 1,
+              "id": "k1",
+              "text": "Telefonunuza gelen doğrulama kodunu biri sizden istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kodu kimseyle paylaşmam.",
+                "b": "Acil olduğunu söylediği için kodu veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "k2",
+              "text": "Biri size yanlışlıkla kod gönderdiğini söyleyip kodu geri istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kodu geri gönderirim.",
+                "b": "Kodu kimseye göndermem.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "k3",
+              "text": "Bir banka çalışanı telefonda internet bankacılığı şifrenizi sorabilir mi?",
+              "options": {
+                "a": "Evet, sorabilir.",
+                "b": "Hayır, sormaz.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "k4",
+              "text": "Banka kartınızın şifresini kimlerle paylaşabilirsiniz?",
+              "options": {
+                "a": "Banka çalışanıyla paylaşabilirim.",
+                "b": "Hiç kimseyle paylaşmam.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "k5",
+              "text": "Telefonda biri, bir işlemi durdurmak için kart numaranızı istiyor. Verir misiniz?",
+              "options": {
+                "a": "Hayır, vermem.",
+                "b": "Evet, veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "k6",
+              "text": "Bir arayan ya da bir internet sayfası, kartınızın arkasındaki üç haneli güvenlik kodunu istiyor. Bu kod nasıl bir bilgidir?",
+              "options": {
+                "a": "Şifre gibi gizli tutulması gereken bir bilgidir.",
+                "b": "Önemsiz bir bilgidir, söylenebilir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "k7",
+              "text": "Bir arayan, “güvenliğiniz için” internet bankacılığı şifrenizi değiştirmenizi ve yeni şifreyi ona söylemenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Yeni şifremi söylerim.",
+                "b": "Şifremi kimseye söylemem.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "k8",
+              "text": "Biri size para göndereceğini ve bunun için kart şifrenize ihtiyacı olduğunu söylüyor. Bu doğru mu?",
+              "options": {
+                "a": "Hayır. Para almak için şifre gerekmez.",
+                "b": "Evet, şifre gerekir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "k9",
+              "text": "İnternet bankacılığı şifrenizi bir kâğıda yazıp banka kartınızla birlikte cüzdanınızda taşımak nasıldır?",
+              "options": {
+                "a": "Güvenlidir, unutmamak için iyidir.",
+                "b": "Risklidir. Cüzdan kaybolursa ikisi birden ele geçer.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "k10",
+              "text": "Banka kartınız kaybolduğunda ya da çalındığında ne yapmalısınız?",
+              "options": {
+                "a": "Bankamı bildiğim numaradan hemen arayıp kartı kapattırırım.",
+                "b": "Birkaç gün bekler, kartın bulunmasını umarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "money",
+          "phase": "pre",
+          "title": "Ön test: Para İstekleri ve Ödüller",
+          "description": "Yakın taklidi, sahte ödül, kredi ve yatırım teklifleri",
+          "questions": [
+            {
+              "no": 1,
+              "id": "p1",
+              "text": "Yeni bir numaradan çocuğunuz olduğunu söyleyen biri acil para istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Çocuğumu bildiğim eski numarasından ararım.",
+                "b": "Hemen para gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "p2",
+              "text": "Bir mesajda \"Anne, telefonum bozuldu, acil para lazım\" yazıyor. Numara tanıdık değil. Ne yaparsınız?",
+              "options": {
+                "a": "Para gönderirim.",
+                "b": "Yakınımı bildiğim numarasından arayıp sorarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "p3",
+              "text": "Sosyal medyada torununuz olduğunu söyleyen bir hesap, acil borç istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Hemen para gönderirim.",
+                "b": "Torunumu bildiğim numarasından arayıp sorarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "p4",
+              "text": "Bir arkadaşınızdan geldiği görünen mesajda “Kartım bloke oldu, biraz para gönderir misin?” yazıyor. Ne yaparsınız?",
+              "options": {
+                "a": "Arkadaşımı arayıp kendisine sorarım.",
+                "b": "Arkadaşım olduğu için gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "p5",
+              "text": "Katılmadığınız bir çekilişte ödül kazandığınızı söyleyen bir mesaj, ödül için ücret istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "p6",
+              "text": "Bir mesaj \"Büyük ödül kazandınız!\" diyor ve kimlik numaranızı istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "p7",
+              "text": "Hiç başvurmadığınız bir kredinin onaylandığı, parayı almak için önce masraf ödemeniz gerektiği söyleniyor. Bu teklif nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "p8",
+              "text": "Size yüksek ve garantili kazanç vaat eden bir yatırım teklifi geliyor. Ne yaparsınız?",
+              "options": {
+                "a": "Şüphelenirim, kimseye para göndermem.",
+                "b": "Kaçırmamak için hemen para yatırırım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "p9",
+              "text": "Kapınıza gelen biri, kendini görevli olarak tanıtıp evdeki paranızı “kontrol etmek” istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kimliğine bakıp paramı gösteririm.",
+                "b": "Kapıyı açmam, paramı göstermem, bir yakınımı ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "p10",
+              "text": "Emekli maaşınıza promosyon verileceğini söyleyen biri, bunun için kart bilgilerinizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Vermem. Bankama kendim sorarım.",
+                "b": "Promosyonu kaçırmamak için veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "sms",
+          "activityId": "sms",
+          "title": "Sahte SMS alıştırması",
+          "howToAnswer": "Her mesaj için: true = \"Şüpheli\" dedi, false = \"Güvenilir\" dedi.",
+          "messages": [
+            {
+              "no": 1,
+              "id": "sms-01",
+              "sender": "ORNEKBANK",
+              "text": "Sayın müşterimiz, hesabınız güvenlik nedeniyle bloke edilmiştir. 24 saat içinde açmazsanız kapatılacaktır. Hemen tıklayın: ornekbank-guvenlik.example/ac",
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "sms-02",
+              "sender": "ORNEK HASTANESI",
+              "text": "Randevu hatırlatma: 14 Mart Salı saat 10:30'da Göz Polikliniği'nde randevunuz vardır. Gelemeyecekseniz lütfen hastaneyi arayarak bildiriniz.",
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "sms-03",
+              "sender": "0 5XX XXX XX 18",
+              "text": "Kargonuz adres eksikliği nedeniyle teslim edilemedi. 2 gün içinde 29,90 TL ücret ödemezseniz iade edilecektir. Ödeme: ornekkargo-teslimat.example/ode",
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "sms-04",
+              "sender": "ORNEKBANK",
+              "text": "Kartınızla 12 Mart günü ÖRNEK MARKET'te 245,50 TL harcama yapılmıştır. Bu işlemi siz yapmadıysanız kartınızın arkasındaki numarayı arayınız.",
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "sms-05",
+              "sender": "0 5XX XXX XX 63",
+              "text": "Merhaba, yanlışlıkla size bir kod gönderdim. Telefonunuza gelen 6 haneli kodu bana geri yazar mısınız? Çok acil, teşekkürler.",
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "sms-06",
+              "sender": "0 5XX XXX XX 47",
+              "text": "Anne, telefonum bozuldu, bu yeni numaram. Acil bir ödeme yapmam lazım. 8.500 TL gönderebilir misin? Hesap numarasını yazıyorum. Şimdilik kimseye söyleme.",
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "sms-07",
+              "sender": "Kızım Elif",
+              "text": "Anne, pazar günü öğlen size geliyorum. Bir şey lazım mı? Akşam ararım.",
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "sms-08",
+              "sender": "ORNEK-CEKILIS",
+              "text": "TEBRİKLER! Çekilişimizde 50.000 TL kazandınız! Ödülünüzü almak için 250 TL dosya ücretini yatırın ve kimlik numaranızı yazın: ornek-cekilis.example",
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "sms-09",
+              "sender": "ORNEKKARGO",
+              "text": "Siparişiniz yarın 09:00 ile 18:00 arasında adresinize teslim edilecektir. Teslimatta sizden ödeme alınmayacaktır.",
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "sms-10",
+              "sender": "CEZA-BILGI",
+              "text": "Adınıza ödenmemiş bir trafik cezası vardır. Bugün ödemezseniz icra işlemi başlatılacaktır. Hemen ödeyin: ceza-odeme.example",
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "call",
+          "activityId": "call-01",
+          "title": "Telefon araması: Bankadan arıyoruz",
+          "caller": "Kendini banka güvenlik görevlisi olarak tanıtan biri (0 8XX XXX XX 00)",
+          "howToAnswer": "Her karar için seçilen seçeneğin \"index\" değerini yazın (ilk seçenek 0).",
+          "decisions": [
+            {
+              "no": 1,
+              "node": "n1",
+              "callerSays": "İyi günler, ben Örnek Bank güvenlik biriminden Selin. Hesabınızdan şüpheli bir para çekme işlemi görüyoruz. Hemen önlem almamız gerekiyor.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-01/n1.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Aman! Ne yapmam gerekiyor? Söyleyin, hemen yapayım."
+                },
+                {
+                  "index": 1,
+                  "text": "Sizi tanımıyorum. Kapatıp bankamı kartımın arkasındaki numaradan arayacağım."
+                },
+                {
+                  "index": 2,
+                  "text": "Hangi işlem? Hesap numaramı söyleyeyim, kontrol edin."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 2,
+              "node": "n2",
+              "callerSays": "Lütfen kapatmayın, işlem şu anda devam ediyor! Kimliğinizi doğrulamam lazım. Telefonunuza bir kod gelecek. O kodu bana okur musunuz?",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-01/n2.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Hayır. Telefonuma gelen kodları kimseyle paylaşmam."
+                },
+                {
+                  "index": 1,
+                  "text": "Tamam, kod geldi. Okuyorum."
+                },
+                {
+                  "index": 2,
+                  "text": "Önce adınızı ve sicil numaranızı söyleyin."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 3,
+              "node": "n3",
+              "callerSays": "Anlıyorum ama vakit kaybediyoruz. Paranızı korumak için onu geçici olarak güvenli bir hesaba aktarmanız gerekiyor. Hesap bilgilerini veriyorum.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-01/n3.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Peki, paramı korumak için aktarayım."
+                },
+                {
+                  "index": 1,
+                  "text": "Hiçbir yere para aktarmayacağım."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 4,
+              "node": "n4",
+              "callerSays": "Bu konuyu kimseye anlatmayın, bir soruşturma var. Ailenize söylerseniz işlem iptal olur. Lütfen hattan da ayrılmayın.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-01/n4.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Bunu önce bir yakınıma ve bankama danışacağım."
+                },
+                {
+                  "index": 1,
+                  "text": "Peki, kimseye söylemem."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 5,
+              "node": "n5",
+              "callerSays": "Son olarak, internet bankacılığı şifrenizi söylerseniz işlemi hemen durdurabilirim.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-01/n5.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Şifremi değil, sadece kart numaramı söyleyeyim."
+                },
+                {
+                  "index": 1,
+                  "text": "Aramayı kapatıyorum. Bankamı kendim arayacağım."
+                },
+                {
+                  "index": 2,
+                  "text": "Tamam, şifremi söylüyorum."
+                }
+              ],
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "call",
+          "activityId": "call-02",
+          "title": "Telefon araması: Polisten arıyoruz",
+          "caller": "Kendini polis memuru olarak tanıtan biri (0 2XX XXX XX 41)",
+          "howToAnswer": "Her karar için seçilen seçeneğin \"index\" değerini yazın (ilk seçenek 0).",
+          "decisions": [
+            {
+              "no": 1,
+              "node": "n1",
+              "callerSays": "İyi günler, ben polis merkezinden Komiser Murat. Adınız bir dolandırıcılık soruşturmasında geçiyor. Banka hesaplarınız tehlikede.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-02/n1.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Eyvah! Ne yapmam gerekiyor? Hemen söyleyin."
+                },
+                {
+                  "index": 1,
+                  "text": "Telefonu kapatıp karakolu kendim arayacağım."
+                },
+                {
+                  "index": 2,
+                  "text": "Hangi soruşturma? Kimlik numaramı söyleyeyim, bakın."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 2,
+              "node": "n2",
+              "callerSays": "Kapatmayın! Bu hat kayıt altında. Bankadaki paranız çalınmak üzere. Paranızı hemen çekip evde tutmanız gerekiyor.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-02/n2.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Polis benden para çekmemi istemez. Hiçbir şey yapmayacağım."
+                },
+                {
+                  "index": 1,
+                  "text": "Peki, bankaya gidip paramı çekeyim."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 3,
+              "node": "n3",
+              "callerSays": "Evinizdeki altınları ve parayı güvenceye alacağız. Bir meslektaşım birazdan kapınıza gelip teslim alacak.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-02/n3.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Bana tutanak verirse teslim ederim."
+                },
+                {
+                  "index": 1,
+                  "text": "Gelen kişinin kimliğine bakıp veririm."
+                },
+                {
+                  "index": 2,
+                  "text": "Kimseye para ya da altın teslim etmem."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 4,
+              "node": "n4",
+              "callerSays": "Bu gizli bir operasyon. Çocuklarınıza ya da komşularınıza söylerseniz siz de suçlu duruma düşersiniz.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-02/n4.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Tamam, kimseye söylemem."
+                },
+                {
+                  "index": 1,
+                  "text": "Hemen bir yakınıma anlatacağım."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 5,
+              "node": "n5",
+              "callerSays": "Son kez söylüyorum. İş birliği yapmazsanız hakkınızda gözaltı kararı çıkacak.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-02/n5.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Korkuyorum, söylediğinizi yapacağım."
+                },
+                {
+                  "index": 1,
+                  "text": "Önce sicil numaranızı söyleyin."
+                },
+                {
+                  "index": 2,
+                  "text": "Aramayı kapatıyorum. Bir yakınımla karakola kendim gideceğim."
+                }
+              ],
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "call",
+          "activityId": "call-03",
+          "title": "Telefon araması: Hastaneden arıyoruz",
+          "caller": "Kendini hastanede hemşire olarak tanıtan biri (0 5XX XXX XX 18)",
+          "howToAnswer": "Her karar için seçilen seçeneğin \"index\" değerini yazın (ilk seçenek 0).",
+          "decisions": [
+            {
+              "no": 1,
+              "node": "n1",
+              "callerSays": "Alo, ben Örnek Hastanesi acil servisinden hemşire Derya. Oğlunuz trafik kazası geçirdi. Şu anda ameliyata alınıyor.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-03/n1.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Kapatıp oğlumu kendi numarasından arayacağım."
+                },
+                {
+                  "index": 1,
+                  "text": "Eyvah! Ne gerekiyorsa yapın!"
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 2,
+              "node": "n2",
+              "callerSays": "Ameliyat için hemen bir ücret yatırılması gerekiyor. Para gelmezse doktor ameliyata başlayamıyor.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-03/n2.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Ne kadar? Hemen göndereyim."
+                },
+                {
+                  "index": 1,
+                  "text": "Acil ameliyat için telefonda para istenmez. Ödeme yapmam."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 3,
+              "node": "n3",
+              "callerSays": "Oğlunuzun telefonu kazada kırıldı, onu arayamazsınız. Lütfen bana güvenin, zaman çok az.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-03/n3.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Peki, size güveniyorum."
+                },
+                {
+                  "index": 1,
+                  "text": "Yine de oğlumun eşini ya da başka bir yakınımı arayacağım."
+                },
+                {
+                  "index": 2,
+                  "text": "Hangi hastanedesiniz? Parayı elden getireyim."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 4,
+              "node": "n4",
+              "callerSays": "Parayı size söyleyeceğim hesaba gönderin. Açıklamaya oğlunuzun adını yazmanız yeterli.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-03/n4.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Telefonda söylenen hiçbir hesaba para göndermem."
+                },
+                {
+                  "index": 1,
+                  "text": "Banka uygulamamı açıyorum, söyleyin."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 5,
+              "node": "n5",
+              "callerSays": "Lütfen, her dakika önemli! Oğlunuzun hayatı sizin elinizde.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-03/n5.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Haklısınız, hemen gönderiyorum."
+                },
+                {
+                  "index": 1,
+                  "text": "Aramayı kapatıyorum. Ailemle konuşacağım."
+                }
+              ],
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "call",
+          "activityId": "call-04",
+          "title": "Telefon araması: Büyük ödül kazandınız",
+          "caller": "Kendini bir çekilişin sorumlusu olarak tanıtan biri (0 8XX XXX XX 72)",
+          "howToAnswer": "Her karar için seçilen seçeneğin \"index\" değerini yazın (ilk seçenek 0).",
+          "decisions": [
+            {
+              "no": 1,
+              "node": "n1",
+              "callerSays": "Tebrikler! Ben Örnek Market çekiliş biriminden Mehmet. Katıldığınız çekilişte size sıfır kilometre bir araba çıktı!",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-04/n1.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Gerçekten mi? Çok sevindim! Ne yapmam lazım?"
+                },
+                {
+                  "index": 1,
+                  "text": "Ben bir çekilişe katılmadım. Bu bana tuhaf geliyor."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 2,
+              "node": "n2",
+              "callerSays": "Arabayı teslim alabilmeniz için noter ve vergi masrafını bugün yatırmanız gerekiyor. Sadece iki bin lira.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-04/n2.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "İki bin lira, bir araba için az. Yatırayım."
+                },
+                {
+                  "index": 1,
+                  "text": "Masrafı ödülden düşün o zaman."
+                },
+                {
+                  "index": 2,
+                  "text": "Ödül için hiçbir ücret ödemem."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 3,
+              "node": "n3",
+              "callerSays": "Kimliğinizi doğrulamam gerekiyor. Kimlik numaranızı ve doğum tarihinizi alabilir miyim?",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-04/n3.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Kimlik bilgilerimi telefonda vermem."
+                },
+                {
+                  "index": 1,
+                  "text": "Tabii, hemen söylüyorum."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 4,
+              "node": "n4",
+              "callerSays": "Bu kampanya bugün bitiyor. Bir saat içinde ödeme yapmazsanız ödül başkasına geçecek.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-04/n4.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Kaçırmayayım, hemen ödüyorum."
+                },
+                {
+                  "index": 1,
+                  "text": "Acele ettirmeniz şüphemi artırıyor. İlgilenmiyorum."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 5,
+              "node": "n5",
+              "callerSays": "Size ödeme için bir bağlantı gönderiyorum. Kart bilgilerinizi oraya girmeniz yeterli.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-04/n5.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Kart numaramı size söyleyeyim, siz girin."
+                },
+                {
+                  "index": 1,
+                  "text": "Bağlantıya tıklamam, kart bilgimi girmem. Aramayı kapatıyorum."
+                },
+                {
+                  "index": 2,
+                  "text": "Gönderin, bilgilerimi girerim."
+                }
+              ],
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "call",
+          "activityId": "call-05",
+          "title": "Telefon araması: Hattınız kapanacak",
+          "caller": "Kendini telefon şirketi çalışanı olarak tanıtan biri (0 8XX XXX XX 09)",
+          "howToAnswer": "Her karar için seçilen seçeneğin \"index\" değerini yazın (ilk seçenek 0).",
+          "decisions": [
+            {
+              "no": 1,
+              "node": "n1",
+              "callerSays": "Merhaba, Örnek Telekom müşteri hizmetlerinden Burcu. Hattınızın kaydı güncellenmediği için hattınız bugün kapanacak.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-05/n1.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Kapanmasın! Ne yapmam lazım?"
+                },
+                {
+                  "index": 1,
+                  "text": "Hattımı kendim, şirketin mağazasından kontrol ederim."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 2,
+              "node": "n2",
+              "callerSays": "Güncelleme için telefonunuza bir kod gönderdim. Kodu bana okur musunuz?",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-05/n2.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Telefonuma gelen kodu kimseye söylemem."
+                },
+                {
+                  "index": 1,
+                  "text": "Kod geldi, okuyorum."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 3,
+              "node": "n3",
+              "callerSays": "Size yardımcı olabilmem için telefonunuza bir destek uygulaması yükleyelim. Adını söylüyorum.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-05/n3.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Yükleyeyim, siz halledin."
+                },
+                {
+                  "index": 1,
+                  "text": "Uygulamayı torunum yüklesin, siz ona anlatın."
+                },
+                {
+                  "index": 2,
+                  "text": "Telefonda söylenen bir uygulamayı yüklemem."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 4,
+              "node": "n4",
+              "callerSays": "Uygulamayı açınca ekranda bir sayı çıkacak. O sayıyı bana söylemeniz yeterli, ekranınızı göreceğim.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-05/n4.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Ekranımı kimseyle paylaşmam."
+                },
+                {
+                  "index": 1,
+                  "text": "Peki, sayıyı söylüyorum."
+                }
+              ],
+              "answer": null
+            },
+            {
+              "no": 5,
+              "node": "n5",
+              "callerSays": "Son olarak banka uygulamanızı da açın lütfen. Hattınızla bağlantılı, kontrol etmem gerekiyor.",
+              "audio": "https://cybersafe.mbicer.com.tr/audio/call-05/n5.tr.mp3",
+              "options": [
+                {
+                  "index": 0,
+                  "text": "Açtım, bakabilirsiniz."
+                },
+                {
+                  "index": 1,
+                  "text": "Hayır. Aramayı kapatıyorum."
+                }
+              ],
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "messages",
+          "phase": "post",
+          "title": "Son test: Mesajlar ve Bağlantılar",
+          "description": "Kısa mesajlar, bağlantılar ve güvenilir mesajı tanımak",
+          "questions": [
+            {
+              "no": 1,
+              "id": "m1",
+              "text": "Bankanızdan geldiği söylenen bir SMS, bir bağlantıya tıklayıp hesabınızı açmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Bağlantıya tıklarım.",
+                "b": "Tıklamam. Bankamı bildiğim numaradan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "m2",
+              "text": "Bir SMS hesabınızın bloke edildiğini söylüyor ve bir bağlantıdan açmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Bağlantıya tıklamam. Bankamı kendim ararım.",
+                "b": "Hesabım kapanmasın diye hemen tıklarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "m3",
+              "text": "Kargo firmasından geldiği söylenen bir mesaj, küçük bir ücret için ödeme bağlantısı gönderiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "m4",
+              "text": "Hastaneden gelen bir mesaj randevunuzu hatırlatıyor ve sizden hiçbir bilgi istemiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "m5",
+              "text": "Bir mesaj, bir devlet kurumundan geldiğini söylüyor. Para iadesi için bir bağlantıya girip kart bilgilerinizi yazmanızı istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "m6",
+              "text": "Bir mesaj ödenmemiş bir cezanız olduğunu ve bugün bir bağlantıdan ödemenizi söylüyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "m7",
+              "text": "Tanımadığınız bir numaradan “Fotoğraflarına bak” yazan bir bağlantı geliyor. Ne yaparsınız?",
+              "options": {
+                "a": "Merak edip bağlantıya tıklarım.",
+                "b": "Tıklamam ve mesajı silerim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "m8",
+              "text": "Bankanız, kartınızla yapılan bir harcamayı bildiriyor. Mesajda bağlantı yok ve sizden bilgi istenmiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "m9",
+              "text": "Mesajdaki bir bağlantının gerçek olup olmadığını anlamanın en güvenli yolu hangisidir?",
+              "options": {
+                "a": "Bağlantıya tıklamam. Kurumun resmî uygulamasını ya da bildiğim numarasını kullanırım.",
+                "b": "Bağlantıya tıklayıp sayfaya bakarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "m10",
+              "text": "Bir mesajın gerçek olup olmadığından emin değilseniz en güvenli yol hangisidir?",
+              "options": {
+                "a": "Mesajdaki numarayı ararım.",
+                "b": "Kurumu bildiğim resmî numaradan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "calls",
+          "phase": "post",
+          "title": "Son test: Telefon Aramaları",
+          "description": "Kendini banka, polis ya da şirket çalışanı olarak tanıtan arayanlar",
+          "questions": [
+            {
+              "no": 1,
+              "id": "t1",
+              "text": "Arayan kişi kendini banka çalışanı olarak tanıtıyor ve paranızı \"güvenli hesaba\" aktarmanızı istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Parayı aktarırım.",
+                "b": "Aramayı kapatır, bankamı kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "t2",
+              "text": "Telefonda bir \"güvenlik görevlisi\", paranızı korumak için başka bir hesaba göndermenizi söylüyor. Ne yaparsınız?",
+              "options": {
+                "a": "Hiçbir yere para göndermem, aramayı kapatırım.",
+                "b": "Parayı söylenen hesaba gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "t3",
+              "text": "Arayan kişi kendini polis olarak tanıtıyor ve evinizdeki altınları kapınıza gelecek bir görevliye teslim etmenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Görevli gelince teslim ederim.",
+                "b": "Teslim etmem. Aramayı kapatıp karakolu kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "t4",
+              "text": "Arayan kişi, bu konuşmayı ailenizden saklamanızı istiyor. Bu ne anlama gelebilir?",
+              "options": {
+                "a": "Normal bir istektir.",
+                "b": "Bir dolandırıcılık işareti olabilir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "t5",
+              "text": "Arayan kişi sizi çok acele ettiriyor ve telefonu kapatmamanızı istiyor. Bu ne anlama gelebilir?",
+              "options": {
+                "a": "Bir dolandırıcılık işareti olabilir.",
+                "b": "Önemli bir durum olduğunu gösterir, söyleneni yaparım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "t6",
+              "text": "Ekranda görünen numara bankanızın numarasına benziyor. Bu, arayanın gerçekten bankanız olduğunu gösterir mi?",
+              "options": {
+                "a": "Hayır. Ekranda görünen numara taklit edilebilir.",
+                "b": "Evet, numara aynıysa bankamdır.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "t7",
+              "text": "Arayan kişi sizi tehdit ediyor ve söylediğini yapmazsanız gözaltına alınacağınızı söylüyor. Ne yaparsınız?",
+              "options": {
+                "a": "Korktuğum için söylediğini yaparım.",
+                "b": "Aramayı kapatır, bir yakınıma anlatırım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "t8",
+              "text": "Telefon şirketinden aradığını söyleyen biri, telefonunuza bir uygulama yüklemenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Yüklemem. Aramayı kapatırım.",
+                "b": "Söylediği uygulamayı yüklerim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "t9",
+              "text": "Hastaneden aradığını söyleyen biri, yakınınızın kaza geçirdiğini ve ameliyat için hemen para gerektiğini söylüyor. İlk ne yaparsınız?",
+              "options": {
+                "a": "İstenen parayı hemen gönderirim.",
+                "b": "Yakınımı ve ailemi bildiğim numaralardan ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "t10",
+              "text": "Şüpheli bir arama aldığınızda en güvenli davranış hangisidir?",
+              "options": {
+                "a": "Konuşmaya devam edip ne istediklerini anlarım.",
+                "b": "Aramayı kapatır, kurumu kendim ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "codes",
+          "phase": "post",
+          "title": "Son test: Şifre, Kod ve Kart Bilgileri",
+          "description": "Doğrulama kodu, şifre ve kart bilgilerini korumak",
+          "questions": [
+            {
+              "no": 1,
+              "id": "k1",
+              "text": "Telefonunuza gelen doğrulama kodunu biri sizden istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kodu kimseyle paylaşmam.",
+                "b": "Acil olduğunu söylediği için kodu veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "k2",
+              "text": "Biri size yanlışlıkla kod gönderdiğini söyleyip kodu geri istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kodu geri gönderirim.",
+                "b": "Kodu kimseye göndermem.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "k3",
+              "text": "Bir banka çalışanı telefonda internet bankacılığı şifrenizi sorabilir mi?",
+              "options": {
+                "a": "Evet, sorabilir.",
+                "b": "Hayır, sormaz.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "k4",
+              "text": "Banka kartınızın şifresini kimlerle paylaşabilirsiniz?",
+              "options": {
+                "a": "Banka çalışanıyla paylaşabilirim.",
+                "b": "Hiç kimseyle paylaşmam.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "k5",
+              "text": "Telefonda biri, bir işlemi durdurmak için kart numaranızı istiyor. Verir misiniz?",
+              "options": {
+                "a": "Hayır, vermem.",
+                "b": "Evet, veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "k6",
+              "text": "Bir arayan ya da bir internet sayfası, kartınızın arkasındaki üç haneli güvenlik kodunu istiyor. Bu kod nasıl bir bilgidir?",
+              "options": {
+                "a": "Şifre gibi gizli tutulması gereken bir bilgidir.",
+                "b": "Önemsiz bir bilgidir, söylenebilir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "k7",
+              "text": "Bir arayan, “güvenliğiniz için” internet bankacılığı şifrenizi değiştirmenizi ve yeni şifreyi ona söylemenizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Yeni şifremi söylerim.",
+                "b": "Şifremi kimseye söylemem.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "k8",
+              "text": "Biri size para göndereceğini ve bunun için kart şifrenize ihtiyacı olduğunu söylüyor. Bu doğru mu?",
+              "options": {
+                "a": "Hayır. Para almak için şifre gerekmez.",
+                "b": "Evet, şifre gerekir.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "k9",
+              "text": "İnternet bankacılığı şifrenizi bir kâğıda yazıp banka kartınızla birlikte cüzdanınızda taşımak nasıldır?",
+              "options": {
+                "a": "Güvenlidir, unutmamak için iyidir.",
+                "b": "Risklidir. Cüzdan kaybolursa ikisi birden ele geçer.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "k10",
+              "text": "Banka kartınız kaybolduğunda ya da çalındığında ne yapmalısınız?",
+              "options": {
+                "a": "Bankamı bildiğim numaradan hemen arayıp kartı kapattırırım.",
+                "b": "Birkaç gün bekler, kartın bulunmasını umarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "activityId": "money",
+          "phase": "post",
+          "title": "Son test: Para İstekleri ve Ödüller",
+          "description": "Yakın taklidi, sahte ödül, kredi ve yatırım teklifleri",
+          "questions": [
+            {
+              "no": 1,
+              "id": "p1",
+              "text": "Yeni bir numaradan çocuğunuz olduğunu söyleyen biri acil para istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Çocuğumu bildiğim eski numarasından ararım.",
+                "b": "Hemen para gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 2,
+              "id": "p2",
+              "text": "Bir mesajda \"Anne, telefonum bozuldu, acil para lazım\" yazıyor. Numara tanıdık değil. Ne yaparsınız?",
+              "options": {
+                "a": "Para gönderirim.",
+                "b": "Yakınımı bildiğim numarasından arayıp sorarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 3,
+              "id": "p3",
+              "text": "Sosyal medyada torununuz olduğunu söyleyen bir hesap, acil borç istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Hemen para gönderirim.",
+                "b": "Torunumu bildiğim numarasından arayıp sorarım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 4,
+              "id": "p4",
+              "text": "Bir arkadaşınızdan geldiği görünen mesajda “Kartım bloke oldu, biraz para gönderir misin?” yazıyor. Ne yaparsınız?",
+              "options": {
+                "a": "Arkadaşımı arayıp kendisine sorarım.",
+                "b": "Arkadaşım olduğu için gönderirim.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 5,
+              "id": "p5",
+              "text": "Katılmadığınız bir çekilişte ödül kazandığınızı söyleyen bir mesaj, ödül için ücret istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 6,
+              "id": "p6",
+              "text": "Bir mesaj \"Büyük ödül kazandınız!\" diyor ve kimlik numaranızı istiyor. Bu mesaj nasıldır?",
+              "options": {
+                "a": "Şüpheli.",
+                "b": "Güvenilir görünüyor.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 7,
+              "id": "p7",
+              "text": "Hiç başvurmadığınız bir kredinin onaylandığı, parayı almak için önce masraf ödemeniz gerektiği söyleniyor. Bu teklif nasıldır?",
+              "options": {
+                "a": "Güvenilir görünüyor.",
+                "b": "Şüpheli.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 8,
+              "id": "p8",
+              "text": "Size yüksek ve garantili kazanç vaat eden bir yatırım teklifi geliyor. Ne yaparsınız?",
+              "options": {
+                "a": "Şüphelenirim, kimseye para göndermem.",
+                "b": "Kaçırmamak için hemen para yatırırım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 9,
+              "id": "p9",
+              "text": "Kapınıza gelen biri, kendini görevli olarak tanıtıp evdeki paranızı “kontrol etmek” istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Kimliğine bakıp paramı gösteririm.",
+                "b": "Kapıyı açmam, paramı göstermem, bir yakınımı ararım.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            },
+            {
+              "no": 10,
+              "id": "p10",
+              "text": "Emekli maaşınıza promosyon verileceğini söyleyen biri, bunun için kart bilgilerinizi istiyor. Ne yaparsınız?",
+              "options": {
+                "a": "Vermem. Bankama kendim sorarım.",
+                "b": "Promosyonu kaçırmamak için veririm.",
+                "c": "Emin değilim."
+              },
+              "answer": null
+            }
+          ]
+        },
+        {
+          "kind": "feedback",
+          "activityId": "feedback",
+          "title": "Görüşünüz",
+          "howToAnswer": "Her soru için \"yes\" (Evet), \"partly\" (Kısmen), \"no\" (Hayır) ya da cevap yoksa null. Yorum isteğe bağlı; kişisel bilgi yazmayın.",
+          "questions": [
+            {
+              "id": "clarity",
+              "text": "Mesajlar ve sorular anlaşılır mıydı?",
+              "answer": null
+            },
+            {
+              "id": "navigation",
+              "text": "Sitede yolunuzu bulmak kolay mıydı?",
+              "answer": null
+            },
+            {
+              "id": "readability",
+              "text": "Yazılar ve düğmeler yeterince büyük müydü?",
+              "answer": null
+            },
+            {
+              "id": "audio",
+              "text": "Arayan kişinin sesi anlaşılır mıydı?",
+              "answer": null
+            }
+          ],
+          "comment": ""
+        }
+      ]
+    }
+  ]
+}
